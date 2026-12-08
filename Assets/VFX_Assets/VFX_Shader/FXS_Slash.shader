@@ -99,7 +99,7 @@ Shader "FXShader/Slash"
 			sampler2D _Noise_Texture;
 			sampler2D _Sword_Texture;
 			sampler2D _Dissove_Texture;
-			uniform float4 _CameraDepthTexture_TexelSize;
+			// URP 17: _CameraDepthTexture_TexelSize는 DeclareDepthTexture.hlsl이 선언한다 (중복 선언 제거)
 			CBUFFER_START( UnityPerMaterial )
 			float4 _Dissove_Texture_ST;
 			float4 _Noise_Texture_ST;
@@ -316,7 +316,7 @@ Shader "FXShader/Slash"
 			sampler2D _Noise_Texture;
 			sampler2D _Sword_Texture;
 			sampler2D _Dissove_Texture;
-			uniform float4 _CameraDepthTexture_TexelSize;
+			// URP 17: _CameraDepthTexture_TexelSize는 DeclareDepthTexture.hlsl이 선언한다 (중복 선언 제거)
 			CBUFFER_START( UnityPerMaterial )
 			float4 _Dissove_Texture_ST;
 			float4 _Noise_Texture_ST;
@@ -531,7 +531,7 @@ Shader "FXShader/Slash"
 			sampler2D _Noise_Texture;
 			sampler2D _Sword_Texture;
 			sampler2D _Dissove_Texture;
-			uniform float4 _CameraDepthTexture_TexelSize;
+			// URP 17: _CameraDepthTexture_TexelSize는 DeclareDepthTexture.hlsl이 선언한다 (중복 선언 제거)
 			CBUFFER_START( UnityPerMaterial )
 			float4 _Dissove_Texture_ST;
 			float4 _Noise_Texture_ST;
@@ -718,7 +718,7 @@ Shader "FXShader/Slash"
 			sampler2D _Noise_Texture;
 			sampler2D _Sword_Texture;
 			sampler2D _Dissove_Texture;
-			uniform float4 _CameraDepthTexture_TexelSize;
+			// URP 17: _CameraDepthTexture_TexelSize는 DeclareDepthTexture.hlsl이 선언한다 (중복 선언 제거)
 			CBUFFER_START( UnityPerMaterial )
 			float4 _Dissove_Texture_ST;
 			float4 _Noise_Texture_ST;

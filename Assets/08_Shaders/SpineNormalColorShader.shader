@@ -68,7 +68,7 @@ Shader "Universal Render Pipeline/2D/Custom/SpineNormalColorShader" {
             #pragma vertex CombinedShapeLightVertex
             #pragma fragment CombinedShapeLightFragment
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/LightingUtility.hlsl"
+            // URP 17: LightingUtility.hlsl은 CombinedShapeLightShared.hlsl이 include한다 (중복 include 시 FragmentOutput 재정의 에러)
             #define USE_URP
             #include "Packages/com.esotericsoftware.spine.urp-shaders/Shaders/Include/SpineCoreShaders/Spine-Common.cginc"
             #include "Packages/com.esotericsoftware.spine.urp-shaders/Shaders/Include/SpineCoreShaders/Spine-Skeleton-Tint-Common.cginc"
@@ -92,21 +92,7 @@ Shader "Universal Render Pipeline/2D/Custom/SpineNormalColorShader" {
 
 
 
-            #if USE_SHAPE_LIGHT_TYPE_0
-            SHAPE_LIGHT(0)
-            #endif
-
-            #if USE_SHAPE_LIGHT_TYPE_1
-            SHAPE_LIGHT(1)
-            #endif
-
-            #if USE_SHAPE_LIGHT_TYPE_2
-            SHAPE_LIGHT(2)
-            #endif
-
-            #if USE_SHAPE_LIGHT_TYPE_3
-            SHAPE_LIGHT(3)
-            #endif
+            // URP 17: _ShapeLightTexture0~3 등은 LightingUtility.hlsl이 직접 선언한다 (SHAPE_LIGHT 블록 제거)
 
 
 
@@ -124,6 +110,9 @@ Shader "Universal Render Pipeline/2D/Custom/SpineNormalColorShader" {
                 return o;
             }
 
+            // URP 17: CombinedShapeLightShared.hlsl이 SurfaceData2D/InputData2D를 더 이상 include하지 않음
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/InputData2D.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
             half4 CombinedShapeLightFragment(Varyings i) : SV_Target
