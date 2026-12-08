@@ -10,21 +10,7 @@
 #endif
 #include "../Include/SpineCoreShaders/Spine-Skeleton-Tint-Common.cginc"
 
-#if USE_SHAPE_LIGHT_TYPE_0
-SHAPE_LIGHT(0)
-#endif
-
-#if USE_SHAPE_LIGHT_TYPE_1
-SHAPE_LIGHT(1)
-#endif
-
-#if USE_SHAPE_LIGHT_TYPE_2
-SHAPE_LIGHT(2)
-#endif
-
-#if USE_SHAPE_LIGHT_TYPE_3
-SHAPE_LIGHT(3)
-#endif
+// URP 17: _ShapeLightTexture0~3 등은 LightingUtility.hlsl이 직접 선언한다 (SHAPE_LIGHT 블록 제거)
 
 TEXTURE2D(_MaskTex);
 SAMPLER(sampler_MaskTex);
@@ -95,6 +81,9 @@ VertexOutputSpriteURP2D CombinedShapeLightVertex(VertexInput input)
 	return output;
 }
 
+// URP 17: CombinedShapeLightShared.hlsl이 SurfaceData2D/InputData2D를 더 이상 include하지 않음
+#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/InputData2D.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
 half4 CombinedShapeLightFragment(VertexOutputSpriteURP2D input) : SV_Target

@@ -106,7 +106,7 @@ Shader "Universal Render Pipeline/2D/Spine/Sprite"
 			#define fixed3 half3
 			#define fixed half
 
-			#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/LightingUtility.hlsl"
+			// URP 17: LightingUtility.hlsl은 CombinedShapeLightShared.hlsl이 include한다 (중복 include 시 FragmentOutput 재정의 에러)
 
 			#define SPRITE_SHADER_2D
 			#include "../Include/Spine-Input-Sprite-URP.hlsl"
