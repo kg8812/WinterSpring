@@ -8,6 +8,7 @@
 // - 행: 직교+CustomData / 직교 / 원근+CustomData / 직교+2D 라이트(USE_SHAPE_LIGHT_TYPE_0)
 // - 메시: 20x20 양면 그리드, 기울어진 노멀, 정점 색, uv0.zw/uv1/uv2 = Custom Data
 // - 패스: LightMode 기준 Universal2D → SRPDefaultUnlit(태그 없음) → UniversalForward → 0번
+// - 카메라 환경 고정: 화면 색(_CameraOpaqueTexture), 깊이(_CameraDepthTexture), 메인 라이트, 카메라 파라미터
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -172,13 +173,18 @@ namespace Migration
             readonly Mesh meshCustom, meshPlain;
             readonly RenderTexture cell, atlas;
             readonly Texture2D readback;
-            readonly Texture2D lightTex;
+            readonly Texture2D lightTex, sceneColorTex, sceneDepthTex;
             readonly Dictionary<int, Vector4> savedVectors = new Dictionary<int, Vector4>();
             readonly string[] vectorGlobals = { "_Time", "_TimeParameters", "_SinTime", "_CosTime", "unity_DeltaTime",
-                "_ScreenParams", "_ProjectionParams", "_WorldSpaceCameraPos", "_RendererColor", "unity_SpriteColor", "unity_SpriteProps",
+                "_ScreenParams", "_ScaledScreenParams", "_ProjectionParams", "_ZBufferParams", "unity_OrthoParams", "_WorldSpaceCameraPos",
+                "_RTHandleScale", "_CameraOpaqueTexture_TexelSize", "_CameraDepthTexture_TexelSize",
+                "_MainLightPosition", "_MainLightColor", "_AdditionalLightsCount",
+                "_RendererColor", "unity_SpriteColor", "unity_SpriteProps",
                 "_ShapeLightBlendFactors0", "_ShapeLightMaskFilter0", "_ShapeLightInvertedFilter0" };
             readonly Dictionary<int, float> savedFloats = new Dictionary<int, float>();
             readonly string[] floatGlobals = { "_HDREmulationScale", "_UseSceneLighting" };
+            readonly Dictionary<int, Texture> savedTextures = new Dictionary<int, Texture>();
+            readonly string[] textureGlobals = { "_CameraOpaqueTexture", "_CameraDepthTexture", "_ShapeLightTexture0" };
 
             public RenderContext()
             {
@@ -196,8 +202,24 @@ namespace Migration
                     px[y * 32 + x] = new Color(0.3f + x / 31f, 0.6f, 1.2f - y / 31f, 1f);
                 lightTex.SetPixels(px); lightTex.Apply();
 
+                // 화면 색(_CameraOpaqueTexture) 대용: 체커 + 그라데이션 (왜곡 셰이더가 UV를 흔들면 결과가 달라지도록)
+                sceneColorTex = new Texture2D(32, 32, TextureFormat.RGBAFloat, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                {
+                    float checker = ((x / 4 + y / 4) & 1) == 0 ? 0.25f : 0f;
+                    px[y * 32 + x] = new Color(0.2f + x / 40f + checker, 0.5f - y / 80f, 0.3f + checker, 1f);
+                }
+                sceneColorTex.SetPixels(px); sceneColorTex.Apply();
+
+                // 깊이(_CameraDepthTexture) 대용: 비선형 깊이 0.2~0.8 그라데이션
+                sceneDepthTex = new Texture2D(32, 32, TextureFormat.RFloat, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Point };
+                for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                    px[y * 32 + x] = new Color(0.2f + 0.6f * (x + y) / 62f, 0, 0, 1);
+                sceneDepthTex.SetPixels(px); sceneDepthTex.Apply();
+
                 foreach (var n in vectorGlobals) savedVectors[Shader.PropertyToID(n)] = Shader.GetGlobalVector(n);
                 foreach (var n in floatGlobals) savedFloats[Shader.PropertyToID(n)] = Shader.GetGlobalFloat(n);
+                foreach (var n in textureGlobals) savedTextures[Shader.PropertyToID(n)] = Shader.GetGlobalTexture(n);
             }
 
             static Mesh BuildMesh(Vector4 custom)
@@ -249,9 +271,22 @@ namespace Migration
                         cmd.SetRenderTarget(cell);
                         cmd.ClearRenderTarget(true, true, Background);
                         cmd.SetViewProjectionMatrices(view, proj);
-                        cmd.SetGlobalVector("_ScreenParams", new Vector4(CellSize, CellSize, 1f + 1f / CellSize, 1f + 1f / CellSize));
+                        var screen = new Vector4(CellSize, CellSize, 1f + 1f / CellSize, 1f + 1f / CellSize);
+                        cmd.SetGlobalVector("_ScreenParams", screen);
+                        cmd.SetGlobalVector("_ScaledScreenParams", screen);
                         cmd.SetGlobalVector("_ProjectionParams", new Vector4(1f, 0.1f, 10f, 0.1f));
+                        cmd.SetGlobalVector("_ZBufferParams", new Vector4(99f, 1f, 9.9f, 0.1f));
+                        cmd.SetGlobalVector("unity_OrthoParams", row == 2 ? Vector4.zero : new Vector4(1.3f, 1.3f, 0f, 1f));
                         cmd.SetGlobalVector("_WorldSpaceCameraPos", new Vector4(0, 0, -3, 0));
+                        cmd.SetGlobalVector("_RTHandleScale", Vector4.one);
+                        // 카메라 텍스처와 메인 라이트 (실제 렌더링에서는 URP가 넣어 주는 값)
+                        cmd.SetGlobalTexture("_CameraOpaqueTexture", sceneColorTex);
+                        cmd.SetGlobalVector("_CameraOpaqueTexture_TexelSize", new Vector4(1f / 32, 1f / 32, 32, 32));
+                        cmd.SetGlobalTexture("_CameraDepthTexture", sceneDepthTex);
+                        cmd.SetGlobalVector("_CameraDepthTexture_TexelSize", new Vector4(1f / 32, 1f / 32, 32, 32));
+                        cmd.SetGlobalVector("_MainLightPosition", new Vector4(0.3f, 0.8f, -0.5f, 0f).normalized);
+                        cmd.SetGlobalVector("_MainLightColor", new Vector4(1.1f, 0.95f, 0.8f, 1f));
+                        cmd.SetGlobalVector("_AdditionalLightsCount", Vector4.zero);
                         cmd.SetGlobalVector("_RendererColor", Vector4.one);
                         cmd.SetGlobalVector("unity_SpriteColor", Vector4.one);
                         cmd.SetGlobalVector("unity_SpriteProps", new Vector4(1, 1, 0, 0));
@@ -322,11 +357,13 @@ namespace Migration
             {
                 foreach (var kv in savedVectors) Shader.SetGlobalVector(kv.Key, kv.Value);
                 foreach (var kv in savedFloats) Shader.SetGlobalFloat(kv.Key, kv.Value);
+                foreach (var kv in savedTextures) Shader.SetGlobalTexture(kv.Key, kv.Value);
                 Shader.DisableKeyword("USE_SHAPE_LIGHT_TYPE_0");
                 UnityEngine.Object.DestroyImmediate(meshCustom); UnityEngine.Object.DestroyImmediate(meshPlain);
                 cell.Release(); atlas.Release();
                 UnityEngine.Object.DestroyImmediate(cell); UnityEngine.Object.DestroyImmediate(atlas);
                 UnityEngine.Object.DestroyImmediate(readback); UnityEngine.Object.DestroyImmediate(lightTex);
+                UnityEngine.Object.DestroyImmediate(sceneColorTex); UnityEngine.Object.DestroyImmediate(sceneDepthTex);
             }
         }
     }
