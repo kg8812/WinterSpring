@@ -4,9 +4,12 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
+#if !SIRENIX_INTERNAL
+#pragma warning disable
+#endif
+
 using System;
 using Sirenix.OdinInspector;
-using UnityEngine;
 
 [assembly: RegisterAssetReferenceAttributeForwardToChild(typeof(InlineEditorAttribute))]
 [assembly: RegisterAssetReferenceAttributeForwardToChild(typeof(PreviewFieldAttribute))]
@@ -73,6 +76,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
     using Sirenix.Utilities.Editor;
     using Sirenix.OdinInspector.Modules.Addressables.Editor.Internal;
     using Sirenix.Reflection.Editor;
+    using System.Collections;
     using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
@@ -127,6 +131,8 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                 return;
             }
 
+            this.EnsureNotRealNull();
+
             this.validMainAssetTypes = OdinAddressableUtility.GetAssetReferenceValidMainAssetTypes(typeof(T));
             this.targetType = OdinAddressableUtility.GetAssetReferenceTargetType(typeof(T));
             this.targetTypeIsNotValidMainAsset = this.validMainAssetTypes.Contains(this.targetType) == false;
@@ -160,6 +166,8 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             this.updateShowSubAssetField = true;
         }
 
+        private string lastGuid;
+
         protected override void DrawPropertyLayout(GUIContent label)
         {
             if (this.disallowSubAssets_Backing && this.targetTypeIsNotValidMainAsset)
@@ -170,6 +178,13 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             if (this.hideAssetReferenceField == false)
             {
                 var value = ValueEntry.SmartValue;
+
+                if (this.lastGuid != this.ValueEntry.SmartValue?.AssetGUID)
+                {
+                    this.updateShowSubAssetField = true;
+                }
+
+                this.lastGuid = this.ValueEntry.SmartValue?.AssetGUID;
 
                 // Update showSubAssetField.
                 if (this.updateShowSubAssetField && Event.current.type == EventType.Layout)
@@ -246,6 +261,8 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                 var drop = DragAndDropUtilities.DropZone(rect, null, typeof(object), false, controlId);
                 if (EditorGUI.EndChangeCheck())
                 {
+                    this.EnsureNotRealNull();
+                    
                     if (this.ConvertToValidAssignment(drop, out Object obj, out bool isSubAssetAssignment))
                     {
                         if (this.isSpriteAtlas && obj is Sprite sprite)
@@ -257,10 +274,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                                     continue;
                                 }
 
-                                this.ValueEntry.SmartValue = OdinAddressableUtility.CreateAssetReference<T>(spriteAtlas);
-                                this.ValueEntry.SmartValue.SetEditorSubObject(sprite);
-
-                                this.updateShowSubAssetField = true;
+                                this.SetMainAndSubAsset(spriteAtlas, sprite);
 
                                 break;
                             }
@@ -275,43 +289,40 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                                 if (mainAsset != null)
                                 {
-                                    if (this.ValueEntry.SmartValue == null)
+                                    if (mainAsset is Sprite mainAssetSprite)
                                     {
-                                        this.ValueEntry.SmartValue = OdinAddressableUtility.CreateAssetReference<T>(mainAsset);
+                                        this.SetMainAndSubAsset(mainAssetSprite, obj);
                                     }
-                                    else if (this.ValueEntry.SmartValue.editorAsset != mainAsset)
+                                    else
                                     {
-                                        this.ValueEntry.SmartValue.SetEditorAsset(mainAsset);
+                                        this.SetMainAndSubAsset(mainAsset, obj);
                                     }
-
-                                    this.ValueEntry.SmartValue.SetEditorSubObject(obj);
                                 }
 
                                 this.updateShowSubAssetField = true;
                             }
                             else
                             {
-                                if (this.ValueEntry.SmartValue == null)
-                                {
-                                    this.ValueEntry.SmartValue = OdinAddressableUtility.CreateAssetReference<T>(obj);
-                                }
-                                else
-                                {
-                                    this.ValueEntry.SmartValue.SetEditorAsset(obj);
-                                }
+                                var isSet = false;
 
                                 if (string.IsNullOrEmpty(this.ValueEntry.SmartValue.SubObjectName))
                                 {
                                     if (obj is Sprite)
                                     {
-                                        Object[] subAsset = AssetDatabase.LoadAllAssetRepresentationsAtPath(AssetDatabase.GetAssetPath(obj));
+                                        Object[] subAssets = AssetDatabase.LoadAllAssetRepresentationsAtPath(AssetDatabase.GetAssetPath(obj));
 
-                                        if (subAsset.Length > 0)
+                                        if (subAssets.Length > 0)
                                         {
-                                            this.ValueEntry.SmartValue.SetEditorSubObject(subAsset[0]);
-                                            this.updateShowSubAssetField = true;
+                                            this.SetMainAndSubAsset(obj, subAssets[0]);
+
+                                            isSet = true;
                                         }
                                     }
+                                }
+
+                                if (!isSet)
+                                {
+                                    this.SetMainAsset(obj);
                                 }
                             }
                         }
@@ -320,14 +331,12 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                             !this.targetTypeIsNotValidMainAsset &&
                             !string.IsNullOrEmpty(this.ValueEntry.SmartValue.SubObjectName))
                         {
-                            this.ValueEntry.SmartValue.SubObjectName = null;
-                            this.updateShowSubAssetField = true;
+                            this.SetSubAsset(null);
                         }
                     }
                     else if (drop == null)
                     {
-                        this.updateShowSubAssetField = true; 
-                        this.ValueEntry.WeakSmartValue = null;
+                        this.SetMainAsset(null);
                     }
                 }
 
@@ -440,16 +449,50 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
         private void OpenMainAssetSelector(Rect rect)
         {
+            this.EnsureNotRealNull();
+            
             var selector = new AddressableSelector("Select", this.validMainAssetTypes, this.restrictions, typeof(T));
 
-            selector.SelectionChanged += OnMainAssetSelect;
-            selector.SelectionConfirmed += OnMainAssetSelect;
+            bool isUnityRoot = this.Property.SerializationRoot?.ValueEntry.WeakSmartValue is UnityEngine.Object;
+
+            if (isUnityRoot)
+            {
+                Undo.IncrementCurrentGroup();
+                int undoIndex = Undo.GetCurrentGroup();
+
+                selector.SelectionCancelled += () => { Undo.RevertAllDownToGroup(undoIndex); };
+
+                selector.SelectionConfirmed += entries =>
+                {
+                    Undo.RevertAllDownToGroup(undoIndex);
+
+                    this.OnMainAssetSelect(entries.FirstOrDefault());
+                };
+            }
+            else
+            {
+                selector.SelectionConfirmed += entries => { this.OnMainAssetSelect(entries.FirstOrDefault()); };
+            }
+
+            selector.SelectionChangedWithType += (type, entries) =>
+            {
+                if (type == SelectionChangedType.SelectionCleared)
+                {
+                    return;
+                }
+
+                AddressableAssetEntry entry = entries.FirstOrDefault();
+
+                this.OnMainAssetSelect(entry);
+            };
 
             selector.ShowInPopup(rect);
         }
 
         private void OpenSubAssetSelector(Rect rect)
         {
+            this.EnsureNotRealNull();
+            
             if (this.ValueEntry.SmartValue == null || this.ValueEntry.SmartValue.AssetGUID == null)
                 return;
 
@@ -491,22 +534,61 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             selector.ShowInPopup(rect);
         }
 
-        private void OnMainAssetSelect(IEnumerable<AddressableAssetEntry> selection)
-        {
-            var selected = selection.FirstOrDefault();
-            this.ValueEntry.SmartValue = CreateAssetReferenceFrom(selected);
-            this.updateShowSubAssetField = true;
-        }
+        private void OnMainAssetSelect(AddressableAssetEntry entry) => this.UpdateAssetReference(entry);
 
         private void OnSubAssetSelect(IEnumerable<UnityEngine.Object> selection)
         {
             if (this.ValueEntry == null || this.ValueEntry.SmartValue.AssetGUID == null)
+            {
                 return;
+            }
 
-            var selected = selection.FirstOrDefault();
+            UnityEngine.Object selected = selection.FirstOrDefault();
 
-            this.ValueEntry.SmartValue.SetEditorSubObject(selected);
-            this.Property.MarkSerializationRootDirty();
+            this.SetSubAsset(selected);
+        }
+
+        private void UpdateAssetReference(AddressableAssetEntry entry)
+        {
+            if (entry == null)
+            {
+                this.SetMainAsset(null);
+
+                return;
+            }
+
+            if (typeof(T).InheritsFrom<AssetReferenceAtlasedSprite>())
+            {
+                this.SetMainAsset(entry.MainAsset);
+
+                return;
+            }
+
+
+            if (typeof(T).InheritsFrom<AssetReferenceSprite>())
+            {
+                UnityEngine.Object subObject = null;
+
+                string path = AssetDatabase.GetAssetPath(entry.TargetAsset);
+
+                if (AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(SpriteAtlas))
+                {
+                    if (!(entry.TargetAsset is SpriteAtlas))
+                    {
+                        subObject = entry.TargetAsset;
+                    }
+                }
+
+                this.SetMainAndSubAsset(entry.MainAsset, subObject);
+            }
+            else if (!this.ActuallyDisallowSubAssets && AssetDatabase.IsSubAsset(entry.TargetAsset))
+            {
+                this.SetMainAndSubAsset(entry.MainAsset, entry.TargetAsset);
+            }
+            else
+            {
+                this.SetMainAsset(entry.MainAsset);
+            }
         }
 
         private T CreateAssetReferenceFrom(AddressableAssetEntry entry)
@@ -570,19 +652,18 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
         {
             genericMenu.AddItem(new GUIContent("Set To Null"), false, () =>
             {
-                this.ValueEntry.WeakSmartValue = null;
-                this.updateShowSubAssetField = true;
+                this.EnsureNotRealNull();
+
+                this.SetMainAsset(null);
             });
 
             if (this.ValueEntry.SmartValue != null && string.IsNullOrEmpty(this.ValueEntry.SmartValue.SubObjectName) == false)
             {
                 genericMenu.AddItem(new GUIContent("Remove Sub Asset"), false, () =>
                 {
-                    if (this.ValueEntry.SmartValue != null)
-                    {
-                        this.ValueEntry.SmartValue.SetEditorSubObject(null);
-                    }
-                    this.updateShowSubAssetField = true;
+                    this.EnsureNotRealNull();
+
+                    this.SetSubAsset(null);
                 });
             }
             else
@@ -591,6 +672,99 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             }
 
             genericMenu.AddItem(new GUIContent("Open Groups Window"), false, OdinAddressableUtility.OpenGroupsWindow);
+        }
+
+        private void SetMainAndSubAsset(UnityEngine.Object mainAsset, UnityEngine.Object subAsset, bool setDirtyIfChanged = true)
+        {
+            string subAssetName = subAsset == null ? null : subAsset.name;
+
+            bool isDifferent = this.ValueEntry.SmartValue.editorAsset != mainAsset ||
+                               this.ValueEntry.SmartValue.SubObjectName != subAssetName;
+
+            if (!isDifferent)
+            {
+                return;
+            }
+
+            if (this.Property.SerializationRoot?.ValueEntry.WeakSmartValue is UnityEngine.Object)
+            {
+                Undo.IncrementCurrentGroup();
+
+                Undo.SetCurrentGroupName("Main- and Sub Asset Changed");
+
+                int index = Undo.GetCurrentGroup();
+
+                this.SetMainAsset(mainAsset, false);
+                this.SetSubAsset(subAsset, false);
+
+                Undo.CollapseUndoOperations(index);
+
+                if (setDirtyIfChanged)
+                {
+                    this.Property.MarkSerializationRootDirty();
+                }
+            }
+            else
+            {
+                this.SetMainAsset(mainAsset, false);
+                this.SetSubAsset(subAsset, false);
+            }
+        }
+
+        private void SetMainAsset(UnityEngine.Object asset, bool setDirtyIfChanged = true)
+        {
+            if (this.ValueEntry.SmartValue.editorAsset == asset)
+            {
+                return;
+            }
+
+            this.Property.RecordForUndo("Main Asset Changed");
+            
+            this.ValueEntry.SmartValue.SetEditorAsset(asset);
+
+            this.updateShowSubAssetField = true;
+
+            if (setDirtyIfChanged)
+            {
+                this.Property.MarkSerializationRootDirty();
+            }
+        }
+
+        private void SetSubAsset(UnityEngine.Object asset, bool setDirtyIfChanged = true)
+        {
+#if SIRENIX_INTERNAL
+            if (this.ValueEntry.SmartValue.editorAsset == null)
+            {
+                Debug.LogError("[SIRENIX INTERNAL] Attempted to assign the Sub Asset on an AssetReference without the Main Asset being assigned first.");
+                return;
+            }
+#endif
+
+            string assetName = asset == null ? null : asset.name;
+
+            if (this.ValueEntry.SmartValue.SubObjectName == assetName)
+            {
+                return;
+            }
+
+            this.Property.RecordForUndo("Sub Asset Changed");
+
+            this.ValueEntry.SmartValue.SetEditorSubObject(asset);
+
+            this.updateShowSubAssetField = true;
+
+            if (setDirtyIfChanged)
+            {
+                this.Property.MarkSerializationRootDirty();
+            }
+        }
+        
+        private void EnsureNotRealNull()
+        {
+            if (this.ValueEntry.WeakSmartValue == null)
+            {
+                this.ValueEntry.SmartValue = OdinAddressableUtility.CreateAssetReferenceGuid<T>(null);
+            }
         }
     }
 
@@ -652,13 +826,13 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
     public class AddressableSelector : OdinSelector<AddressableAssetEntry>
     {
         //private static EditorPrefBool flatten = new EditorPrefBool("AddressablesSelector.Flatten", false);
+        public event Action<SelectionChangedType, IEnumerable<AddressableAssetEntry>> SelectionChangedWithType;
 
         private static EditorPrefEnum<SelectorListMode> listMode = new EditorPrefEnum<SelectorListMode>("AddressablesSelector.ListMode", SelectorListMode.Group);
 
         private readonly string title;
         private readonly Type[] filterTypes;
         private readonly List<AssetReferenceUIRestriction> restrictions;
-        private readonly AssetReference assetReferenceForValidating;
 
         internal bool ShowNonAddressables;
 
@@ -699,8 +873,6 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                 {
                     throw new ArgumentException("Cannot be abstract type.", nameof(assetReferenceType));
                 }
-
-                this.assetReferenceForValidating = (AssetReference)FormatterServices.GetUninitializedObject(assetReferenceType);
             }
         }
 
@@ -762,6 +934,19 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
         protected override void BuildSelectionTree(OdinMenuTree tree)
         {
+            if (this.SelectionChangedWithType != null)
+            {
+                tree.Selection.SelectionChanged += type =>
+                {
+                    IEnumerable<AddressableAssetEntry> selection = this.GetCurrentSelection();
+
+                    if (this.IsValidSelection(selection))
+                    {
+                        this.SelectionChangedWithType(type, selection);
+                    }
+                };
+            }
+            
             tree.Config.EXPERIMENTAL_INTERNAL_SparseFixedLayouting = true;
             
             tree.Config.SelectMenuItemsOnMouseDown = true;
@@ -801,9 +986,9 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                     searchFilter += $"t:{filterType.Name} ";
                 }
 
-                IEnumerator<HierarchyProperty> enumerator = AssetDatabase_Internals.EnumerateAllAssets(searchFilter, false, AssetDatabaseSearchArea.InAssetsOnly);
+                IEnumerator<AssetDatabaseAssetInfo> enumerator = AssetDatabase_Internals.EnumerateAllAssets(searchFilter, false, AssetDatabaseSearchArea.InAssetsOnly);
 
-                if (enumerator.MoveNext())
+                if (enumerator != null && enumerator.MoveNext())
                 {
                     var addedGuids = new HashSet<string>();
 
@@ -823,26 +1008,26 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                     do
                     {
-                        HierarchyProperty current = enumerator.Current;
+                        AssetDatabaseAssetInfo current = enumerator.Current;
 
-                        if (addedGuids.Contains(current.guid) || !current.isMainRepresentation)
+                        if (!current.IsValid)
                         {
                             continue;
                         }
-
-                        AddressableAssetEntry entry = OdinAddressableUtility.CreateFakeAddressableAssetEntry(current.guid);
+                        
+                        AddressableAssetEntry entry = OdinAddressableUtility.CreateFakeAddressableAssetEntry(current.Guid);
 
                         if (listMode == SelectorListMode.Flat)
                         {
-                            var item = new OdinMenuItem(tree, current.name, entry) {Icon = current.icon};
+                            var item = new OdinMenuItem(tree, current.Name, entry) {Icon = current.Icon};
 
                             nonAddressablesItem.ChildMenuItems.Add(item);
                         }
                         else
                         {
-                            string path = AssetDatabase.GetAssetPath(current.instanceID);
+                            string path = current.AssetPath;
 
-                            if (!current.isFolder)
+                            if (!current.IsFolder)
                             {
                                 int extensionEndingIndex = GetExtensionsEndingIndex(path);
 
@@ -854,7 +1039,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                             path = RemoveBaseDirectoryFromAssetPath(path);
 
-                            tree.Add($"{NON_ADDRESSABLES_ITEM_NAME}/{path}", entry, current.icon);
+                            tree.Add($"{NON_ADDRESSABLES_ITEM_NAME}/{path}", entry, current.Icon);
                         }
                     } while (enumerator.MoveNext());
 
@@ -888,6 +1073,36 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             tree.MenuItems.Insert(0, noneItem);
         }
 
+        private static T GetReflectedValue<T>(object target, string memberName, T defaultValue = default)
+        {
+            Type type = target.GetType();
+            FieldInfo field = type.GetField(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+            if (field != null)
+            {
+                object fieldValue = field.GetValue(target);
+
+                if (fieldValue is T fieldResult)
+                {
+                    return fieldResult;
+                }
+            }
+
+            PropertyInfo property = type.GetProperty(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+            if (property != null)
+            {
+                object propertyValue = property.GetValue(target, null);
+
+                if (propertyValue is T propertyResult)
+                {
+                    return propertyResult;
+                }
+            }
+
+            return defaultValue;
+        }
+
         private static int GetExtensionsEndingIndex(string path)
         {
             for (var i = path.Length - 1; i >= 0; i--)
@@ -918,11 +1133,12 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
         private void AddEntriesToTree(OdinMenuTree tree, string groupName, AddressableAssetEntry entry)
         {
-            if (entry == null) return;
+            if (entry == null)
+            {
+                return;
+            }
 
-            var asset = entry.TargetAsset;
-
-            var isFolder = entry.IsFolder || AssetDatabase.IsValidFolder(entry.AssetPath);
+            bool isFolder = entry.IsFolder || AssetDatabase.IsValidFolder(entry.AssetPath);
 
             if (isFolder)
             {
@@ -930,27 +1146,34 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
 
                 if (entry.SubAssets != null)
                 {
-                    foreach (var e in entry.SubAssets)
+                    foreach (AddressableAssetEntry e in entry.SubAssets)
                     {
-                        AddEntriesToTree(tree, groupName, e);
+                        this.AddEntriesToTree(tree, groupName, e);
                     }
                 }
             }
             else 
             {
-                var assetType = asset.GetType();
-                bool inheritsFromFilterType = false;
+                UnityEngine.Object asset = entry.TargetAsset;
 
-                for (int i = 0; i < filterTypes.Length; i++)
+                if (asset == null)
                 {
-                    if (filterTypes[i].IsAssignableFrom(assetType))
+                    return;
+                }
+
+                Type assetType = asset.GetType();
+                var inheritsFromFilterType = false;
+
+                for (var i = 0; i < this.filterTypes.Length; i++)
+                {
+                    if (this.filterTypes[i].IsAssignableFrom(assetType))
                     {
                         inheritsFromFilterType = true;
                         break;
                     }
                 }
 
-                if (inheritsFromFilterType && PassesRestrictions(entry))
+                if (inheritsFromFilterType && this.PassesRestrictions(entry))
                 {
                     string name;
                     if (listMode.Value == SelectorListMode.Group)
@@ -959,7 +1182,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                     }
                     else if (listMode.Value == SelectorListMode.Path)
                     {
-                        name = System.IO.Path.GetFileNameWithoutExtension(entry.AssetPath);
+                        name = string.IsNullOrEmpty(entry.AssetPath) ? asset.name : System.IO.Path.GetFileNameWithoutExtension(entry.AssetPath);
                     }
                     else if (listMode.Value == SelectorListMode.Flat)
                     {
@@ -1013,7 +1236,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                     }
                     else if (listMode.Value == SelectorListMode.Path)
                     {
-                        tree.AddMenuItemAtPath(System.IO.Path.GetDirectoryName(entry.AssetPath), item);
+                        tree.AddMenuItemAtPath(GetMenuPathForEntry(entry), item);
                     }
                     else if (listMode.Value == SelectorListMode.Flat)
                     {
@@ -1021,6 +1244,29 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
                     }
                 }
             }
+        }
+        
+        private static string GetMenuPathForEntry(AddressableAssetEntry entry)
+        {
+            string assetPath = entry.AssetPath;
+
+            // Sub-assets need special handling - e.g. a sprite in an atlas - since they don't store a valid Asset Path
+            if (string.IsNullOrEmpty(assetPath))
+            {
+                string ownerPath = entry.ParentEntry?.AssetPath;
+
+                if (string.IsNullOrEmpty(ownerPath))
+                {
+                    return null;
+                }
+
+                // Nest under the owning asset - putting it next to the owner would replace the owner if they share a name
+                int extensionEndingIndex = GetExtensionsEndingIndex(ownerPath);
+
+                return extensionEndingIndex >= 0 ? ownerPath.Substring(0, extensionEndingIndex) : ownerPath;
+            }
+
+            return System.IO.Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
         }
 
         private bool PassesRestrictions(AddressableAssetEntry entry)
@@ -1299,6 +1545,11 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             {
                 return false;
             }
+            else if (to.InheritsFrom<UnityEngine.Object>() && (comparer.Equals(from, typeof(AddressableAssetEntry)) || comparer.Equals(from, type_AssetEntryTreeViewItem)))
+            {
+                // TryConvert gives the entry's target asset, and fails if that isn't a 'to'.
+                return true;
+            }
             else
             {
                 return false;
@@ -1505,8 +1756,7 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
     public static class OdinAddressableUtility
     {
         private readonly static Action openAddressableWindowAction;
-        private static bool hasLoggedPackablesMissingError = false;
-        
+
         static OdinAddressableUtility()
         {
             var type = TwoWaySerializationBinder.Default.BindToType("UnityEditor.AddressableAssets.GUI.AddressableAssetsWindow") ?? throw new Exception("");
@@ -1713,13 +1963,8 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
             return true;
         }
 
-        internal static TAssetReference CreateAssetReference<TAssetReference>(string guid) where TAssetReference : AssetReference
+        internal static TAssetReference CreateAssetReferenceGuid<TAssetReference>(string guid) where TAssetReference : AssetReference
         {
-            if (string.IsNullOrEmpty(guid))
-            {
-                return null;
-            }
-
             return (TAssetReference) Activator.CreateInstance(typeof(TAssetReference), guid);
         }
 
@@ -1727,12 +1972,12 @@ namespace Sirenix.OdinInspector.Modules.Addressables.Editor
         {
             if (obj == null)
             {
-                return null;
+                return CreateAssetReferenceGuid<TAssetReference>(null);
             }
 
             string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(obj));
 
-            return CreateAssetReference<TAssetReference>(guid);
+            return CreateAssetReferenceGuid<TAssetReference>(guid);
         }
 
         internal static AddressableAssetEntry CreateFakeAddressableAssetEntry(string guid)
