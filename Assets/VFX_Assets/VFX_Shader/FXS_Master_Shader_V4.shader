@@ -1,3 +1,12 @@
+// FXS_Master_Shader_V4(Amplify 생성, URP 12 2D 전용)를 Unity 6(URP 17)에서도 동작하도록 직접 작성한 버전.
+// 프로퍼티 이름, 키워드, 계산식, 렌더 스테이트를 원본과 동일하게 유지한다. 머티리얼 값과 인스펙터(WinterSpringMasterShaderGUI)가 그대로 적용된다.
+//
+// 원본과 다른 점(결과는 동일)
+// - Amplify/ShaderGraph 전용 include(Editor/ShaderGraph/Includes/ShaderPass.hlsl, SurfaceData2D, Debugging2D) 제거
+// - LightMode 태그 없음(SRPDefaultUnlit): 2D 렌더러는 Universal2D와 동일하게 그린다
+// - _RendererColor 곱셈 제거: 파티클/트레일/라인/메시 렌더러에서는 항상 흰색이고, 스프라이트 색은 정점 색으로 들어온다
+// - 원본에서 키워드 pragma가 없어 컴파일되지 않던 ETC1_EXTERNAL_ALPHA, DEBUG_DISPLAY 분기 제거
+// - CBUFFER의 int 필드를 float로 선언(머티리얼에는 float로 저장된다)
 Shader "WinterSpring/VFX/FXS_Master_Shader"
 {
 	Properties
@@ -43,61 +52,29 @@ Shader "WinterSpring/VFX/FXS_Master_Shader"
 		[Enum(UnityEngine.Rendering.CullMode)]_CustomCullMode("CustomCullMode", Int) = 1
 		[Enum(UnityEngine.Rendering.BlendMode)]_BlendRGBSrc("BlendRGBSrc", Int) = 5
 		[Enum(UnityEngine.Rendering.BlendMode)]_BlendRGBDst("BlendRGBDst", Int) = 10
-
-		[HideInInspector][NoScaleOffset] unity_Lightmaps("unity_Lightmaps", 2DArray) = "" {}
-        [HideInInspector][NoScaleOffset] unity_LightmapsInd("unity_LightmapsInd", 2DArray) = "" {}
-        [HideInInspector][NoScaleOffset] unity_ShadowMasks("unity_ShadowMasks", 2DArray) = "" {}
 	}
 
 	SubShader
 	{
 		LOD 0
-
-		
-
 		Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent" }
 
 		Cull [_CustomCullMode]
-		HLSLINCLUDE
-		#pragma target 2.0
-		#pragma prefer_hlslcc gles
-		// ensure rendering platforms toggle list is visible
 
-		#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
-		#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Filtering.hlsl"
-		ENDHLSL
-
-		
 		Pass
 		{
 			Name "Sprite Unlit"
-			Tags { "LightMode"="Universal2D" }
 
 			Blend [_BlendRGBSrc] [_BlendRGBDst], Zero Zero
 			ZTest LEqual
 			ZWrite Off
 			Offset 0 , 0
 			ColorMask RGBA
-			
 
 			HLSLPROGRAM
-
+			#pragma target 2.0
 			#pragma vertex vert
 			#pragma fragment frag
-
-			#define _SURFACE_TYPE_TRANSPARENT 1
-			#define SHADERPASS SHADERPASS_SPRITEUNLIT
-
-			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
-			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Texture.hlsl"
-			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/TextureStack.hlsl"
-			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderGraphFunctions.hlsl"
-			#include "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/ShaderPass.hlsl"
-
-			#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl"
-			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Debug/Debugging2D.hlsl"
 
 			#pragma shader_feature_local _NORMAL_POLAR_ON
 			#pragma shader_feature_local _DISTORTION_CUSTOM_ON
@@ -113,12 +90,14 @@ Shader "WinterSpring/VFX/FXS_Master_Shader"
 			#pragma shader_feature_local _USE_MASK_ON
 			#pragma shader_feature_local _MASK_CUSTOM_ON
 
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-			sampler2D _Normal_Tex;
-			sampler2D _Main_Tex;
-			sampler2D _Dissolve_Tex;
-			sampler2D _Dissolve_SubTex;
-			sampler2D _Mask_Tex;
+			TEXTURE2D(_Normal_Tex);      SAMPLER(sampler_Normal_Tex);
+			TEXTURE2D(_Main_Tex);        SAMPLER(sampler_Main_Tex);
+			TEXTURE2D(_Dissolve_Tex);    SAMPLER(sampler_Dissolve_Tex);
+			TEXTURE2D(_Dissolve_SubTex); SAMPLER(sampler_Dissolve_SubTex);
+			TEXTURE2D(_Mask_Tex);        SAMPLER(sampler_Mask_Tex);
+
 			CBUFFER_START( UnityPerMaterial )
 			float4 _Main_Color;
 			float4 _Edge_Color;
@@ -131,9 +110,9 @@ Shader "WinterSpring/VFX/FXS_Master_Shader"
 			float4 _Normal_Tex_ST;
 			float _Normal_Strength;
 			float _Mask_Upanner;
-			int _BlendRGBDst;
+			float _BlendRGBDst;
 			float _Step_Edge_Thickness;
-			int _BlendRGBSrc;
+			float _BlendRGBSrc;
 			float _Dissolve_Vpanner;
 			float _Dissolve_Upanner;
 			float _Step_Value;
@@ -145,18 +124,16 @@ Shader "WinterSpring/VFX/FXS_Master_Shader"
 			float _Main_Vpanner;
 			float _Main_Upanner;
 			float _Vertex_Normal_Strength;
-			int _CustomCullMode;
+			float _CustomCullMode;
 			CBUFFER_END
-
 
 			struct VertexInput
 			{
 				float4 positionOS : POSITION;
 				float3 normal : NORMAL;
-				float4 tangent : TANGENT;
+				// xy = UV, z = 디졸브 오프셋(Custom Data), w = 마스크 오프셋(Custom Data)
 				float4 uv0 : TEXCOORD0;
 				float4 color : COLOR;
-				
 				UNITY_VERTEX_INPUT_INSTANCE_ID
 			};
 
@@ -165,292 +142,147 @@ Shader "WinterSpring/VFX/FXS_Master_Shader"
 				float4 positionCS : SV_POSITION;
 				float4 texCoord0 : TEXCOORD0;
 				float4 color : TEXCOORD1;
-				float3 positionWS : TEXCOORD2;
-				
 				UNITY_VERTEX_INPUT_INSTANCE_ID
 				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
-			#if ETC1_EXTERNAL_ALPHA
-				TEXTURE2D( _AlphaTex ); SAMPLER( sampler_AlphaTex );
-				float _EnableAlphaTexture;
+			// UV를 중심 기준 극좌표(반지름*2, 각도/2π)로 변환
+			float2 PolarUV(float2 uv)
+			{
+				float2 centered = uv - float2(0.5, 0.5);
+				return float2(length(centered) * 2.0, atan2(centered.x, centered.y) * (1.0 / TWO_PI));
+			}
+
+			// 노멀 왜곡 텍스처 UV: (Custom Distortion 소용돌이) → (극좌표) → (타일링/오프셋 + 흐름)
+			float2 NormalTexUV(float2 uv)
+			{
+				float2 panner = _Normal_Panner_And_Offset.xy;
+			#ifdef _DISTORTION_CUSTOM_ON
+				float2 centered = uv * 2.0 - float2(1, 1);
+				float2 swirl = float2(frac(atan2(centered.x, centered.y) / TWO_PI), length(centered));
+				float2 distortionUV = _Normal_Panner_And_Offset.zw * (panner * _TimeParameters.x + swirl);
+			#else
+				float2 distortionUV = uv;
 			#endif
+			#ifdef _NORMAL_POLAR_ON
+				distortionUV = PolarUV(distortionUV);
+			#endif
+				return distortionUV * _Normal_Tex_ST.xy + _Normal_Tex_ST.zw + _Time.y * panner;
+			}
 
-			float4 _RendererColor;
-
-			
-			VertexOutput vert( VertexInput v  )
+			VertexOutput vert( VertexInput v )
 			{
 				VertexOutput o = (VertexOutput)0;
 				UNITY_SETUP_INSTANCE_ID( v );
 				UNITY_TRANSFER_INSTANCE_ID( v, o );
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO( o );
-				#ifdef _USE_NORMAL_ON
-				// Custom Distortion
-				float2 appendResult425 = float2(_Normal_Panner_And_Offset.x, _Normal_Panner_And_Offset.y);
-				float2 appendResult427 = float2(_Normal_Panner_And_Offset.z, _Normal_Panner_And_Offset.w);
 
+			#ifdef _USE_NORMAL_ON
+				// 노멀 텍스처(xyz) * 정점 노멀 방향으로 정점을 밀어 메시를 출렁이게 한다
+				float3 normalTex = UnpackNormalScale( SAMPLE_TEXTURE2D_LOD( _Normal_Tex, sampler_Normal_Tex, NormalTexUV( v.uv0.xy ), 0.0 ), 1.0 );
+				v.positionOS.xyz += normalTex * v.normal * _Vertex_Normal_Strength;
+			#endif
 
-				float2 temp_output_31_0_g10 = v.uv0.xy * float2(2, 2) - float2( 1,1 );
-
-				float2 appendResult39_g10 = (float2(frac( ( atan2( (temp_output_31_0_g10).x , (temp_output_31_0_g10).y ) / TWO_PI ) ) , length( temp_output_31_0_g10 )));
-				float2 panner54_g10 = appendResult425 * _TimeParameters.x + appendResult39_g10;
-
-				#ifdef _DISTORTION_CUSTOM_ON
-				float2 DistortionUV = appendResult427 * panner54_g10;
-				#else
-				float2 DistortionUV = v.uv0.xy;
-				#endif
-
-
-				// Polar Coordinates
-
-				float2 CenteredUV15_g12 = DistortionUV - float2( 0.5,0.5 );
-				float2 appendResult23_g12 = float2( length( CenteredUV15_g12 ) * 2.0  ,  atan2(CenteredUV15_g12.x , CenteredUV15_g12.y ) * ( 1.0 / TWO_PI ) );
-				#ifdef _NORMAL_POLAR_ON
-				float2 staticSwitch437 = appendResult23_g12;
-				#else
-				float2 staticSwitch437 = DistortionUV;
-				#endif
-
-
-				float2 panner275 = (  staticSwitch437  * _Normal_Tex_ST.xy + _Normal_Tex_ST.zw + _Time.y * appendResult425);
-				float3 tex2DNode286 = UnpackNormalScale( tex2Dlod( _Normal_Tex, float4( panner275, 0, 0.0) ), 1.0f );
-				
-
-				float3 vertexValue = tex2DNode286 * v.normal * _Vertex_Normal_Strength;
-				#else
-				float3 vertexValue = 0;
-				#endif
-
-				v.positionOS.xyz += vertexValue;
-
-				v.normal = v.normal;
-				v.tangent.xyz = v.tangent.xyz;
-
-				VertexPositionInputs vertexInput = GetVertexPositionInputs( v.positionOS.xyz );
-
+				o.positionCS = TransformObjectToHClip( v.positionOS.xyz );
 				o.texCoord0 = v.uv0;
 				o.color = v.color;
-				o.positionCS = vertexInput.positionCS;
-				o.positionWS = vertexInput.positionWS;
-
 				return o;
 			}
 
-			half4 frag( VertexOutput IN  ) : SV_Target
+			half4 frag( VertexOutput IN ) : SV_Target
 			{
 				UNITY_SETUP_INSTANCE_ID( IN );
 				UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX( IN );
 
-				float2 NormalDistortionPanner = _Normal_Panner_And_Offset.xy;
+				float2 uv = IN.texCoord0.xy;
 
-				#ifdef _USE_NORMAL_ON
-
-
-				//Normal Distorion
-
-				#ifdef _DISTORTION_CUSTOM_ON
-
-
-				float2 NormalDistortionoffset = _Normal_Panner_And_Offset.zw;
-
-				float2 NormalDistortionCenter = IN.texCoord0.xy * 2 - float2( 1,1 );
-				float2 NormalDistortionResult = float2(frac( atan2(NormalDistortionCenter.x , NormalDistortionCenter.y) / TWO_PI), length(NormalDistortionCenter));
-				float2 NormalDistortionResultAddPanner = NormalDistortionPanner * _TimeParameters.x + NormalDistortionResult;
-
-				float2 NormalDistorionUV = NormalDistortionoffset * NormalDistortionResultAddPanner;
-				#else
-				float2 NormalDistorionUV = IN.texCoord0.xy;
-				#endif
-
-
-				//Normal Polar Coordinate
-
-				#ifdef _NORMAL_POLAR_ON
-
-				float2 NormalCenteredUV = NormalDistorionUV - float2( 0.5,0.5 );
-				float2 NormalPolarResult = float2( length(NormalCenteredUV)* 2 ,  atan2(NormalCenteredUV.x , NormalCenteredUV.y ) * ( 1 / TWO_PI ) );
-
-				float2 NormalPolarUV = NormalPolarResult;
-				#else
-				float2 NormalPolarUV = NormalDistorionUV;
-				#endif
-
-
-				// Normal Result
-
-				float2 Normalpanner = _Time.y * NormalDistortionPanner;
-
-				float2 uv_Normal_Tex = NormalPolarUV * _Normal_Tex_ST.xy + _Normal_Tex_ST.zw + Normalpanner;
-
-				float3 NormalFinalUV = UnpackNormalScale( tex2D( _Normal_Tex, uv_Normal_Tex), 1.0f );
-
-
-				float2 NormalUV = NormalFinalUV.xy;
-				#else
+				// 노멀 왜곡
+			#ifdef _USE_NORMAL_ON
+				float2 NormalUV = UnpackNormalScale( SAMPLE_TEXTURE2D( _Normal_Tex, sampler_Normal_Tex, NormalTexUV( uv ) ), 1.0 ).xy;
+			#else
 				float2 NormalUV = 0;
-				#endif
+			#endif
 
+				// 메인 UV: (극좌표) → (흐름) → (타일링/오프셋) → (노멀 왜곡)
+				float2 PolarResultUV = PolarUV( uv );
+			#ifdef _MAIN_POLAR_ON
+				float2 MainFinalUV = PolarResultUV;
+			#else
+				float2 MainFinalUV = uv;
+			#endif
+			#ifdef _MAIN_PANNER_ON
+				MainFinalUV = _Time.y * float2( _Main_Upanner, _Main_Vpanner ) + MainFinalUV;
+			#endif
+				float2 MainUV = MainFinalUV * _Main_Tex_ST.xy + _Main_Tex_ST.zw + NormalUV * _Normal_Strength;
+				float4 MainTex = SAMPLE_TEXTURE2D( _Main_Tex, sampler_Main_Tex, MainUV );
 
-				// Main Polar Coordinate
-
-
-				float2 CenteredUV = IN.texCoord0.xy - float2( 0.5,0.5 );
-
-				float2 PolarResultUV = float2( length(CenteredUV) * 2.0 ,  atan2(CenteredUV.x , CenteredUV.y ) * ( 1.0 / TWO_PI )  );
-
-
-				#ifdef _MAIN_POLAR_ON
-
-				float2 MainPolarUV = PolarResultUV;
+				// 서브 컬러 그라데이션
+			#ifdef _USE_SUB_COLOR_ON
+				#if defined(_SUB_COLOR_UV_HORIZONTAL)
+				float SubColorUVDirection = uv.y;
 				#else
-				float2 MainPolarUV = IN.texCoord0.xy;
+				float SubColorUVDirection = uv.x;
 				#endif
-
-
-				// Main Panner
-				#ifdef _MAIN_PANNER_ON
-
-				float2 MainPanner = float2(_Main_Upanner , _Main_Vpanner);
-				float2 MainPannerResult =  _Time.y * MainPanner + MainPolarUV;
-
-				float2 MainFinalUV = MainPannerResult;
-				#else
-				float2 MainFinalUV = MainPolarUV;
-				#endif
-
-
-				// Main Result
-
-				float2 uv_Main_Tex = MainFinalUV * _Main_Tex_ST.xy + _Main_Tex_ST.zw;
-
-				float2 MainUV = uv_Main_Tex + NormalUV * _Normal_Strength;
-
-				float4 MainTex = tex2D( _Main_Tex, MainUV);
-
-				// Sub Color
-
-				#ifdef _USE_SUB_COLOR_ON
-
-				#if defined(_SUB_COLOR_UV_VERTICAL)
-				float SubColorUVDirection = IN.texCoord0.x;
-				#elif defined(_SUB_COLOR_UV_HORIZONTAL)
-				float SubColorUVDirection = IN.texCoord0.y;
-				#else
-				float SubColorUVDirection = IN.texCoord0.x;
-				#endif
-
-				float SubColorlerp = saturate((SubColorUVDirection - _Sub_Color_Offset) / _Sub_Color_Hardness + 0.5);
-
-
-				float4 SubColorSet = lerp(_Main_Color, _Sub_Color, SubColorlerp);
-				#else
+				float SubColorlerp = saturate( ( SubColorUVDirection - _Sub_Color_Offset ) / _Sub_Color_Hardness + 0.5 );
+				float4 SubColorSet = lerp( _Main_Color, _Sub_Color, SubColorlerp );
+			#else
 				float4 SubColorSet = _Main_Color;
-				#endif
+			#endif
 
-				// Subcolor Result
+				float4 MainColorResult = SubColorSet * IN.color * pow( MainTex.r, _Main_Power ) * _Main_Intensity;
 
-				float4 MainColorResult = SubColorSet * IN.color * pow(MainTex.r, _Main_Power) * _Main_Intensity;
-
-
-
-				// Dissolve Tex
-
-				#ifdef _USE_DISSOLVE_ON
-
-				float2 DissolvePanner = (float2(_Dissolve_Upanner , _Dissolve_Vpanner));
-
+				// 디졸브
+			#ifdef _USE_DISSOLVE_ON
 				#ifdef _DISSOLVE_POLAR_ON
 				float2 DissolvePolarUV = PolarResultUV;
 				#else
-				float2 DissolvePolarUV = IN.texCoord0.xy;
+				float2 DissolvePolarUV = uv;
 				#endif
-
-				float2 DissolveResultUV = DissolvePolarUV * _Dissolve_Tex_ST.xy + _Time.y * DissolvePanner + _Dissolve_Tex_ST.zw;
-
-
-				//Sub Dissolve Tex
-
-				float2 uv_Dissolve_SubTex = IN.texCoord0.xy * _Dissolve_SubTex_ST.xy + _Dissolve_SubTex_ST.zw;
+				float2 DissolveResultUV = DissolvePolarUV * _Dissolve_Tex_ST.xy + _Time.y * float2( _Dissolve_Upanner, _Dissolve_Vpanner ) + _Dissolve_Tex_ST.zw;
 
 				#ifdef _SUB_DISSOLVE_ON
-				float SubTexColor = tex2D( _Dissolve_SubTex, uv_Dissolve_SubTex).r;
+				float SubTexColor = SAMPLE_TEXTURE2D( _Dissolve_SubTex, sampler_Dissolve_SubTex, uv * _Dissolve_SubTex_ST.xy + _Dissolve_SubTex_ST.zw ).r;
 				#else
 				float SubTexColor = 1.0;
 				#endif
 
-				//Dissolve Step and Result
-
-				float AllDissolveTexColor = saturate( IN.texCoord0.z +  tex2D( _Dissolve_Tex, DissolveResultUV).r * SubTexColor );
-				float LowStepDissolve = step( _Step_Value , AllDissolveTexColor);
-				float HighStepDissolve = step( ( _Step_Value + ( ( 1.0 - _Step_Value ) * _Step_Edge_Thickness ) ) , AllDissolveTexColor);
+				float AllDissolveTexColor = saturate( IN.texCoord0.z + SAMPLE_TEXTURE2D( _Dissolve_Tex, sampler_Dissolve_Tex, DissolveResultUV ).r * SubTexColor );
 				#ifdef _USE_STEP_ON
-				float4 DissolveStep = ((LowStepDissolve - HighStepDissolve) * _Edge_Color) * MainTex +(HighStepDissolve * MainColorResult);
+				// 딱 끊기는 디졸브 + 경계선 색
+				float LowStepDissolve = step( _Step_Value, AllDissolveTexColor );
+				float HighStepDissolve = step( _Step_Value + ( 1.0 - _Step_Value ) * _Step_Edge_Thickness, AllDissolveTexColor );
+				float4 MainDissolve = ( LowStepDissolve - HighStepDissolve ) * _Edge_Color * MainTex + HighStepDissolve * MainColorResult;
 				float StepAlpha = LowStepDissolve;
 				#else
-				float4 DissolveStep = MainColorResult;
+				float4 MainDissolve = MainColorResult;
 				float StepAlpha = AllDissolveTexColor;
 				#endif
-
-
-				float4 MainDissolve = DissolveStep;
 				float DissolveAlpha = MainTex.r * StepAlpha;
-				#else
+			#else
 				float4 MainDissolve = MainColorResult;
 				float DissolveAlpha = MainTex.r;
-				#endif
+			#endif
 
-
-				//Mask Result
-
-				float2 MaskPanner = (float2(_Mask_Upanner , _Mask_Vpanner));
-				float2 uv_Mask_Tex = IN.texCoord0.xy * _Mask_Tex_ST.xy + _Mask_Tex_ST.zw;
-				float2 MaskPannerUV = _Time.y * MaskPanner + uv_Mask_Tex;
+				// 마스크
+			#ifdef _USE_MASK_ON
+				float2 MaskUV = _Time.y * float2( _Mask_Upanner, _Mask_Vpanner ) + ( uv * _Mask_Tex_ST.xy + _Mask_Tex_ST.zw );
 				#ifdef _MASK_CUSTOM_ON
-				float2 MaskCustomUV = (MaskPannerUV + IN.texCoord0.w );
-				#else
-				float2 MaskCustomUV = MaskPannerUV;
+				MaskUV += IN.texCoord0.w;
 				#endif
-
-				#ifdef _USE_MASK_ON
-				float MaskAlpha = tex2D( _Mask_Tex, MaskCustomUV).r;
-				#else
+				float MaskAlpha = SAMPLE_TEXTURE2D( _Mask_Tex, sampler_Mask_Tex, MaskUV ).r;
+			#else
 				float MaskAlpha = 1.0;
-				#endif
+			#endif
 
-				
-				float4 Color = float4(MainDissolve.r, MainDissolve.g, MainDissolve.b, (IN.color.a * saturate((MaskAlpha * DissolveAlpha))));
+				float4 Color = float4( MainDissolve.rgb, IN.color.a * saturate( MaskAlpha * DissolveAlpha ) );
 
-				#if ETC1_EXTERNAL_ALPHA
-					float4 alpha = SAMPLE_TEXTURE2D( _AlphaTex, sampler_AlphaTex, IN.texCoord0.xy );
-					Color.a = lerp( Color.a, alpha.r, _EnableAlphaTexture );
-				#endif
-
-				#if defined(DEBUG_DISPLAY)
-				SurfaceData2D surfaceData;
-				InitializeSurfaceData(Color.rgb, Color.a, surfaceData);
-				InputData2D inputData;
-				InitializeInputData(IN.positionWS.xy, half2(IN.texCoord0.xy), inputData);
-				half4 debugColor = 0;
-
-				SETUP_DEBUG_DATA_2D(inputData, IN.positionWS);
-
-				if (CanDebugOverrideOutputColor(surfaceData, inputData, debugColor))
-				{
-					return debugColor;
-				}
-				#endif
-
-				Color *= IN.color * _RendererColor;
+				// 원본과 동일하게 정점 색을 한 번 더 곱한다(색은 정점 색 제곱, 알파도 제곱)
+				Color *= IN.color;
 				return Color;
 			}
-
 			ENDHLSL
 		}
-				
 	}
 	CustomEditor "WinterSpringMasterShaderGUI"
 	Fallback "Hidden/InternalErrorShader"
-	
 }
