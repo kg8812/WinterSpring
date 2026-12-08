@@ -8,7 +8,7 @@
 // - 행: 직교+CustomData / 직교 / 원근+CustomData / 직교+2D 라이트(USE_SHAPE_LIGHT_TYPE_0)
 // - 메시: 20x20 양면 그리드, 기울어진 노멀, 정점 색, uv0.zw/uv1/uv2 = Custom Data
 // - 패스: LightMode 기준 Universal2D → SRPDefaultUnlit(태그 없음) → UniversalForward → 0번
-// - 카메라 환경 고정: 화면 색(_CameraOpaqueTexture), 깊이(_CameraDepthTexture), 메인 라이트, 카메라 파라미터
+// - 카메라 환경 고정: 화면 색(_CameraOpaqueTexture, 2D는 _CameraSortingLayerTexture), 깊이(_CameraDepthTexture), 메인 라이트, 카메라 파라미터
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -177,14 +177,14 @@ namespace Migration
             readonly Dictionary<int, Vector4> savedVectors = new Dictionary<int, Vector4>();
             readonly string[] vectorGlobals = { "_Time", "_TimeParameters", "_SinTime", "_CosTime", "unity_DeltaTime",
                 "_ScreenParams", "_ScaledScreenParams", "_ProjectionParams", "_ZBufferParams", "unity_OrthoParams", "_WorldSpaceCameraPos",
-                "_RTHandleScale", "_CameraOpaqueTexture_TexelSize", "_CameraDepthTexture_TexelSize",
+                "_RTHandleScale", "_CameraOpaqueTexture_TexelSize", "_CameraDepthTexture_TexelSize", "_CameraSortingLayerTexture_TexelSize",
                 "_MainLightPosition", "_MainLightColor", "_AdditionalLightsCount",
                 "_RendererColor", "unity_SpriteColor", "unity_SpriteProps",
                 "_ShapeLightBlendFactors0", "_ShapeLightMaskFilter0", "_ShapeLightInvertedFilter0" };
             readonly Dictionary<int, float> savedFloats = new Dictionary<int, float>();
             readonly string[] floatGlobals = { "_HDREmulationScale", "_UseSceneLighting" };
             readonly Dictionary<int, Texture> savedTextures = new Dictionary<int, Texture>();
-            readonly string[] textureGlobals = { "_CameraOpaqueTexture", "_CameraDepthTexture", "_ShapeLightTexture0" };
+            readonly string[] textureGlobals = { "_CameraOpaqueTexture", "_CameraDepthTexture", "_CameraSortingLayerTexture", "_ShapeLightTexture0" };
 
             public RenderContext()
             {
@@ -282,6 +282,9 @@ namespace Migration
                         // 카메라 텍스처와 메인 라이트 (실제 렌더링에서는 URP가 넣어 주는 값)
                         cmd.SetGlobalTexture("_CameraOpaqueTexture", sceneColorTex);
                         cmd.SetGlobalVector("_CameraOpaqueTexture_TexelSize", new Vector4(1f / 32, 1f / 32, 32, 32));
+                        // 2D 렌더러의 화면 텍스처 (Shader Graph/CFXR 왜곡 셰이더가 2D에서 읽는 값)
+                        cmd.SetGlobalTexture("_CameraSortingLayerTexture", sceneColorTex);
+                        cmd.SetGlobalVector("_CameraSortingLayerTexture_TexelSize", new Vector4(1f / 32, 1f / 32, 32, 32));
                         cmd.SetGlobalTexture("_CameraDepthTexture", sceneDepthTex);
                         cmd.SetGlobalVector("_CameraDepthTexture_TexelSize", new Vector4(1f / 32, 1f / 32, 32, 32));
                         cmd.SetGlobalVector("_MainLightPosition", new Vector4(0.3f, 0.8f, -0.5f, 0f).normalized);
