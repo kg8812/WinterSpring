@@ -84,7 +84,7 @@ namespace Apis.SkillTree
             seq.AppendInterval(duration);
             seq.onUpdate += () =>
             {
-                player.Mecanim.UpdateAnimation();
+                player.Mecanim.Update(0f);
             };
             seq.AppendCallback(() =>
             {

@@ -39,12 +39,10 @@ namespace Spine.Unity.Examples {
 		public const string DefaultStraightAlphaShader = "Sprites/Default";
 
 		#region Inspector
-        
 		public bool attachOnStart = true;
 		public bool overrideAnimation = true;
-		public Sprite[] sprites;
-		[SpineSlot] public string[] slots;
-        
+		public Sprite sprite;
+		[SpineSlot] public string slot;
 		#endregion
 
 #if UNITY_EDITOR
@@ -60,31 +58,22 @@ namespace Spine.Unity.Examples {
 				applyPMA = skeletonGraphic != null && skeletonGraphic.MeshGenerator.settings.pmaVertexColors;
 			}
 
-            int index = 0;
-            
 			if (applyPMA) {
 				try {
-
-                    foreach (var sprite in sprites)
-                    {
-                        if (sprite == null)
-                        {
-                            break;
-                        }
-                        index++;
-                        sprite.texture.GetPixel(0, 0);
-                    }
-                } catch (UnityException e) {
-					Debug.LogFormat("Texture of {0} ({1}) is not read/write enabled. SpriteAttacher requires this in order to work with a SkeletonRenderer that renders premultiplied alpha. Please check the texture settings.", sprites[index].name, sprites[index].texture.name);
-					UnityEditor.EditorGUIUtility.PingObject(sprites[index].texture);
+					if (sprite == null)
+						return;
+					sprite.texture.GetPixel(0, 0);
+				} catch (UnityException e) {
+					Debug.LogFormat("Texture of {0} ({1}) is not read/write enabled. SpriteAttacher requires this in order to work with a SkeletonRenderer that renders premultiplied alpha. Please check the texture settings.", sprite.name, sprite.texture.name);
+					UnityEditor.EditorGUIUtility.PingObject(sprite.texture);
 					throw e;
 				}
 			}
 		}
 #endif
 
-		RegionAttachment[] attachments;
-		Slot[] spineSlots;
+		RegionAttachment attachment;
+		Slot spineSlot;
 		bool applyPMA;
 
 		static Dictionary<Texture, AtlasPage> atlasPageCache;
@@ -114,7 +103,7 @@ namespace Spine.Unity.Examples {
 		}
 
 		public void Initialize (bool overwrite = true) {
-			if (overwrite || attachments == null) {
+			if (overwrite || attachment == null) {
 				// Get the applyPMA value.
 				ISkeletonComponent skeletonComponent = GetComponent<ISkeletonComponent>();
 				SkeletonRenderer skeletonRenderer = skeletonComponent as SkeletonRenderer;
@@ -135,19 +124,12 @@ namespace Spine.Unity.Examples {
 					}
 				}
 
-                spineSlots = new Slot[slots.Length];
-                attachments = new RegionAttachment[sprites.Length];
-                
-                for (int i = 0; i < slots.Length; i++)
-                {
-                    spineSlots[i] ??= skeletonComponent.Skeleton.FindSlot(slots[i]);
-                    Shader attachmentShader = applyPMA ? Shader.Find(DefaultPMAShader) : Shader.Find(DefaultStraightAlphaShader);
-                    if (sprites[i] == null)
-                        attachments[i] = null;
-                    else
-                        attachments[i] = applyPMA ? sprites[i].ToRegionAttachmentPMAClone(attachmentShader) : 
-                            sprites[i].ToRegionAttachment(SpriteAttacher.GetPageFor(sprites[i].texture, attachmentShader));
-                }
+				spineSlot = spineSlot ?? skeletonComponent.Skeleton.FindSlot(slot);
+				Shader attachmentShader = applyPMA ? Shader.Find(DefaultPMAShader) : Shader.Find(DefaultStraightAlphaShader);
+				if (sprite == null)
+					attachment = null;
+				else
+					attachment = applyPMA ? sprite.ToRegionAttachmentPMAClone(attachmentShader) : sprite.ToRegionAttachment(SpriteAttacher.GetPageFor(sprite.texture, attachmentShader));
 			}
 		}
 
@@ -159,14 +141,8 @@ namespace Spine.Unity.Examples {
 
 		/// <summary>Update the slot's attachment to the Attachment generated from the sprite.</summary>
 		public void Attach () {
-
-            for (int i = 0; i < spineSlots.Length; i++)
-            {
-                if (spineSlots[i] != null)
-                {
-                    spineSlots[i].Attachment = attachments[i];
-                }
-            }
+			if (spineSlot != null)
+				spineSlot.Attachment = attachment;
 		}
 
 	}

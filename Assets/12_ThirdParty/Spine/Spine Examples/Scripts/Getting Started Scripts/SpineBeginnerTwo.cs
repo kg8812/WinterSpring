@@ -81,8 +81,7 @@ namespace Spine.Unity.Examples {
 				// SetAnimation sets the animation and starts playing it from the beginning.
 				// Common Mistake: If you keep calling it in Update, it will keep showing the first pose of the animation, do don't do that.
 
-                TrackEntry entry =spineAnimationState.SetAnimation(0, walkAnimationName, true);
-                
+				spineAnimationState.SetAnimation(0, walkAnimationName, true);
 				yield return new WaitForSeconds(runWalkDuration);
 
 				spineAnimationState.SetAnimation(0, runAnimationName, true);
