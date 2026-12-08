@@ -144,7 +144,7 @@ public class JururuAttack2 : BossAttackCollider
         if (isAtked)
         {
             target.Rb.transform.position = hitPos.position;
-            target.Rb.velocity = Vector2.zero;
+            target.Rb.linearVelocity = Vector2.zero;
         }
     }
 

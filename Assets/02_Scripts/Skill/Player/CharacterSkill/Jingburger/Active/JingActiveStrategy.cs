@@ -102,7 +102,7 @@ public partial class JingburgerActiveSkill
         public void Use(Projectile rasengan)
         {
             rasengan.firstVelocity = Vector2.zero;
-            rasengan.rigid.velocity = Vector2.zero;
+            rasengan.rigid.linearVelocity = Vector2.zero;
             if (Mathf.Approximately(rasengan.duration, 0))
             {
                 rasengan.Destroy(tree.distance / tree.speed);

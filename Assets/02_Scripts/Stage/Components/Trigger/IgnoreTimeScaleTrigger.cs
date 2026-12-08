@@ -56,7 +56,7 @@ namespace chamwhy
         {
             if (!_use) return;
             
-            col.OverlapCollider(_filter, _results);
+            col.Overlap(_filter, _results);
 
             foreach (var prev in _prevTriggerHits)
             {

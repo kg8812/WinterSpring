@@ -73,7 +73,7 @@ namespace Apis
                 lastPos = rb.position;
             }).SetUpdate(UpdateType.Fixed).OnComplete(() =>
             {
-                rb.velocity = vel;
+                rb.linearVelocity = vel;
             });
             collid.enabled = true;
             return seq;

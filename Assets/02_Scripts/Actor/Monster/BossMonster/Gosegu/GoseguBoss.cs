@@ -386,7 +386,7 @@ namespace Apis
         {
             if (collision.gameObject.layer == LayerMasks.Wall)
             {
-                Rb.velocity = Vector2.zero;
+                Rb.linearVelocity = Vector2.zero;
                 xTween?.Kill();
                 if (seq != null && seq.IsActive())
                 {

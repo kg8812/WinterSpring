@@ -174,7 +174,7 @@ public class ClimbDetector : MonoBehaviour
         !Player.ActorMovement.CheckClimb()) return false;
 
         // 등반은 공중 동작 시 최고점 이후부터 가능하도록(점프 상승 중 등반 막기 위해, 대쉬 중은 예외) 
-        if (!Player.IsDash && Player.Rb.velocity.y >= 0) return false;
+        if (!Player.IsDash && Player.Rb.linearVelocity.y >= 0) return false;
 
         return true;
     }

@@ -15,16 +15,16 @@ public partial class SeguMecha : Summon, IDashUser, IMovable , IPlayer , IPhysic
         private SeguMecha drone;
         public void OnEnter(SeguMecha t)
         {
-            t.Rb.velocity = new Vector2(0, t.Rb.velocity.y);
+            t.Rb.linearVelocity = new Vector2(0, t.Rb.linearVelocity.y);
 
             if (t.onAir)
             {
-                t.Rb.velocity = new Vector2(0, t.Rb.velocity.y);
+                t.Rb.linearVelocity = new Vector2(0, t.Rb.linearVelocity.y);
                 t.Rb.gravityScale = t.ActorMovement.GravityScale;
             }
             else
             {
-                t.Rb.velocity = Vector2.zero;   
+                t.Rb.linearVelocity = Vector2.zero;   
             }
 
             drone = t;
@@ -139,7 +139,7 @@ public partial class SeguMecha : Summon, IDashUser, IMovable , IPlayer , IPhysic
             mecha.BlockIdle = true;
             
             mecha.Rb.gravityScale = 0;
-            mecha.Rb.velocity = new Vector2(mecha.Rb.velocity.x, 0);
+            mecha.Rb.linearVelocity = new Vector2(mecha.Rb.linearVelocity.x, 0);
 
             mecha.ExecuteEvent(EventType.OnDash, new EventParameters(mecha));
 
@@ -385,7 +385,7 @@ public partial class SeguMecha : Summon, IDashUser, IMovable , IPlayer , IPhysic
     
     public virtual void CorrectingPlayerPosture(bool isLanding = true /* 바닥에 맞게 할지 여부 */)
     {
-        Rb.velocity = Vector2.zero;
+        Rb.linearVelocity = Vector2.zero;
 
         if (isLanding)
         {

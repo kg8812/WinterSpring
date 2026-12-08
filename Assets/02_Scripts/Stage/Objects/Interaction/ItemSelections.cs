@@ -26,7 +26,7 @@ public class ItemSelections : SingleUseInteraction
         
         for (int i = 0; i < count; i++)
         {
-            dropItems[i].rigid.velocity = Vector2.zero;
+            dropItems[i].rigid.linearVelocity = Vector2.zero;
             dropItems[i].transform.position = transform.position + Vector3.right * (-length / 2 + i * padding);
         }
         whenDropped.Invoke();

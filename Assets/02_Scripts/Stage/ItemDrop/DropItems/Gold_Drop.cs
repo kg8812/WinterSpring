@@ -108,7 +108,7 @@ namespace chamwhy
             {
                 sp.enabled = true;
                 float dForce = Random.Range(goldMinForce, goldMaxForce);
-                rigid.velocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * dForce;
+                rigid.linearVelocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * dForce;
                 if (!ReferenceEquals(player, null))
                 {
                     StartCoroutine(CheckPlayerPos());
@@ -117,7 +117,7 @@ namespace chamwhy
             else
             {
                 ps.Play();
-                rigid.velocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * lobbyGoldForce;
+                rigid.linearVelocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * lobbyGoldForce;
                 if (!ReferenceEquals(player, null))
                 {
                     StartCoroutine(LobbyGoldDelay());
@@ -140,12 +140,12 @@ namespace chamwhy
             if (goldType == GoldType.LobbyGold && lobbyGoldFired)
             {
                 Vector2 followVec = player.Position - myTrans.position;
-                Vector2 curVec = rigid.velocity;
+                Vector2 curVec = rigid.linearVelocity;
                 Vector2 toVec =
                     Vector2.Lerp(curVec.normalized, followVec.normalized, lobbyGoldFollowPower * Time.fixedDeltaTime).normalized *
                     curVec.magnitude;
 
-                rigid.velocity = toVec;
+                rigid.linearVelocity = toVec;
             }
         }
 
@@ -176,7 +176,7 @@ namespace chamwhy
             if (isInteractable && goldType == GoldType.LobbyGold && other.gameObject.CompareTag("Player"))
             {
                 lobbyGoldFired = false;
-                rigid.velocity = Vector2.zero;
+                rigid.linearVelocity = Vector2.zero;
                 InvokeInteraction();
             }
         }

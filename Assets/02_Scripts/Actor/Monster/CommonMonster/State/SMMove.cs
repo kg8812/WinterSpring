@@ -65,11 +65,11 @@ namespace chamwhy.CommonMonster2
 
         public void OnExit()
         {
-            if (_cM.Rb.velocity.x != 0)
+            if (_cM.Rb.linearVelocity.x != 0)
             {
                 if (_cM.ActorMovement.dirVec.x == 0) return;
-                _cM.Rb.velocity -= _cM.ActorMovement.dirVec *
-                                   (_cM.Rb.velocity.x / _cM.ActorMovement.dirVec.x);
+                _cM.Rb.linearVelocity -= _cM.ActorMovement.dirVec *
+                                   (_cM.Rb.linearVelocity.x / _cM.ActorMovement.dirVec.x);
             }
         }
 

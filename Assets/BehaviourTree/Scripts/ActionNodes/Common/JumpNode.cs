@@ -38,7 +38,7 @@ namespace Apis.BehaviourTreeTool
         void Jump()
         {
             _actor.Rb.DOKill();
-            _actor.Rb.velocity = Vector2.zero;
+            _actor.Rb.linearVelocity = Vector2.zero;
             Vector2 endPos = (Vector2)_actor.transform.position + Vector2.right * (distance *  (isBackDash ? -1 : 1));
             var tweens = mover.ActorMovement.DoJumpTween(jumpTime, jumpPower, endPos, LayerMasks.Wall);
 
@@ -48,7 +48,7 @@ namespace Apis.BehaviourTreeTool
             yTween.SetAutoKill(true);
             yTween.onKill += () =>
             {
-                _actor.Rb.velocity = Vector2.zero;
+                _actor.Rb.linearVelocity = Vector2.zero;
                 success = true;
                 _actor.animator.SetTrigger("DashEnd");
                 if (isSkip) isFinished = true;

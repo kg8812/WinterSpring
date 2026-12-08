@@ -285,13 +285,13 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
 
     public void Jump(float jumpVelocity)
     {
-        _mover.Rb.velocity = new Vector2(_mover.Rb.velocity.x, jumpVelocity);
+        _mover.Rb.linearVelocity = new Vector2(_mover.Rb.linearVelocity.x, jumpVelocity);
         _mover.Rb.gravityScale = GravityScale;
     }
 
     public void StopWithFall()
     {
-        _mover.Rb.velocity = new Vector2(0, _mover.Rb.velocity.y);
+        _mover.Rb.linearVelocity = new Vector2(0, _mover.Rb.linearVelocity.y);
     }
 
     /// <summary>
@@ -300,7 +300,7 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
     public void Stop()
     {
         _mover.Rb.DOKill();
-        _mover.Rb.velocity = Vector2.zero;
+        _mover.Rb.linearVelocity = Vector2.zero;
     }
 
     public void Move(EActorDirection direction, float ratio, bool isFly = false)
@@ -315,7 +315,7 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
     {
         // lerp를 vel기준에서 actor의 velocity 기준으로 변경했습니다.
         // 넉백같이 velocity를 순간적으로 변경하는 경우 때문임
-        float vel = Mathf.Lerp(_mover.Rb.velocity.x, _mover.MoveSpeed * rl * 0.01f * ratio, Time.deltaTime * 5);
+        float vel = Mathf.Lerp(_mover.Rb.linearVelocity.x, _mover.MoveSpeed * rl * 0.01f * ratio, Time.deltaTime * 5);
         if (isFly)
         {
             dirVec = new Vector2(1.0f, 0) * vel;
@@ -358,8 +358,8 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
                     float angle = Vector2.Angle(Vector2.right * rl, dir);
                     if (angle is < 45 and > 3)
                     {
-                        float crl = _mover.Rb.velocity.x > 0 ? 1 : -1;
-                        vel = Mathf.Lerp(_mover.Rb.velocity.magnitude * crl, _mover.MoveSpeed * rl * 0.01f * ratio,
+                        float crl = _mover.Rb.linearVelocity.x > 0 ? 1 : -1;
+                        vel = Mathf.Lerp(_mover.Rb.linearVelocity.magnitude * crl, _mover.MoveSpeed * rl * 0.01f * ratio,
                             Time.deltaTime * 5);
                         dirVec = dir * Mathf.Abs(vel);
                     }
@@ -384,11 +384,11 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
             //-> 자잘한 y방향 워블 무시용인거 같은데 없으면 어떻게 되는지 모르겠음
             if (isStick)
             {
-                _mover.Rb.velocity = dirVec * dragFactor;
+                _mover.Rb.linearVelocity = dirVec * dragFactor;
             }
             else
             {
-                _mover.Rb.velocity = new Vector2(vel, _mover.Rb.velocity.y);
+                _mover.Rb.linearVelocity = new Vector2(vel, _mover.Rb.linearVelocity.y);
             }
         }
 
@@ -484,7 +484,7 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
 
         _mover.Rb.gravityScale = GravityScale;
         // 넉백 자체에 velocity 초기화 추가
-        _mover.Rb.velocity = Vector2.zero;
+        _mover.Rb.linearVelocity = Vector2.zero;
         _mover.Rb.AddForce(force, ForceMode2D.Impulse);
     }
 

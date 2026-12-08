@@ -66,7 +66,7 @@ public class FragmentDestroyable : DestroyableObject
             for (int i = 0; i < fragments.Count; i++)
             {
                 fragments[i].bodyType = RigidbodyType2D.Dynamic;
-                fragments[i].velocity = Vector2.zero;
+                fragments[i].linearVelocity = Vector2.zero;
                 fragments[i].gravityScale = gravityScale;
                 Vector2 dir = transform.position - parameters.user.transform.position;
                 fragments[i].AddForceAtPosition(dir.normalized * force, parameters.user.transform.position, ForceMode2D.Impulse);

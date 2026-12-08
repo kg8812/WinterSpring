@@ -101,7 +101,7 @@ namespace Apis.SkillTree
                 };
                 player.Attack(temp);
                 player.RemoveInvincibility(guid);
-                player.animator.updateMode = AnimatorUpdateMode.AnimatePhysics;
+                player.animator.updateMode = AnimatorUpdateMode.Fixed;
                 GameManager.instance.RemovePause(pauseGuid);
                 
                 skill.Heal(new EventParameters(player,monster));

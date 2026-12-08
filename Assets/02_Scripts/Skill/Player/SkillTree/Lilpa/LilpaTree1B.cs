@@ -63,8 +63,8 @@ namespace Apis.SkillTree
                 }
                 dagger.AddAtkEventOnce(AddStack);
                 dagger.Fire(false);
-                dagger.rigid.velocity = Quaternion.AngleAxis(30 * Mathf.Pow(-1, i), Vector3.forward) *
-                                        dagger.rigid.velocity; 
+                dagger.rigid.linearVelocity = Quaternion.AngleAxis(30 * Mathf.Pow(-1, i), Vector3.forward) *
+                                        dagger.rigid.linearVelocity; 
             }
         }
         

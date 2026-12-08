@@ -259,7 +259,7 @@ public abstract partial class Actor : MonoBehaviour, IOnHit, IOnHitReaction, IAt
     {
         if (maxVelocity > 0)
         {
-            Rb.velocity = Vector2.ClampMagnitude(Rb.velocity, maxVelocity);
+            Rb.linearVelocity = Vector2.ClampMagnitude(Rb.linearVelocity, maxVelocity);
         }
     }
 

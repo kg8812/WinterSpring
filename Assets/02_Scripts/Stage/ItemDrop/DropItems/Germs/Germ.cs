@@ -39,7 +39,7 @@ namespace chamwhy
             Init();
             isInteractable = true;
             float dAngle = UnityEngine.Random.Range(-radius / 2, radius / 2);
-            rigid.velocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * germForce;
+            rigid.linearVelocity = (Quaternion.Euler(0f, 0f, dAngle) * Vector2.up) * germForce;
             _canJoop = false;
             if (!ReferenceEquals(player, null))
             {
@@ -54,12 +54,12 @@ namespace chamwhy
         private void FixedUpdate()
         {
             Vector2 followVec = player.Position - transform.position;
-            Vector2 curVec = rigid.velocity;
+            Vector2 curVec = rigid.linearVelocity;
             Vector2 toVec =
                 Vector2.Lerp(curVec.normalized, followVec.normalized, followPower * Time.fixedDeltaTime).normalized *
                 curVec.magnitude;
 
-            rigid.velocity = toVec;
+            rigid.linearVelocity = toVec;
         }
         
         private IEnumerator JoopDelay()
@@ -74,7 +74,7 @@ namespace chamwhy
             if (_canJoop && isInteractable && other.gameObject.CompareTag("Player"))
             {
                 _canJoop = false;
-                rigid.velocity = Vector2.zero;
+                rigid.linearVelocity = Vector2.zero;
                 InvokeInteraction();
             }
         }

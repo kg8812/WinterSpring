@@ -249,10 +249,10 @@ public partial class Player : Actor
     private Tweener dashLandingTweener;
     public Tweener DashLanding(float time, float distance, DG.Tweening.Ease graph)
     {
-        Vector2 tempSpeed = Rb.velocity;
-        Rb.velocity = Vector2.zero;
+        Vector2 tempSpeed = Rb.linearVelocity;
+        Rb.linearVelocity = Vector2.zero;
         dashLandingTweener = ActorMovement.DashTemp(time, distance, false, graph);
-        dashLandingTweener.onComplete += () => Rb.velocity = tempSpeed; 
+        dashLandingTweener.onComplete += () => Rb.linearVelocity = tempSpeed; 
         return dashLandingTweener;
     }
 

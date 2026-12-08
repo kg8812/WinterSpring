@@ -443,7 +443,7 @@ public partial class Player : IDashUser , IMovable , IPlayer
         animator.SetInteger("direction", (int)input);
         if (Direction != input)
         {
-            Rb.velocity = new Vector2(0,Rb.velocity.y);
+            Rb.linearVelocity = new Vector2(0,Rb.linearVelocity.y);
             base.SetDirection(input);
             StateEvent.ExecuteEventOnce(EventType.OnTurn, null);
             AnimController.SetTrigger(EAnimationTrigger.Turn);
@@ -467,7 +467,7 @@ public partial class Player : IDashUser , IMovable , IPlayer
     // 포탈 등 이동했을 때 자세 교정
     public virtual void CorrectingPlayerPosture(bool isLanding = true /* 바닥에 맞게 할지 여부 */)
     {
-        Rb.velocity = Vector2.zero;
+        Rb.linearVelocity = Vector2.zero;
 
         if (isLanding)
         {

@@ -62,8 +62,8 @@ namespace Apis.SkillTree
                 
                 smallFeather.Fire(false);
                 smallFeather.LookAtTarget(target);
-                smallFeather.rigid.velocity = Quaternion.AngleAxis(30 * Mathf.Pow(-1, i), Vector3.forward) *
-                                              smallFeather.rigid.velocity; 
+                smallFeather.rigid.linearVelocity = Quaternion.AngleAxis(30 * Mathf.Pow(-1, i), Vector3.forward) *
+                                              smallFeather.rigid.linearVelocity; 
                 
                 smallFeather.AddEventUntilInitOrDestroy(x =>
                 {

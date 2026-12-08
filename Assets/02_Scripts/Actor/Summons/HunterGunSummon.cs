@@ -97,7 +97,7 @@ namespace Apis
                     Vector2 dir = pos - (Vector2)actor.Position;
                     dir.Normalize();
 
-                    actor.Rb.velocity = dir * actor.MoveSpeed / 100;
+                    actor.Rb.linearVelocity = dir * actor.MoveSpeed / 100;
                     pos = actor.Position;
                     distance = Vector2.Distance(actor.Position, pos);
                     yield return new WaitForFixedUpdate();
@@ -223,7 +223,7 @@ namespace Apis
                 Vector2 dir = pos - Rb.position;
                 dir.Normalize();
 
-                Rb.velocity = dir * MoveSpeed / 100;
+                Rb.linearVelocity = dir * MoveSpeed / 100;
                 pos = (Vector2)Master.Position + new Vector2(-(int)Master.Direction, 1);
                 distance = Vector2.Distance(Position, pos);
                 yield return new WaitForFixedUpdate();
@@ -241,7 +241,7 @@ namespace Apis
                 Vector2 dir = pos - Rb.position;
                 dir.Normalize();
 
-                Rb.velocity = dir * MoveSpeed / 100;
+                Rb.linearVelocity = dir * MoveSpeed / 100;
             }
             else
             {

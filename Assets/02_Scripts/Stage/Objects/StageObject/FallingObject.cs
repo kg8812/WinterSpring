@@ -51,7 +51,7 @@ namespace chamwhy
         {
             _activated = false;
             _childRigid.gravityScale = 0;
-            _childRigid.velocity = Vector2.zero;
+            _childRigid.linearVelocity = Vector2.zero;
             _childRigid.bodyType = RigidbodyType2D.Static;
             child.transform.localPosition = _childOrigin;
         }
