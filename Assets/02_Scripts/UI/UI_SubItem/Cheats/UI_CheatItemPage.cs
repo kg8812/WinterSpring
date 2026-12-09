@@ -19,7 +19,20 @@ public abstract class UI_CheatItemPage : MonoBehaviour
     public TextMeshProUGUI pageText;
     public Button backButton;
     
-    List<Item> wholeItemList = new();
+    /// <summary>목록 한 칸: 얻을 때 쓰는 번호와 버튼에 보일 이름</summary>
+    protected readonly struct Entry
+    {
+        public readonly int id;
+        public readonly string name;
+
+        public Entry(int id, string name)
+        {
+            this.id = id;
+            this.name = name;
+        }
+    }
+
+    List<Entry> wholeItemList = new();
     private readonly CustomQueue<Button> pageItems = new();
 
     private CheatManager2 manager;
@@ -49,11 +62,11 @@ public abstract class UI_CheatItemPage : MonoBehaviour
     
     void SetWholeItems()
     {
-        wholeItemList = GetWholeItemList();
-        maxPage = wholeItemList.Count / 12 + 1;
+        wholeItemList = GetEntries();
+        maxPage = Mathf.Max(1, (wholeItemList.Count + 11) / 12); // 12개씩, 나누어떨어질 때 빈 페이지가 생기지 않게
     }
     
-    protected abstract List<Item> GetWholeItemList();
+    protected abstract List<Entry> GetEntries();
 
     void SetPage(int page)
     {
@@ -93,11 +106,11 @@ public abstract class UI_CheatItemPage : MonoBehaviour
         for (int i = 0; i < itemShowCount; i++)
         {
             int temp = (currentPage - 1) * 12 + i;
-            pageItems[i].GetComponentInChildren<TextMeshProUGUI>().text = StrUtil.GetEquipmentName(wholeItemList[temp].ItemId);
+            pageItems[i].GetComponentInChildren<TextMeshProUGUI>().text = wholeItemList[temp].name;
             pageItems[i].onClick.RemoveAllListeners();
-            pageItems[i].onClick.AddListener(() => AddItem(wholeItemList[temp]));
+            pageItems[i].onClick.AddListener(() => AddItem(wholeItemList[temp].id));
         }
     }
 
-    protected abstract void AddItem(Item item);
+    protected abstract void AddItem(int itemId);
 }

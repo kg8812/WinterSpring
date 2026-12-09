@@ -17,7 +17,7 @@ public class CheatManager2 : UI_Scene
 {
     enum GameObjects
     {
-        BaseLayer,WeaponPages,AccessoryPages
+        BaseLayer,WeaponPages,AccessoryPages,MagicPages
     }
     enum Inputs
     {
@@ -30,7 +30,7 @@ public class CheatManager2 : UI_Scene
 
     enum Buttons
     {
-        Weapon,Accessory,InvenPreventBtn
+        Weapon,Accessory,InvenPreventBtn,Magic
     }
 
     enum Texts
@@ -40,6 +40,7 @@ public class CheatManager2 : UI_Scene
 
     private Button weapon;
     private Button acc;
+    private Button magic;
     
     private TMP_InputField weaponInput;
     private TMP_InputField accInput;
@@ -49,6 +50,7 @@ public class CheatManager2 : UI_Scene
 
     private UI_CheatWeaponPage weaponPages;
     private UI_CheatAccessoryPage accPages;
+    private UI_CheatMagicPage magicPages;
 
     private GameObject baseLayer;
 
@@ -64,8 +66,10 @@ public class CheatManager2 : UI_Scene
 
         weaponPages = Get<GameObject>((int)GameObjects.WeaponPages).GetComponent<UI_CheatWeaponPage>();
         accPages = Get<GameObject>((int)GameObjects.AccessoryPages).GetComponent<UI_CheatAccessoryPage>();
+        magicPages = Get<GameObject>((int)GameObjects.MagicPages).GetComponent<UI_CheatMagicPage>();
         weapon = GetButton((int)Buttons.Weapon);
         acc = GetButton((int)Buttons.Accessory);
+        magic = GetButton((int)Buttons.Magic);
         weaponInput = Get<TMP_InputField>((int)Inputs.WeaponInput);
         accInput = Get<TMP_InputField>((int)Inputs.AccInput);
         soulInput = Get<TMP_InputField>((int)Inputs.SoulInput);
@@ -117,6 +121,10 @@ public class CheatManager2 : UI_Scene
         weaponPages.backButton.onClick.AddListener(CloseWeaponPage);
         accPages.backButton.onClick.RemoveAllListeners();
         accPages.backButton.onClick.AddListener(CloseAccPage);
+        magic.onClick.RemoveAllListeners();
+        magic.onClick.AddListener(OpenMagicPage);
+        magicPages.backButton.onClick.RemoveAllListeners();
+        magicPages.backButton.onClick.AddListener(CloseMagicPage);
 
         GetText((int)Texts.InvenPreventToggleText).text = UITab_Inventory.UsePrevent ? "인벤 이동 Off" : "인벤 이동 On";
         GetButton((int)Buttons.InvenPreventBtn)?.onClick.AddListener(() =>
@@ -134,7 +142,7 @@ public class CheatManager2 : UI_Scene
         baseLayer.SetActive(true);        
         weaponPages.gameObject.SetActive(false);
         accPages.gameObject.SetActive(false);
-
+        magicPages.gameObject.SetActive(false);
     }
 
     protected override void Deactivated()
@@ -142,6 +150,7 @@ public class CheatManager2 : UI_Scene
         base.Deactivated();
         weaponPages.gameObject.SetActive(false);
         accPages.gameObject.SetActive(false);
+        magicPages.gameObject.SetActive(false);
     }
 
     public void AddSoul(int amount)
@@ -179,6 +188,18 @@ public class CheatManager2 : UI_Scene
         baseLayer.SetActive(true);
         accPages.gameObject.SetActive(false);
 
+    }
+
+    void OpenMagicPage()
+    {
+        baseLayer.SetActive(false);
+        magicPages.gameObject.SetActive(true);
+    }
+
+    void CloseMagicPage()
+    {
+        baseLayer.SetActive(true);
+        magicPages.gameObject.SetActive(false);
     }
     public void AddAcc(int index)
     {
