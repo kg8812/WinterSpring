@@ -13,6 +13,10 @@ public class PlayerAnimator: MonoBehaviour
     [SerializeField] private Animator _animator;
     public Animator Animator => _animator;
 
+    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("blendTable")]
+    private PlayerAttackMotionTable motionTable;
+    public PlayerAttackMotionTable MotionTable => motionTable;
+
     private Dictionary<EAnimationBool, int> boolHash;
     private Dictionary<EAnimationInt, int> intHash;
     private Dictionary<EAnimationFloat, int> floatHash;

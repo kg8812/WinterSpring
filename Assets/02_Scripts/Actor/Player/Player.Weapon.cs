@@ -25,6 +25,9 @@ public partial class Player
 
     [HideInInspector] public WeaponAtkInfo weaponAtkInfo;
 
+    private PlayerAttackMotion _attackMotion;
+    public PlayerAttackMotion AttackMotion => _attackMotion ??= new PlayerAttackMotion(this);
+
     public Transform orbPos;
     public Transform ineBookPos;
     Bone weaponBone;

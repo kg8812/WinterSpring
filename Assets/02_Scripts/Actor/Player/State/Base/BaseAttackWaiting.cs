@@ -39,8 +39,22 @@ public class BaseAttackWaiting : EventState
         _player.StateEvent.AddEvent(EventType.OnIdleMotion, (e) => escapeFlag = true);
     }
 
+    public override void Update()
+    {
+        base.Update();
+
+        // 지금 타가 끝났는지 코드가 직접 확인하고, 끝났으면 Idle로 보낸다.
+        // 공격 대기 상태는 지금처럼 Idle 도착 신호(OnIdleMotion)를 받고 풀린다.
+        _player.AttackMotion.Tick();
+    }
+
     public override void OnExit()
     {
+        // 다음 타로 넘어가는 게 아니면 공격 끝 (CurrentState는 이미 다음 상태)
+        var next = _player.CurrentState;
+        if (next != EPlayerState.Attack)
+            _player.AttackMotion.End(PlayerAttackMotion.EndKind.Cancel, next);
+
         base.OnExit();
         _player.OnAttack = false;
         _player.ExecuteEvent(EventType.OnAttackStateExit,null);

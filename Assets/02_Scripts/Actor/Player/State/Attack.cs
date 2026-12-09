@@ -45,6 +45,11 @@ namespace PlayerState {
         {
             base.OnExit();
 
+            // 공격 대기로 넘어가는 게 아니면 공격 끝 (CurrentState는 이미 다음 상태)
+            var next = _player.CurrentState;
+            if (next is not (EPlayerState.AttackWaiting or EPlayerState.AirAttackWaiting or EPlayerState.Attack))
+                _player.AttackMotion.End(PlayerAttackMotion.EndKind.Cancel, next);
+
             _player.StateEvent.RemoveEvent(EventType.OnAttackSuccess, Escape);
 
             _player.StateEvent.RemoveEvent(EventType.OnIdleMotion, Cancel);
@@ -83,11 +88,8 @@ namespace PlayerState {
                 _player.AnimController.DeactivateLeg();
             }
 
-            if(_player.weaponAtkInfo.atkCombo == 0) 
-            {
-                _player.AnimController.ResetTrigger(EAnimationTrigger.Attack);
-                _player.AnimController.Trigger(EAnimationTrigger.AttackInit);
-            }
+            // 공격 모션 표의 다음 칸을 재생 (예전: AttackInit 신호 → Animator 진입 조건·화살표)
+            _player.AttackMotion.PlayNext();
         }
 
         public void OnExitAnimate()

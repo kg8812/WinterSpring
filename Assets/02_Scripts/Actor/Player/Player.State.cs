@@ -265,6 +265,12 @@ public partial class Player : Actor
     {
         if (OnAttack)
         {
+            // 코드가 지정한 공격 모션이면 코드가 직접 끝낸다
+            if (AttackMotion.IsActive)
+            {
+                AttackMotion.End(PlayerAttackMotion.EndKind.Forced);
+                return;
+            }
             weaponAtkInfo.atkCombo = 0;
             animator.SetTrigger("CancelMotion");
         }
