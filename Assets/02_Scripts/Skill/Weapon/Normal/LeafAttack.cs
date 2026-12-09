@@ -66,7 +66,7 @@ namespace Apis
             {
                 mover.Rb.DOKill();
                 (Tween x, Tween y) tweens = mover.ActorMovement.DoJumpTween(jumpTime, height,
-                    (Vector2)mover.transform.position + Vector2.right * (direction?.DirectionScale ?? 1 * distance),
+                    (Vector2)mover.transform.position + Vector2.right * ((direction?.DirectionScale ?? 1) * distance),
                     LayerMasks.Wall | LayerMasks.Enemy);
                 
                 tweens.y.onComplete += GroundSkill;
@@ -89,6 +89,7 @@ namespace Apis
                 var tempTween = mover.Rb.DOMove(user.transform.position + dir * (speed * (maxDuration + 0.5f)), speed);
                 tempTween.SetUpdate(UpdateType.Fixed).SetSpeedBased().SetEase(ease).SetAutoKill(true);
                 tempTween.KillWhenBoxCast(mover.Rb, new Vector2(0.5f, 0.1f), LayerMasks.GroundAndPlatform);
+                tween = tempTween; // 아래 onKill/onUpdate가 이 낙하 트윈에 붙어야 착지 시 스킬이 끝난다
                 tween.onKill += EndMotion;
                 tween.onKill += GameManager.instance.Player.StopJumping;
                 tween.onKill += AirSkill;

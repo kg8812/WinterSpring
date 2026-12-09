@@ -489,6 +489,7 @@ namespace Apis
                 yield return new WaitForEndOfFrame();
             }
             AfterDuration();
+            RemoveCancelEvents(); // 지속시간 중 취소 가능 스킬이 등록해 둔 대시·피격 취소를 정리
             
             IsUse = false;
             
@@ -598,9 +599,15 @@ namespace Apis
             RemoveCancelEvents();
         }
 
+        /// <summary>
+        /// 지속시간 중에도 대시·피격으로 취소되는가. 기본은 false(버프형 지속시간은 대시로 꺼지지 않는다).
+        /// 돌진처럼 지속시간 = 동작 시간인 스킬은 true로 재정의한다.
+        /// </summary>
+        protected virtual bool CancelableDuringDuration => false;
+
         void AddCancelEvents()
         {
-            if (IsDuration) return;
+            if (IsDuration && !CancelableDuringDuration) return;
             eventUser?.EventManager.AddEvent(EventType.OnDash,CancelInvoke);
             eventUser?.EventManager.AddEvent(EventType.OnHitReaction,CancelInvoke);
         }

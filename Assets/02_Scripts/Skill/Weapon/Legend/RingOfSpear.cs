@@ -15,6 +15,9 @@ namespace Apis
         protected override void OnMotionFinished(int step) { if (step > 0) base.OnMotionFinished(step); }
         protected override void OnMotionEndSignal(int step) { if (step == 0) FinishMotion(); }
 
+        // 지속시간 = 반격 자세 유지 시간이라 대시로 끊으면 반격 판정도 같이 끝나야 한다
+        protected override bool CancelableDuringDuration => true;
+
         protected override bool UseAtkRatio => false;
         private Buff buff;
         protected override ActiveEnums _activeType => ActiveEnums.Instant;

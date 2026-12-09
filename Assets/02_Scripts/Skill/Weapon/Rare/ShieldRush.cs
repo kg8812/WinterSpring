@@ -14,6 +14,9 @@ namespace Apis
         protected override void OnMotionFinished(int step) { if (step > 0) base.OnMotionFinished(step); }
         protected override void OnMotionEndSignal(int step) { if (step == 0) PlayMotionStep(1); }
 
+        // 지속시간 = 돌진 시간이라 대시로 끊으면 돌진(이동·피해 감소·피격 면역·공격 판정)도 같이 끝나야 한다
+        protected override bool CancelableDuringDuration => true;
+
         private Guid guid;
         protected override bool UseAtkRatio => false;
         protected override bool UseGroggyRatio => false;
