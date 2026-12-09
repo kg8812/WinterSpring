@@ -53,7 +53,7 @@ public class PlayerMotionPlayer
     /// <summary>지금 칸의 진행도가 끝 판정값에 도달했는지. 블렌드 중이거나 CrossFade가 아직 반영 안 됐으면 false.</summary>
     public bool Reached()
     {
-        if (Current == null || Animator.IsInTransition(0)) return false;
+        if (Current == null || !Animator.isActiveAndEnabled || Animator.IsInTransition(0)) return false;
 
         var info = Animator.GetCurrentAnimatorStateInfo(0);
         if (info.fullPathHash != Current.Hash) return false;
@@ -66,6 +66,16 @@ public class PlayerMotionPlayer
         }
 
         return info.normalizedTime >= _endTime;
+    }
+
+    /// <summary>
+    /// 지금 칸이 한 번 제대로 재생된 뒤, Animator가 블렌드 없이 다른 상태에 있으면 true.
+    /// 다른 쪽(공격 등)이 모션을 틀어서 이 재생이 밀려났다는 뜻이다.
+    /// </summary>
+    public bool LostControl()
+    {
+        if (Current == null || !_seenStart || !Animator.isActiveAndEnabled || Animator.IsInTransition(0)) return false;
+        return Animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Current.Hash;
     }
 
     /// <summary>Idle로 블렌드하며 돌아간다.</summary>

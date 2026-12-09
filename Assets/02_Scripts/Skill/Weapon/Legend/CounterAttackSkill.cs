@@ -9,6 +9,11 @@ namespace Apis
 {
     public class CounterAttackSkill : MagicSkill
     {
+        // 모션: 1번 칸(반격 자세)은 끝 신호(EndMotion)까지 유지. 반격에 성공하면 2번 칸(반격), 시간이 다 되면 Idle로
+        // (예전: CounterAtk → Motion 2, WeaponSkillEnd → Exit)
+        protected override void OnMotionFinished(int step) { if (step > 0) base.OnMotionFinished(step); }
+        protected override void OnMotionEndSignal(int step) { if (step == 0) FinishMotion(); }
+
         protected override ActiveEnums _activeType => ActiveEnums.Instant;
         protected override bool UseAtkRatio => false;
 
@@ -41,7 +46,6 @@ namespace Apis
         private Guid guid;
         public override void Active()
         {
-            animator?.animator.ResetTrigger("CounterAtk");
             base.Active();
             invincibleGuid1 = hit.AddInvincibility();
 
@@ -74,7 +78,7 @@ namespace Apis
         {
             if (other.gameObject.CompareTag("EnemyEffect"))
             {
-                animator?.animator.SetTrigger("CounterAtk");
+                PlayMotionStep(1); // 반격 모션 (예전: CounterAtk 트리거)
                 Cancel();
                 invincibleGuid2 = hit.AddInvincibility();
                 

@@ -7,6 +7,10 @@ namespace Apis
 {
     public class Earthquake : MagicSkill
     {
+        // 모션: 공중에서는 끝 신호(EndMotion)까지 대기, 지상에서는 끝까지 재생 후 Idle (예전: Air 쪽만 WeaponSkillEnd 화살표)
+        protected override void OnMotionFinished(int step) { if (!MotionInAir) base.OnMotionFinished(step); }
+        protected override void OnMotionEndSignal(int step) { if (MotionInAir) FinishMotion(); }
+
         protected override bool UseAtkRatio => false;
         protected override bool UseGroggyRatio => false;
 

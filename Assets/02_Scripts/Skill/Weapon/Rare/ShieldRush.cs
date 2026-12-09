@@ -10,6 +10,10 @@ namespace Apis
 {
     public class ShieldRush : MagicSkill
     {
+        // 모션: 1번 칸(돌진)은 끝 신호(EndMotion)까지 유지, 신호가 오면 2번 칸(마무리)을 재생하고 Idle로 (예전: WeaponSkillEnd → 다음 상태)
+        protected override void OnMotionFinished(int step) { if (step > 0) base.OnMotionFinished(step); }
+        protected override void OnMotionEndSignal(int step) { if (step == 0) PlayMotionStep(1); }
+
         private Guid guid;
         protected override bool UseAtkRatio => false;
         protected override bool UseGroggyRatio => false;

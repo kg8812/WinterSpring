@@ -9,6 +9,10 @@ namespace Apis
 {
     public class LeafAttack : MagicSkill
     {
+        // 모션: 끝 신호(EndMotion)가 올 때까지 마지막 자세로 대기하다가 Idle로 (예전: WeaponSkillEnd 화살표만 있던 상태)
+        protected override void OnMotionFinished(int step) { }
+        protected override void OnMotionEndSignal(int step) => FinishMotion();
+
         
         [TabGroup("스탯값/스킬","지상 스킬")] [LabelText("도약 거리")] public float distance;
         [TabGroup("스탯값/스킬","지상 스킬")][LabelText("도약 높이")] public float height;

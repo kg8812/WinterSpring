@@ -267,6 +267,8 @@ public partial class Player : IDashUser , IMovable , IPlayer
     {
         base.Update();
         _playerStateMachine.Update();
+        // 무기 스킬 모션: 칸이 끝났는지 확인해 스킬에 알린다 (Skill 상태가 아닐 때도 모션이 남아 있을 수 있다)
+        SkillMotion.Tick();
         //BlockIdle = false;
     }
 

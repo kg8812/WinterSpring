@@ -9,6 +9,10 @@ namespace Apis
     [CreateAssetMenu(fileName = "MangGreenElementalSkill", menuName = "Scriptable/Skill/Weapon/MangGreenElementalSkill")]
     public class MangGreenElementSkill : MagicSkill
     {
+        // 모션: 끝 신호(EndMotion)가 올 때까지 마지막 자세로 대기하다가 Idle로 (예전: WeaponSkillEnd 화살표만 있던 상태)
+        protected override void OnMotionFinished(int step) { }
+        protected override void OnMotionEndSignal(int step) => FinishMotion();
+
         protected override ActiveEnums _activeType => ActiveEnums.Instant;
 
         [PropertyOrder(2)] [TitleGroup("스탯값")] [LabelText("스탭 거리")]

@@ -28,6 +28,9 @@ public partial class Player
     private PlayerAttackMotion _attackMotion;
     public PlayerAttackMotion AttackMotion => _attackMotion ??= new PlayerAttackMotion(this);
 
+    private PlayerSkillMotion _skillMotion;
+    public PlayerSkillMotion SkillMotion => _skillMotion ??= new PlayerSkillMotion(this);
+
     public Transform orbPos;
     public Transform ineBookPos;
     Bone weaponBone;

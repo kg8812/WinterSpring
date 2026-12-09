@@ -442,8 +442,7 @@ namespace Apis
                 switch (skillMotionType)
                 {
                     case SkillMotionType.Magic:
-                        animator?.animator.ResetTrigger("WeaponSkillEnd");
-                        animator?.animator.SetTrigger("WeaponSkill");
+                        PlayMotion();
                         break;
                     
                     case SkillMotionType.Active:
@@ -454,6 +453,14 @@ namespace Apis
             }
         }
         
+        /// <summary>무기 스킬 모션 시작. 플레이어 무기 스킬은 MagicSkill이 재정의해 직접 재생한다.</summary>
+        protected virtual void PlayMotion()
+        {
+            // 플레이어가 아닌 사용자(예전 방식 Animator)용
+            animator?.animator.ResetTrigger("WeaponSkillEnd");
+            animator?.animator.SetTrigger("WeaponSkill");
+        }
+
         protected virtual void TurnOnActiveMotion()
         {
             animator?.animator.SetInteger("ActiveSkillType",index);

@@ -33,6 +33,13 @@ namespace PlayerState {
             base.OnExit();
             _player.OnFinalAttack = false;
             _player.IsSkill = false;
+
+            // 대시·피격 등 다른 상태로 끊기면 무기 스킬 모션도 끊는다 (예전: IsDash 화살표).
+            // 스킬이 끝나 Idle로 가는 경우는 남은 모션을 끝까지 재생한다 (예전에도 Animator가 클립 끝까지 틀었다).
+            var next = _player.CurrentState;
+            if (next != EPlayerState.Idle)
+                _player.SkillMotion.Cancel(next);
+
             _player.curSkill?.EndMotion();
             _player.curSkill?.OnAfterDuration.RemoveListener(Escape);
             _player.StateEvent.RemoveEvent(EventType.OnIdleMotion, Escape);

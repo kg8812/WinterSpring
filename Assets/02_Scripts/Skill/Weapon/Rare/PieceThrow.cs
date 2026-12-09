@@ -7,6 +7,10 @@ namespace Apis
 {
     public class PieceThrow : MagicSkill
     {
+        // 모션: 끝 신호(EndMotion)가 올 때까지 같은 모션 반복, 신호가 오면 Idle로 (예전: 자기 자신으로 가는 화살표 + WeaponSkillEnd)
+        protected override void OnMotionFinished(int step) => ReplayMotionStep();
+        protected override void OnMotionEndSignal(int step) => FinishMotion();
+
         protected override bool UseAtkRatio => false;
 
         protected override bool UseGroggyRatio => false;

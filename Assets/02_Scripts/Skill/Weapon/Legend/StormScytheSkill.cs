@@ -8,6 +8,10 @@ namespace Apis
 {
     public class StormScytheSkill : MagicSkill
     {
+        // 모션: 1번 칸(돌진)은 끝 신호(EndMotion)까지 유지, 신호가 오면 2번 칸(마무리)을 재생하고 Idle로 (예전: WeaponSkillEnd → 다음 상태)
+        protected override void OnMotionFinished(int step) { if (step > 0) base.OnMotionFinished(step); }
+        protected override void OnMotionEndSignal(int step) { if (step == 0) PlayMotionStep(1); }
+
         protected override bool UseAtkRatio => false;
 
         [TitleGroup("스탯값")][LabelText("돌풍 공격설정")] public ProjectileInfo info;
