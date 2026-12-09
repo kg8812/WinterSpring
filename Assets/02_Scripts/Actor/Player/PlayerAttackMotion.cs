@@ -5,8 +5,9 @@ using UnityEngine;
 /// <summary>
 /// 플레이어 공격 모션을 코드에서 직접 지정한다.
 /// 예전에는 Animator가 화살표로 다음 모션을 고르고, 상태마다 붙은 Behaviour가 그 결과를 코드에 알려 줬다.
-/// 여기서는 공격 모션 표(PlayerAttackMotionTable)의 n번째 칸을 CrossFade로 재생하고,
+/// 여기서는 공격 모션 표(PlayerAttackMotionTable)의 n번째 칸을 골라 재생기(PlayerMotionPlayer)로 틀고,
 /// 재생을 지시하는 그 자리에서 시작·종료 처리를 한다. 그래서 1타든 4타든 같은 함수를 지나간다.
+/// 이 클래스는 "몇 번째 칸을 틀지"와 공격 처리만 맡고, 재생·끝 판정·Idle 복귀는 재생기가 맡는다.
 ///  - 진입 조건, 콤보 화살표              → SelectSteps / PlayNext
 ///  - AnimAtkMotionBehaviour             → StartMotion / ExitMotion
 ///  - 무기 보이기/숨기기 CallEvent         → 첫 타 / End
@@ -23,21 +24,13 @@ public class PlayerAttackMotion
         Silent,   // 정리만 하고 모션은 건드리지 않음 (곧바로 다른 공격을 시작할 때)
     }
 
-    private static readonly int IdleHash = Animator.StringToHash("Base Layer.Idle");
     private static readonly int MaxGroundAtkHash = Animator.StringToHash("MaxGroundAtk");
     private static readonly int MaxAirAtkHash = Animator.StringToHash("MaxAirAtk");
     private static readonly int AtkSpeedHash = Animator.StringToHash("AtkSpeed");
     private static readonly int AttackEndHash = Animator.StringToHash("AttackEnd");
 
-    // 들어가면서 자기 트리거나 Play로 모션을 바꾸는 상태. 이쪽으로 캔슬될 때는 Idle로 넘기지 않는다.
-    private static readonly HashSet<EPlayerState> SelfAnimatedStates = new()
-    {
-        EPlayerState.Jump, EPlayerState.Dash, EPlayerState.Heal, EPlayerState.Damaged, EPlayerState.Dead,
-        EPlayerState.KnockBack, EPlayerState.Interact, EPlayerState.CutScene, EPlayerState.Skill,
-        EPlayerState.Climb, EPlayerState.Charging, EPlayerState.Casting,
-    };
-
     private readonly Player _player;
+    private readonly PlayerMotionPlayer _motion;
     private PlayerAttackMotionTable _defaultTable;
     private bool _validated;
 
@@ -47,13 +40,21 @@ public class PlayerAttackMotion
     private AttackMotionStep _step;
     private bool _isAir;
     private int _combo;       // 지금 타 번호 (1부터, 0 = 없음)
-    private bool _seenStart;  // CrossFade가 반영된 뒤 진행도가 끝 판정값보다 작은 걸 한 번 봤는지
+    private int _max;         // 이번 콤보의 최대 타수
+
+    // 콤보 유예: 콤보가 끝난 직후 잠깐 동안은 다음 공격을 이어지는 타로 본다
+    private float _graceUntil = -1f;
+    private int _graceCombo;
+    private AttackMotionGroup _graceGroup;
+    private List<AttackMotionStep> _graceSteps;
+    private IAttackItem _graceItem;
 
     public bool IsActive { get; private set; }
 
     public PlayerAttackMotion(Player player)
     {
         _player = player;
+        _motion = new PlayerMotionPlayer(player);
     }
 
     private Animator Animator => _player.animator;
@@ -87,7 +88,7 @@ public class PlayerAttackMotion
             // 예전 Attackerror: 공격 모션이 없으면 바로 Idle로 (Idle 도착 신호로 공격 상태가 풀린다)
             Debug.LogWarning("[공격 모션] 지금 공격에 맞는 그룹이 표에 없습니다.");
             End(EndKind.Silent);
-            Animator.Play(IdleHash, 0, 0f);
+            _motion.IdleNow();
             return;
         }
 
@@ -98,6 +99,10 @@ public class PlayerAttackMotion
         if (_combo > 0) ExitMotion(_combo);
 
         // 콤보가 0이면 새 공격 (예전에는 Any State → MainAttack 진입)
+        int prevCombo = _player.weaponAtkInfo.atkCombo;
+        if (!IsActive && TakeGrace(group, steps, out int graceCombo)) prevCombo = graceCombo;
+        ClearGrace();
+
         bool isFirst = !IsActive || _player.weaponAtkInfo.atkCombo == 0;
         if (isFirst)
         {
@@ -106,25 +111,24 @@ public class PlayerAttackMotion
         }
         IsActive = true;
 
-        int max = steps.Count;
-        if (group.useWeaponMaxCombo)
-            max = Mathf.Clamp(Animator.GetInteger(isAir ? MaxAirAtkHash : MaxGroundAtkHash), 1, steps.Count);
+        int max = MaxCombo(group, steps, isAir);
 
-        int combo = _player.weaponAtkInfo.atkCombo + 1;
+        int combo = prevCombo + 1;
         if (combo > max) combo = 1;
 
         var step = steps[combo - 1];
-        float blend = step.blendIn >= 0 ? step.blendIn : isFirst ? Table.attackStart : Table.comboNext;
 
         Animator.SetFloat(AtkSpeedHash, 1 + _player.AtkSpeed / 100);
-        Animator.CrossFadeInFixedTime(step.Hash, blend, 0);
+        _motion.Play(step,
+            step.BlendIn(isFirst ? Table.attackStart : Table.comboNext),
+            step.EndTime(Table.endNormalizedTime));
 
         _group = group;
         _steps = steps;
         _step = step;
         _isAir = isAir;
         _combo = combo;
-        _seenStart = false;
+        _max = max;
 
         StartMotion(combo, max);
     }
@@ -132,7 +136,7 @@ public class PlayerAttackMotion
     /// <summary>공격 대기 상태에서 매 프레임 호출. 지금 타가 끝났으면 칸에 정해진 대로 처리한다.</summary>
     public void Tick()
     {
-        if (!IsActive || _step == null || !Reached()) return;
+        if (!IsActive || _step == null || !_motion.Reached()) return;
 
         switch (_step.onFinish)
         {
@@ -158,12 +162,29 @@ public class PlayerAttackMotion
 
         if (_combo > 0) ExitMotion(_combo);
 
+        // 공중 콤보가 끝나면(다 쳤든 이동·스킬로 끊겼든) 이 무기는 착지 전까지 공중 공격 불가.
+        // 예전에는 Idle 모션 도착 때만 걸어서, Idle을 거치지 않고 끊기면(공중 이동 등) 무한 공격이 됐다.
+        // 대시·점프로 끊길 때는 그 상태가 들어오면서 AirAttackWaiting의 Reset이 다시 풀어 준다.
+        if (_isAir && kind != EndKind.Silent && _player.onAir && AttackItemManager.CurrentItem != null)
+            _player.CoolDown.SetAirAttackCd(AttackItemManager.CurrentItem.AtkSlotIndex, true);
+
+        // 지상 콤보가 마지막 타 전에 끝났으면 잠깐 동안 이어 칠 수 있게 기억
+        if (kind == EndKind.Finished && !_isAir && Table.comboGrace > 0 && _step != null && !_step.isFinal && _combo < _max)
+        {
+            _graceUntil = Time.time + Table.comboGrace;
+            _graceCombo = _combo;
+            _graceGroup = _group;
+            _graceSteps = _steps;
+            _graceItem = AttackItemManager.CurrentItem;
+        }
+        else ClearGrace();
+
         // 예전: WeaponAtk·LoopAtk 상태 머신 Exit의 CallEvent, MainAttack 상태 머신 Exit의 AnimAttackBehaviour
         if (_group != null && _group.toggleBoneFollower) _player.TurnOffBoneFollower();
         _player.AfterWeaponAtk();
         _player.weaponAtkInfo.atkCombo = 0;
 
-        float endBlend = _step != null && _step.endBlend >= 0 ? _step.endBlend : Table.endToIdle;
+        float endBlend = _step != null ? _step.EndBlend(Table.endToIdle) : Table.endToIdle;
 
         IsActive = false;
         _combo = 0;
@@ -174,16 +195,53 @@ public class PlayerAttackMotion
         switch (kind)
         {
             case EndKind.Finished:
-                Animator.CrossFadeInFixedTime(IdleHash, endBlend, 0);
+                _motion.ToIdle(endBlend);
                 break;
             case EndKind.Cancel:
-                if (!SelfAnimatedStates.Contains(next))
-                    Animator.CrossFadeInFixedTime(IdleHash, Table.cancelToIdle, 0);
+                _motion.ToIdleUnless(next, Table.cancelToIdle);
                 break;
             case EndKind.Forced:
-                Animator.CrossFadeInFixedTime(IdleHash, Table.forcedCancel, 0);
+                _motion.ToIdle(Table.forcedCancel);
+                break;
+            default:
+                _motion.Stop();
                 break;
         }
+    }
+
+    /// <summary>공중에서 지금 콤보에 칠 타가 남았는지. 재생(PlayNext)과 같은 최대 타수로 판단한다.</summary>
+    public bool HasNextAirHit()
+    {
+        int combo = _player.weaponAtkInfo.atkCombo;
+        if (combo == 0) return true;
+        if (!SelectSteps(out var group, out var steps, out bool isAir)) return true;
+
+        // 그룹이나 지상/공중 목록이 바뀌면 새 콤보로 시작하므로 남은 타를 따지지 않는다
+        if (IsActive && (group != _group || steps != _steps)) return true;
+        return combo < MaxCombo(group, steps, isAir);
+    }
+
+    // 이 콤보의 최대 타수: 칸 수, 또는 무기 타수와 칸 수 중 작은 값
+    private int MaxCombo(AttackMotionGroup group, List<AttackMotionStep> steps, bool isAir)
+    {
+        if (!group.useWeaponMaxCombo) return steps.Count;
+        return Mathf.Clamp(Animator.GetInteger(isAir ? MaxAirAtkHash : MaxGroundAtkHash), 1, steps.Count);
+    }
+
+    private bool TakeGrace(AttackMotionGroup group, List<AttackMotionStep> steps, out int combo)
+    {
+        combo = _graceCombo;
+        return _graceUntil >= 0 && Time.time <= _graceUntil
+               && group == _graceGroup && steps == _graceSteps
+               && AttackItemManager.CurrentItem == _graceItem;
+    }
+
+    private void ClearGrace()
+    {
+        _graceUntil = -1f;
+        _graceGroup = null;
+        _graceSteps = null;
+        _graceItem = null;
     }
 
     // 예전 MainAttack 진입 조건. 비챤 야수 모드면 야수, 아니면 무기의 AttackType으로 고른다.
@@ -215,24 +273,6 @@ public class PlayerAttackMotion
         return steps.Count > 0;
     }
 
-    // 지금 타의 진행도가 끝 판정값에 도달했는지. 블렌드 중이거나 CrossFade가 아직 반영 안 됐으면 false.
-    private bool Reached()
-    {
-        if (Animator.IsInTransition(0)) return false;
-
-        var info = Animator.GetCurrentAnimatorStateInfo(0);
-        if (info.fullPathHash != _step.Hash) return false;
-
-        float end = _step.endTime >= 0 ? _step.endTime : Table.endNormalizedTime;
-        if (!_seenStart)
-        {
-            if (info.normalizedTime < end) _seenStart = true;
-            return false;
-        }
-
-        return info.normalizedTime >= end;
-    }
-
     private bool ConsumeEndSignal()
     {
         if (!Animator.GetBool(AttackEndHash)) return false;
@@ -244,8 +284,7 @@ public class PlayerAttackMotion
     private void Replay()
     {
         ExitMotion(_combo);
-        Animator.Play(_step.Hash, 0, 0f);
-        _seenStart = false;
+        _motion.Replay();
         StartMotion(_combo, _combo);
     }
 
@@ -304,7 +343,7 @@ public class PlayerAttackMotion
         {
             for (int i = 0; i < steps.Count; i++)
             {
-                if (!Animator.HasState(0, steps[i].Hash))
+                if (!_motion.HasState(steps[i]))
                     Debug.LogError($"[공격 모션 표] {group.id} {where} {i + 1}번 칸: 상태 '{steps[i].state}'가 Animator에 없습니다.");
             }
         }

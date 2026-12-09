@@ -23,8 +23,6 @@ public class ActorController : SerializedMonoBehaviour, IController
     [SerializeField] CommandComp baseCommands;
     public CommandComp BaseCommands => baseCommands;
 
-    [LabelText("버퍼 지속시간")] public float bufferDuration;
-
     protected Actor user;
 
     InputBuffer buffer;

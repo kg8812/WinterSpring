@@ -141,9 +141,8 @@ public class PlayerCd
     {
         if(!_player.onAir) return true;
 
-        int MaxAirAtk = _player.animator.GetInteger("MaxAirAtk");
-        return MaxAirAtk == 0 || ((_player.weaponAtkInfo.atkCombo != MaxAirAtk) 
-                && !AirAttackCd[index]);
+        // 콤보가 남았는지는 실제 재생과 같은 최대 타수로 판단 (공격 모션 표 + 무기 타수)
+        return _player.AttackMotion.HasNextAirHit() && !AirAttackCd[index];
     }
 
     public bool HasAirAttackCd(int index)
