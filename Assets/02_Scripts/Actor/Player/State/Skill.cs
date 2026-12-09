@@ -65,11 +65,37 @@ namespace PlayerState {
             };
     }
 
-    public class Charging : EventState , IInterruptable
+    /// <summary>
+    /// 차징·캐스팅 공통. 자세 모션은 스킬 전략(ChargeSkill/CastingSkill)이 틀고, 여기서는 나갈 때 손을 뗀다.
+    /// 차징·캐스팅이 끝났는데 스킬이 다른 상태로 넘기지 않았으면 Finish()로 Idle에 간다.
+    /// </summary>
+    public abstract class PrepState : EventState
     {
         public override EPlayerState NextState { get => EPlayerState.Idle; set {} }
         private bool escape;
 
+        public override void OnEnter(Player t)
+        {
+            base.OnEnter(t);
+            escape = false;
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            _player.ReleasePrepMotion(_player.CurrentState);
+        }
+
+        public void Finish() => escape = true;
+
+        public override bool EscapeCondition()
+        {
+            return escape;
+        }
+    }
+
+    public class Charging : PrepState , IInterruptable
+    {
         private ActiveSkill skill;
         public override void OnEnter(Player t)
         {
@@ -77,11 +103,9 @@ namespace PlayerState {
 
             _player.IsSkill = true;
 
-            escape = false;
             _player.Stop();
             skill = _player.curSkill;
             _player.OnChargeStart.Invoke();
-            _player.StateEvent.AddEvent(EventType.OnIdleMotion, (e) => escape = true);
         }
 
         public override void FixedUpdate()
@@ -104,11 +128,6 @@ namespace PlayerState {
             _player.OnChargeEnd.Invoke();
         }
 
-        public override bool EscapeCondition()
-        {
-            return escape;
-        }
-
         public float InterruptTime { get; set; } = 0;
 
         private EPlayerState[] _interuptableStates;
@@ -120,10 +139,8 @@ namespace PlayerState {
             };
     }
 
-    public class Casting : EventState,IInterruptable
+    public class Casting : PrepState,IInterruptable
     {
-        public override EPlayerState NextState { get => EPlayerState.Idle; set {} }
-
         public override void OnEnter(Player t)
         {
             base.OnEnter(t);
@@ -139,11 +156,6 @@ namespace PlayerState {
             _player.OnFinalAttack = false;
         }
 
-        public override bool EscapeCondition()
-        {
-            return false;
-        }
-        
         public float InterruptTime { get; set; } = 0;
 
         private EPlayerState[] _interuptableStates;

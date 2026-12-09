@@ -109,9 +109,7 @@ namespace Apis
                 if (skill.EnterSkillState)
                 {
                     player.SetState(EPlayerState.Charging);
-                    player.animator.SetInteger("ChargingType",skill.chargeType);
-                    player.animator.ResetTrigger("ChargeEnd");
-                    player.animator.SetTrigger("Charge");
+                    player.PlayPrepMotion(skill.chargeMotion, skill.name);
                 }
                 
                 if (skill is PlayerActiveSkill)
@@ -232,9 +230,11 @@ namespace Apis
                 skill.CDActive.SetIconCdType(skill.Icon);
                 if (!isCancel)
                 {
-                    skill.Active();
+                    skill.Active(); // 스킬 모션이 있으면 Skill 상태로 넘어가며 그 모션이 차징 자세를 덮는다
                 }
-                skill.animator?.animator.SetTrigger("ChargeEnd");
+                // 예전: ChargeEnd 트리거로 Idle. 스킬 모션 CrossFade와 같은 프레임에 부딪혔다.
+                // 이제 아직 Charging 상태로 남아 있을 때만(스킬 모션 없음, 상태가 안 바뀐 취소) 다음 업데이트에 Idle로 간다.
+                if (skill.EnterSkillState) player?.FinishPrepState();
                 skill.CurChargeTime = 0;
                 skill.isCharging = false;
                 skill.OnChargeEnd?.Invoke();
@@ -303,9 +303,7 @@ namespace Apis
             if (skill.user is Player player)
             {
                 player.SetState(EPlayerState.Casting);
-                player.animator.ResetTrigger("ChargeEnd");
-                player.animator.SetTrigger("Casting");
-                player.animator.SetInteger("ChargingType",skill.CastType);
+                player.PlayPrepMotion(skill.castMotion, skill.name);
             }
             seq = DOTween.Sequence();
             skill.eventUser?.EventManager.AddEvent(EventType.OnDash,Kill);
@@ -337,7 +335,9 @@ namespace Apis
                 {
                     skill.CDActive.SetIconCdType(skill.Icon);
                 }
-                skill.animator?.animator.SetTrigger("ChargeEnd");
+                // 예전: ChargeEnd 트리거로 Idle (스킬 모션 CrossFade와 같은 프레임에 부딪혔다).
+                // 이제 아직 Casting 상태로 남아 있을 때만 다음 업데이트에 Idle로 간다. 예전에는 이 경우 Casting에 갇혔다.
+                (skill.user as Player)?.FinishPrepState();
                 skill.CurChargeTime = 0;
             };
             

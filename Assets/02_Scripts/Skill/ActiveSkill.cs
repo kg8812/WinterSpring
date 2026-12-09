@@ -83,9 +83,11 @@ namespace Apis
         public float CastTime;
         [ShowIfGroup("사용 관련/Casting",Condition = "_activeType",Value = ActiveEnums.Casting)]
         [TabGroup("사용 관련/Casting/설정","캐스팅 설정")]
-        [LabelText("캐스팅 모션타입")]
-        [DetailedInfoBox("모션목록 확인","모션 목록 \n 0 : staff_attack_5\n 1 : staff_attack_6")]
-        public int CastType;
+        [LabelText("캐스팅 모션")]
+        [Tooltip("캐스팅하는 동안의 자세. 보통 Casting 묶음의 상태(staff_5, staff_6)를 고른다.\n" +
+                 "'끝 판정 진행도'는 쓰지 않는다 (클립 끝 프레임에서 멈춰 있다).\n" +
+                 "'끝나고 Idle 블렌드'는 스킬 모션 없이 끝날 때만 쓴다. 기본 0.1")]
+        public PlayerMotionStep castMotion = new();
         [ShowIfGroup("사용 관련/Charge",Condition = "_activeType",Value = ActiveEnums.Charge)]
         [TabGroup("사용 관련/Charge/설정","차징 설정")]
         [LabelText("차징 시간")]
@@ -106,9 +108,11 @@ namespace Apis
         
         [ShowIfGroup("사용 관련/Charge",Condition = "_activeType",Value = ActiveEnums.Charge)]
         [TabGroup("사용 관련/Charge/설정","차징 설정")]
-        [LabelText("차징 모션타입")]
-        [DetailedInfoBox("모션목록 확인","모션 목록 \n 0 : rifle_attack_3\n 1 : punch_attack_9")]
-        public int chargeType;
+        [LabelText("차징 모션")]
+        [Tooltip("차징하는 동안의 자세. 보통 Charging 묶음의 상태(Rifle_attack_3, punch_attack_9)를 고른다.\n" +
+                 "'끝 판정 진행도'는 쓰지 않는다 (클립 끝 프레임에서 멈춰 있다).\n" +
+                 "'끝나고 Idle 블렌드'는 스킬 모션 없이 끝날 때만 쓴다. 기본 0.1")]
+        public PlayerMotionStep chargeMotion = new();
         [ShowIfGroup("사용 관련/toggle",Condition = "_activeType",Value = ActiveEnums.Toggle)]
         [TabGroup("사용 관련/toggle/설정","토글 설정")]
         [LabelText("토글 변경스킬")]
