@@ -108,8 +108,7 @@ namespace Default
 
         public static T GetOrAddComponent<T>(GameObject go) where T : Component
         {
-            T component = go.GetComponent<T>() ?? go.AddComponent<T>();
-            return component;
+            return go.TryGetComponent(out T component) ? component : go.AddComponent<T>();
         }
 
         public static GameObject FindChild(GameObject go, string name = null, bool recursive = false)
@@ -571,19 +570,19 @@ namespace Default
             });
         }
 
-        // 컴포넌트를 추가하고 가져옴
+        // 컴포넌트를 가져오고, 없으면 추가함.
+        // GetComponent() ?? AddComponent()는 에디터에서 GetComponent가 '가짜 null' 객체를 돌려줄 때 ??가 null로 보지 않아 추가가 안 되므로 TryGetComponent를 쓴다.
         public static T GetOrAddComponent<T>(this GameObject go) where T : Component
         {
-            T component = go.GetComponent<T>() ?? go.AddComponent<T>();
-            return component;
+            return go.TryGetComponent(out T component) ? component : go.AddComponent<T>();
         }
 
         public static T GetOrAddComponent<T>(this Component go) where T : Component
         {
-            T component = go.GetComponent<T>() ?? go.gameObject.AddComponent<T>();
-            return component;
+            return go.TryGetComponent(out T component) ? component : go.gameObject.AddComponent<T>();
         }
 
+        /// <param name="allowDuplication">true면 이미 있어도 새로 추가한다</param>
         public static T GetOrAddComponent<T>(this GameObject go, bool allowDuplication) where T : Component
         {
             if (!allowDuplication && go.TryGetComponent(out T value))
@@ -591,8 +590,7 @@ namespace Default
                 return value;
             }
 
-            T component = go.GetComponent<T>() ?? go.AddComponent<T>();
-            return component;
+            return go.AddComponent<T>();
         }
 
         /// <summary>

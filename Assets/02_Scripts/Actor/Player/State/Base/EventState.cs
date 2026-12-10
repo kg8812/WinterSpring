@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using PlayerState;
-using Unity.VisualScripting;
 
 namespace PlayerState{
     public abstract class EventState : BaseState, IAutoEscape

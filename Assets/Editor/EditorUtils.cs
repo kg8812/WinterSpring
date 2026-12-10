@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -8,8 +7,8 @@ public static class UIExtensions
     [MenuItem ("CONTEXT/RectTransform/Set Anchor by corners")]
     static void SetAnchor (MenuCommand command) 
     {
-        var rt = command.context.GetComponent<RectTransform>();
-        var rtParent = command.context.GetComponent<RectTransform>().parent.GetComponent<RectTransform>();
+        var rt = (RectTransform)command.context; // CONTEXT/RectTransform 메뉴라 context가 RectTransform 자체
+        var rtParent = rt.parent.GetComponent<RectTransform>();
 
         Vector3[] rtCorners = new Vector3[4];  
         Vector3[] rtParentCorners = new Vector3[4];  
