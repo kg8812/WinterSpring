@@ -19,31 +19,17 @@ namespace chamwhy
         protected ItemSlot curFocusedSlot;
         public ItemSlot CurFocusedSlot => curFocusedSlot;
         
-        public override void KeyControl()
+        public override void Control()
         {
             if (IsChanging)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Cancel)))
+                if (InputManager.Pressed(Define.UIKey.Cancel))
                 {
                     CancelChange();
                     return;
                 }
             }
-            _curFocus?.KeyControl();
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            if (IsChanging)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Cancel)))
-                {
-                    CancelChange();
-                    return;
-                }
-            }
-            _curFocus?.GamePadControl();
+            _curFocus?.Control();
         }
 
         public override void OnOpen()

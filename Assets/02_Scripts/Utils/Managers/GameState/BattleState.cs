@@ -57,18 +57,10 @@ namespace GameStateSpace
         {
         }
 
-        public override void KeyBoardControlling()
+        public override void Controlling()
         {
-            base.KeyBoardControlling();
-            GameManager.PlayerController?.KeyControl();
-            GameManager.DefaultController?.KeyControl();
-        }
-
-        public override void GamePadControlling()
-        {
-            base.GamePadControlling();
-            GameManager.PlayerController?.GamePadControl();
-            GameManager.DefaultController?.GamePadControl();
+            GameManager.PlayerController?.Control();
+            GameManager.DefaultController?.Control();
         }
 
 

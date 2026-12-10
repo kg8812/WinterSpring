@@ -108,17 +108,11 @@ public class UI_TipList : UI_Scene
         base.TryActivated(force);
     }
 
-    public override void KeyControl()
+    public override void Control()
     {
-        base.KeyControl();
+        base.Control();
         if(_tipCnt != 0)
-            focusParent.KeyControl();
+            focusParent.Control();
     }
 
-    public override void GamePadControl()
-    {
-        base.GamePadControl();
-        if(_tipCnt != 0)
-            focusParent.GamePadControl();
-    }
 }

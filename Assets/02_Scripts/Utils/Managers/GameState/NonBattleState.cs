@@ -13,19 +13,11 @@ namespace GameStateSpace
         {
             
         }
-        public override void KeyBoardControlling()
+        public override void Controlling()
         {
-            base.KeyBoardControlling();
             //Debug.Log("non battle state controlling");
-            GameManager.PlayerController?.KeyControl();
-            GameManager.DefaultController?.KeyControl();
-        }
-
-        public override void GamePadControlling()
-        {
-            base.GamePadControlling();
-            GameManager.PlayerController?.GamePadControl();
-            GameManager.DefaultController?.GamePadControl();
+            GameManager.PlayerController?.Control();
+            GameManager.DefaultController?.Control();
         }
     }
 }

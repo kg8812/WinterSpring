@@ -95,30 +95,15 @@ public class KeySettingController : UISetting_Content
         }
     }
     
-    public override void KeyControl()
+    public override void Control()
     {
-        _curFocus?.KeyControl();
+        _curFocus?.Control();
         
-        if(InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Left)))
+        if(InputManager.Pressed(Define.UIKey.Left))
         {
             if(_curFocus == focusParent)
                 MoveToPresetBtns();
-        }else if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Right)))
-        {
-            if(_curFocus == _presetBtnsFocus)
-                MoveToKeyBtns();
-        }
-    }
-
-    public override void GamePadControl()
-    {
-        _curFocus?.KeyControl();
-        
-        if(InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Left)))
-        {
-            if(_curFocus == focusParent)
-                MoveToPresetBtns();
-        }else if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Right)))
+        }else if (InputManager.Pressed(Define.UIKey.Right))
         {
             if(_curFocus == _presetBtnsFocus)
                 MoveToKeyBtns();

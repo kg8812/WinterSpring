@@ -47,16 +47,10 @@ namespace chamwhy.UI
             FocusChanged.Invoke(curInd);
         }
 
-        public void KeyControl()
+        public void Control()
         {
-            _curContentController?.KeyControl();
-            headerController.KeyControl();
-        }
-
-        public void GamePadControl()
-        {
-            _curContentController?.GamePadControl();
-            headerController.GamePadControl();
+            _curContentController?.Control();
+            headerController.Control();
         }
 
         public void Reset()

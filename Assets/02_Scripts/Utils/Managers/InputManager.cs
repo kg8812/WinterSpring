@@ -1,33 +1,23 @@
 using System;
 using System.Collections.Generic;
 using chamwhy;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 public interface IController
 {
-    public void KeyControl();
-    public void GamePadControl();
+    public void Control();
 }
 
 
 public class DefaultController : IController
 {
-    public void KeyControl()
+    public void Control()
     {
-        if (InputManager.GetKeyDown(KeySettingManager.GetGameKeyCode(Define.GameKey.Escape)) && !GameManager.instance.playerDied)
+        if (InputManager.Pressed(Define.GameKey.Escape) && !GameManager.instance.playerDied)
         {
             // 이거만 예외처리.
-            GameManager.UI.CreateUI("UI_MenuPopup", UIType.Popup);
-        }
-    }
-
-    public void GamePadControl()
-    {
-        if (InputManager.GetButtonDown(KeySettingManager.GetGameButton(Define.GameKey.Escape))&& !GameManager.instance.playerDied)
-        {
             GameManager.UI.CreateUI("UI_MenuPopup", UIType.Popup);
         }
     }
@@ -90,7 +80,8 @@ public class InputManager
         return _uiActions.GetValueOrDefault(key);
     }
 
-    // 한 프레임에 같은 물리 키(컨트롤)는 한 곳만 받는다.
+    // 한 프레임에 같은 물리 키(컨트롤)는 한 곳만 받는다. (여러 컨트롤러가 같은 키에 둘 다 반응하는 문제 방지)
+    // 주의: 먼저 물어본 곳이 조건이 안 맞아 아무것도 안 해도 키는 소비된다 → 소비해도 되는 시점에 물어볼 것.
     // Action 단위가 아니라 컨트롤 단위라서, 같은 키를 쓰는 GameKey.Escape와 UIKey.Cancel도 서로 막는다 (옛 KeyCode 방식과 동일).
     private static int _usedFrame = -1;
     private static readonly HashSet<InputControl> _usedDown = new();
@@ -111,6 +102,14 @@ public class InputManager
     public static bool Held(InputAction action) => Check(action, ButtonPhase.Held);
     public static bool Released(InputAction action) => Check(action, ButtonPhase.Up);
 
+    /// <summary> 리바인딩 대상이 아닌 고정 키 (숫자키 등). 같은 프레임 소비 규칙은 똑같이 적용 </summary>
+    public static bool Pressed(ButtonControl control)
+    {
+        if (control == null) return false;
+        RefreshFrame();
+        return Consume(control, ButtonPhase.Down, _usedDown);
+    }
+
     /// <summary> 이번 프레임에 Held로 받아간 키가 하나라도 있는지 (옛 AnyKey/AnyButton) </summary>
     public static bool AnyHeld => _usedFrame == Time.frameCount && _usedHeld.Count > 0;
 
@@ -118,13 +117,7 @@ public class InputManager
     {
         if (action == null || !action.enabled) return false;
 
-        if (_usedFrame != Time.frameCount)
-        {
-            _usedFrame = Time.frameCount;
-            _usedDown.Clear();
-            _usedHeld.Clear();
-            _usedUp.Clear();
-        }
+        RefreshFrame();
 
         var used = phase switch
         {
@@ -135,156 +128,43 @@ public class InputManager
 
         foreach (var control in action.controls)
         {
-            if (control is not ButtonControl button || used.Contains(button)) continue;
-
-            bool on = phase switch
-            {
-                ButtonPhase.Down => button.wasPressedThisFrame,
-                ButtonPhase.Held => button.isPressed,
-                _ => button.wasReleasedThisFrame,
-            };
-            if (!on) continue;
-
-            used.Add(button);
-            return true;
+            if (control is ButtonControl button && Consume(button, phase, used))
+                return true;
         }
 
         return false;
+    }
+
+    private static bool Consume(ButtonControl button, ButtonPhase phase, HashSet<InputControl> used)
+    {
+        if (used.Contains(button)) return false;
+
+        bool on = phase switch
+        {
+            ButtonPhase.Down => button.wasPressedThisFrame,
+            ButtonPhase.Held => button.isPressed,
+            _ => button.wasReleasedThisFrame,
+        };
+        if (!on) return false;
+
+        used.Add(button);
+        return true;
+    }
+
+    private static void RefreshFrame()
+    {
+        if (_usedFrame == Time.frameCount) return;
+        _usedFrame = Time.frameCount;
+        _usedDown.Clear();
+        _usedHeld.Clear();
+        _usedUp.Clear();
     }
 
     #endregion
 
-    public static List<KeyCode> pushDownedKeyInFrame = new List<KeyCode>();
-    public static List<KeyCode> pushedKeyInFrame = new();
-    public static List<KeyCode> pushUpedKeyInFrame = new();
+    #region 옛 KeyCode 입력 (키 설정 UI 전용, 리바인딩 작업 때 삭제)
 
-    public static List<ButtonControl> pushedDownedButtonInFrame = new();
-    public static List<ButtonControl> pushedButtonInFrame = new();
-    public static List<ButtonControl> pushedUpButtonInFrame = new();
+    public static bool GetKeyDown(KeyCode keyCode) => Input.GetKeyDown(keyCode);
 
-    /**
-     * 한 프레임에 여러개의 컨트롤러를 동작시키지만 두개의 컨트롤러에서 같은 키코드를 받을 때, 둘 다 발생하는 문제가 생김
-     * 따라서 모든 키 입력을 해당 함수로 진행하고, 해당 프레임에서 입력이 되어있으면 다음 거는 입력받지 않도록 처리.
-     * 하지만 이를 적용시 발생할 수 있는 문제점이, 우선순위에 있는 컨트롤러에서 특정 키를 눌러 로직을 실행할려고 했는데 조건이 맞지 않아 탈출.
-     * 하지만 pushedKeyInFrame에 키코드가 추가되어있어, 다음 컨트롤러에서 입력을 안받음.
-     * GetKeyDown을 되도록이면 가장 마지막에 판단해줬으면..(예외사항이 esc밖에 없긴함)
-     */
-
-    public static void ClearPushedButtons()
-    {
-        pushedDownedButtonInFrame.Clear();
-        pushedButtonInFrame.Clear();
-        pushedUpButtonInFrame.Clear();
-    }
-    public static void ClearPushedKeycode()
-    {
-        pushDownedKeyInFrame.Clear();
-        pushedKeyInFrame.Clear();
-        pushUpedKeyInFrame.Clear();
-    }
-
-    public static bool GetButtonDown(ButtonControl button)
-    {
-        if (pushedDownedButtonInFrame.Contains(button))
-        {
-            return false;
-        }
-
-        if (button.wasPressedThisFrame)
-        {
-            pushedDownedButtonInFrame.Add(button);
-            return true;
-        }
-
-        return false;
-    }
-     public static bool GetButton(ButtonControl button)
-    {
-        if (pushedButtonInFrame.Contains(button))
-        {
-            return false;
-        }
-
-        if (button.isPressed)
-        {
-            pushedButtonInFrame.Add(button);
-            return true;
-        }
-
-        return false;
-    }
-     public static bool GetButtonUp(ButtonControl button)
-    {
-        if (pushedUpButtonInFrame.Contains(button))
-        {
-            return false;
-        }
-
-        if (button.wasReleasedThisFrame)
-        {
-            pushedUpButtonInFrame.Add(button);
-            return true;
-        }
-
-        return false;
-    }
-
-    public static bool AnyButton()
-    {
-        return pushedButtonInFrame.Count > 0;
-    }
-    public static bool GetKeyDown(KeyCode keyCode)
-    {
-        if (pushDownedKeyInFrame.Contains(keyCode))
-        {
-            return false;
-        }
-
-        if (Input.GetKeyDown(keyCode))
-        {
-            pushDownedKeyInFrame.Add(keyCode);
-            return true;
-        }
-
-        return false;
-    }
-
-    public static bool GetKey(KeyCode keyCode)
-    {
-        if (pushedKeyInFrame.Contains(keyCode))
-        {
-            return false;
-        }
-
-        if (Input.GetKey(keyCode))
-        {
-            pushedKeyInFrame.Add(keyCode);
-            return true;
-        }
-
-        return false;
-    }
-    
-    public static bool GetKeyUp(KeyCode keyCode)
-    {
-        if (pushUpedKeyInFrame.Contains(keyCode))
-        {
-            return false;
-        }
-
-        if (Input.GetKeyUp(keyCode))
-        {
-            pushUpedKeyInFrame.Add(keyCode);
-            return true;
-        }
-
-        return false;
-    }
-
-    public static bool AnyKey()
-    {
-        if(pushedKeyInFrame.Count > 0)
-            return true;
-        return false;
-    }
+    #endregion
 }

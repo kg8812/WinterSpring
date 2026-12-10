@@ -133,81 +133,32 @@ public class UI_NavigationController : MonoBehaviour, IController , IUI_Navigati
     /// <summary>
     /// 키 입력을 처리하는 네비게이션 엔진
     /// </summary>
-    public void KeyControl()
+    public void Control()
     {
         if (_currentNavigatable == null)
         {
-            Debug.LogWarning("[NavCtrl] KeyControl called but _currentNavigatable is null.");
+            Debug.LogWarning("[NavCtrl] Control called but _currentNavigatable is null.");
             return;
         }
 
-        // 각 방향키에 대해 실제 Unity 입력 상태를 먼저 확인
-        KeyCode upKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Up);
-        if (Input.GetKeyDown(upKey)) // InputManager가 아닌 Unity의 Input 사용
-        {
-            if (TryNavigate(NavigationDirection.Up))
-            {
-                InputManager.GetKeyDown(upKey); // 그룹 네비게이션이 성공했으므로 InputManager에 '소비됨'으로 등록
-                return; // 그룹 네비게이션이 발생했으므로 여기서 종료
-            }
-        }
+        // 방향키는 소비하지 않고 먼저 보기만 하고, 그룹 네비게이션이 성공했을 때만 소비한다
+        // (실패하면 안쪽 그룹이 같은 키로 자기 안에서 움직여야 하므로)
+        if (TryNavigateByKey(Define.UIKey.Up, NavigationDirection.Up)) return;
+        if (TryNavigateByKey(Define.UIKey.Down, NavigationDirection.Down)) return;
+        if (TryNavigateByKey(Define.UIKey.Left, NavigationDirection.Left)) return;
+        if (TryNavigateByKey(Define.UIKey.Right, NavigationDirection.Right)) return;
 
-        KeyCode downKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Down);
-        if (Input.GetKeyDown(downKey)) // InputManager가 아닌 Unity의 Input 사용
-        {
-            if (TryNavigate(NavigationDirection.Down))
-            {
-                InputManager.GetKeyDown(downKey); // 그룹 네비게이션이 성공했으므로 InputManager에 '소비됨'으로 등록
-                return; 
-            }
-        }
-
-        KeyCode leftKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Left);
-        if (Input.GetKeyDown(leftKey)) // InputManager가 아닌 Unity의 Input 사용
-        {
-            if (TryNavigate(NavigationDirection.Left))
-            {
-                InputManager.GetKeyDown(leftKey); // 그룹 네비게이션이 성공했으므로 InputManager에 '소비됨'으로 등록
-                return;
-            }
-        }
-
-        KeyCode rightKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Right);
-        if (Input.GetKeyDown(rightKey)) // InputManager가 아닌 Unity의 Input 사용
-        {
-            if (TryNavigate(NavigationDirection.Right))
-            {
-                InputManager.GetKeyDown(rightKey); // 그룹 네비게이션이 성공했으므로 InputManager에 '소비됨'으로 등록
-                return;
-            }
-        }
-        
-        _currentNavigatable.KeyControl();
+        _currentNavigatable.Control();
     }
 
-    public void GamePadControl()
+    private bool TryNavigateByKey(Define.UIKey key, NavigationDirection direction)
     {
-        if (_currentNavigatable == null) return;
+        var action = InputManager.GetAction(key);
+        if (action == null || !action.WasPressedThisFrame()) return false;
+        if (!TryNavigate(direction)) return false;
 
-        // 각 방향키에 대해 네비게이션 시도
-        if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Up)))
-            if (TryNavigate(NavigationDirection.Up))
-                return;
-
-        if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Down)))
-            if (TryNavigate(NavigationDirection.Down))
-                return;
-
-        if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Left)))
-            if (TryNavigate(NavigationDirection.Left))
-                return;
-
-        if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Right)))
-            if (TryNavigate(NavigationDirection.Right))
-                return;
-
-        // 네비게이션이 일어나지 않았다면, 현재 그룹이 입력을 처리
-        _currentNavigatable.GamePadControl();
+        InputManager.Pressed(key); // 그룹 네비게이션 성공 → '소비됨'으로 등록
+        return true;
     }
 
     public bool TryNavigate(NavigationDirection direction)

@@ -61,17 +61,11 @@ namespace chamwhy.UI
         }
         
         
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
+            base.Control();
             _keyController.KeyUpdate();
         }
 
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            
-            _keyController.ButtonUpdate();
-        }
     }
 }

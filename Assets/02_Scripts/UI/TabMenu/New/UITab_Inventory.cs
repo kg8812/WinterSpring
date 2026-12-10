@@ -230,15 +230,15 @@ namespace chamwhy
 
         #region 컨트롤
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
+            base.Control();
             if (curFocusedSlot == null || PreventMoving) return;
             // if (InputManager.GetKeyDown(KeyCode.J))
             // {
             //     Debug.Log($"test: selected:{CurFocusedSlot?.index} change:{ChangeSlot?.index} Tochange:{ToChangeSlot?.index}");
             // }
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Equip)))
+            if (InputManager.Pressed(Define.UIKey.Equip))
             {
                 if (ReferenceEquals(curFocusedSlot.curItem, null)) return;
                 if (IsChanging)
@@ -261,54 +261,11 @@ namespace chamwhy
                         TryChangeDiffInvenType(curFocusedSlot);
                     }
                 }
-            }else if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
+            }else if (InputManager.Pressed(Define.UIKey.Select))
             {
                 if (IsChanging)
                 {
                     // Debug.Log("select");
-                    SelectedForChange(curFocusedSlot);
-                }
-                else
-                {
-                    if (ReferenceEquals(curFocusedSlot.curItem, null)) return;
-                    curFocusedSlot.ChangedToggle(true);
-                    TryChange(curFocusedSlot);
-                }
-            }
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            if (curFocusedSlot == null || PreventMoving) return;
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Equip)))
-            {
-                if (ReferenceEquals(curFocusedSlot.curItem, null)) return;
-                if (IsChanging)
-                {
-                    
-                    SelectedForChange(curFocusedSlot);
-                }
-                else
-                {
-                    bool success;
-                    if (CurInvenType == InvenType.Equipment)
-                        success = invenGroupManager.MoveInvenType(curFocusedSlot.index, InvenType.Equipment,
-                            InvenType.Storage);
-                    else
-                        success = invenGroupManager.MoveInvenType(curFocusedSlot.index, InvenType.Storage,
-                            InvenType.Equipment);
-                    if (!success)
-                    {
-                        // Debug.Log("f키 안되서 try change");
-                        curFocusedSlot.ChangedToggle(true);
-                        TryChangeDiffInvenType(curFocusedSlot);
-                    }
-                }
-            }else if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
-            {
-                if (IsChanging)
-                {
                     SelectedForChange(curFocusedSlot);
                 }
                 else

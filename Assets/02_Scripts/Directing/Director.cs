@@ -207,39 +207,17 @@ namespace Directing
         }
         
         // ingame cutscene 
-        public void KeyControl()
+        public void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetGameKeyCode(Define.GameKey.Escape)))
+            if (InputManager.Pressed(Define.GameKey.Escape))
             {
                 _playableDirector.Pause();
                 SystemManager.SystemCheck(LanguageManager.Str(10131105), isYes =>
                 {
                     if (isYes)
                     {
+                        // 대화창 닫고, 끝까지 건너뛰어 끝에 걸린 이벤트를 발동시킨 뒤 정지
                         EndUIAction?.Invoke();
-                        _playableDirector.Stop();
-                    }
-                    else
-                    {
-                        _playableDirector.Resume();
-                    }
-                });
-            }
-            else
-            {
-                DialogueController?.KeyControl();
-            }
-        }
-
-        public void GamePadControl()
-        {
-            if (InputManager.GetButtonDown(KeySettingManager.GetGameButton(Define.GameKey.Escape)))
-            {
-                _playableDirector.Pause();
-                SystemManager.SystemCheck(LanguageManager.Str(10131105), isYes =>
-                {
-                    if (isYes)
-                    {
                         Skip();
                     }
                     else
@@ -250,7 +228,7 @@ namespace Directing
             }
             else
             {
-                DialogueController?.GamePadControl();
+                DialogueController?.Control();
             }
         }
 

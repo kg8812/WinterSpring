@@ -25,9 +25,9 @@ public class KeySettingPopup : UI_Scene
     {
         keyImage.sprite = DataAccess.Settings.Data.GetGameKeyImage(_gameKey.gameKey);
     }
-    public override void KeyControl()
+    public override void Control()
     {
-        base.KeyControl();
+        base.Control();
 
         foreach (KeyCode key in DataAccess.Settings.Data.KeycodeImages.Keys)
         {

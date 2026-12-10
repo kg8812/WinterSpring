@@ -32,8 +32,7 @@ public class FocusParentNavTarget : MonoBehaviour ,ISelectableNavTarget
         TargetObject.SetActive(false);
     }
 
-    public void KeyControl() => focusParent.KeyControl();
-    public void GamePadControl() => focusParent.GamePadControl();
+    public void Control() => focusParent.Control();
     public bool IsAtBoundary(NavigationDirection direction) => focusParent.IsAtBoundary(direction);
     public void InitCheck()
     {

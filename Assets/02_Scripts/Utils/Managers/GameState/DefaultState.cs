@@ -15,16 +15,9 @@ namespace GameStateSpace
         {
             GameManager.instance.RemovePause(_pauseGuid);
         }
-        public override void KeyBoardControlling()
+        public override void Controlling()
         {
-            base.KeyBoardControlling();
-            GameManager.UiController?.KeyControl();
-        }
-
-        public override void GamePadControlling()
-        {
-            base.GamePadControlling();
-            GameManager.UiController?.GamePadControl();
+            GameManager.UiController?.Control();
         }
         
         // public void ExitDefaultStateToNon()

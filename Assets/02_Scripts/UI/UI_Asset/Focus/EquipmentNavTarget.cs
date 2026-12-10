@@ -12,14 +12,9 @@ public class EquipmentNavTarget : MonoBehaviour , ISelectableNavTarget
     
     public UITab_Inventory inven;
     
-    public void KeyControl()
+    public void Control()
     {
-        inven.KeyControl();
-    }
-
-    public void GamePadControl()
-    {
-        inven.GamePadControl();
+        inven.Control();
     }
 
     public void OnNavigatedTo()

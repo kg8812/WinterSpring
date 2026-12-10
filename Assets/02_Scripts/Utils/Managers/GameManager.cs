@@ -129,21 +129,21 @@ public partial class GameManager
         SUpdate();
         
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // 시간 배속 조절 (에디터·개발 빌드 전용)
-        if (InputManager.GetKeyDown(KeyCode.LeftBracket))
+        // 개발용 키 (에디터·개발 빌드 전용): 시간 배속, 치트창
+        var dev = InputManager.Actions.Dev;
+        if (InputManager.Pressed(dev.SlowDown))
         {
             UpdateTime(Mathf.Max(0.01f, originTimeScale - 0.1f));
         }
-        if (InputManager.GetKeyDown(KeyCode.RightBracket))
+        if (InputManager.Pressed(dev.SpeedUp))
         {
             UpdateTime(Mathf.Min(3f, originTimeScale + 0.1f));
         }
-#endif
-
-        if (Time.timeScale > 0 && InputManager.GetKeyDown(KeyCode.F10))
+        if (Time.timeScale > 0 && InputManager.Pressed(dev.Cheat))
         {
             UI.CreateUI("NewCheatUI", UIType.Scene);
         }
+#endif
        
         if (isCountPlayTime)
         {

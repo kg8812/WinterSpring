@@ -46,16 +46,11 @@ namespace chamwhy
             _focusParent?.FocusReset();
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            _focusParent?.KeyControl();
+            base.Control();
+            _focusParent?.Control();
         }
 
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            _focusParent?.GamePadControl();
-        }
     }
 }

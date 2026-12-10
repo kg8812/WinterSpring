@@ -33,38 +33,19 @@ namespace chamwhy.UI
             }
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
+            base.Control();
             if (canOffOwn || !IsSelected)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
+                if (InputManager.Pressed(Define.UIKey.Select))
                 {
                     OnPointerClick(null);
                 }
             }
             else if (IsSelected)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
-                {
-                    OnClicked?.Invoke();
-                }
-            }
-        }
-        
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            if (canOffOwn || !IsSelected)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Select)))
-                {
-                    OnPointerClick(null);
-                }
-            }
-            else if (IsSelected)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Select)))
+                if (InputManager.Pressed(Define.UIKey.Select))
                 {
                     OnClicked?.Invoke();
                 }

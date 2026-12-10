@@ -78,33 +78,18 @@ namespace UI
             });
         }
 
-        public void KeyControl()
+        public void Control()
         {
             if (isShowingCredit)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Cancel)))
+                if (InputManager.Pressed(Define.UIKey.Cancel))
                 {
                     CloseCredit();
                 }
             }
             else
             {
-                focusParent.KeyControl();
-            }
-        }
-
-        public void GamePadControl()
-        {
-            if (isShowingCredit)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Cancel)))
-                {
-                    CloseCredit();
-                }
-            }
-            else
-            {
-                focusParent.GamePadControl();
+                focusParent.Control();
             }
         }
 

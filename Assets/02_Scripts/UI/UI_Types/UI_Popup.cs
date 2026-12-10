@@ -18,17 +18,9 @@ namespace Default
             GameManager.UI.RegisterUIController(this);
         }
 
-        public virtual void KeyControl()
+        public virtual void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Cancel)))
-            {
-                CloseOwn();
-            }
-        }
-        
-        public virtual void GamePadControl()
-        {
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Cancel)))
+            if (InputManager.Pressed(Define.UIKey.Cancel))
             {
                 CloseOwn();
             }

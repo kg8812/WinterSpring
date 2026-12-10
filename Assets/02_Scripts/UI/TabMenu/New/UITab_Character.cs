@@ -47,17 +47,11 @@ namespace chamwhy
         {
             GameManager.UI.CreateUI("UI_SkillInfo", UIType.Popup);
         }
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
+            base.Control();
             // 캐릭터 탭은 예외적으로 아무런 상호작용을 하지 않음.
-            navigation?.KeyControl();
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            navigation?.GamePadControl();
+            navigation?.Control();
         }
 
         public override void OnOpen()

@@ -29,16 +29,10 @@ namespace chamwhy
         }
         
         
-        public void KeyControl()
+        public void Control()
         {
             if (choosed) return;
-            focusParent.KeyControl();
-        }
-
-        public void GamePadControl()
-        {
-            if (choosed) return;
-            focusParent.GamePadControl();
+            focusParent.Control();
         }
 
         public override void Init()

@@ -33,16 +33,10 @@ namespace chamwhy
             base.TryActivated(force);
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            settingHeaderMenuNton.KeyControl();
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            settingHeaderMenuNton.GamePadControl();
+            base.Control();
+            settingHeaderMenuNton.Control();
         }
 
         public override void CloseOwn()

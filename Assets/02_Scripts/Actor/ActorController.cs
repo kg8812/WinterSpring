@@ -100,24 +100,26 @@ public class ActorController : SerializedMonoBehaviour, IController
         }
         return value;
     }
-    protected KeyCode GetKeyCode(Define.GameKey gameKey)
+    /// <summary> 키를 누르고 있는지 (소비하지 않고 보기만 함) </summary>
+    protected static bool IsHolding(Define.GameKey gameKey)
     {
-        return KeySettingManager.GetGameKeyCode(gameKey);
+        return InputManager.GetAction(gameKey)?.IsPressed() ?? false;
     }
-    
-    public virtual void KeyControl()
+
+    // 키보드·패드 공통. 패드 스틱 방향도 LeftMove/RightMove/Up/Down Action으로 들어온다.
+    public virtual void Control()
     {
         if (!isEnabled) return;
-        
+
         foreach (var x in Executors)
         {
-            if (InputManager.GetKeyDown(GetKeyCode(x.Key)))
+            if (InputManager.Pressed(x.Key))
             {
                 Press(x.Value.keyDownCommand);
                 KeyDown(x.Key);
             }
 
-            if (InputManager.GetKey(GetKeyCode(x.Key)))
+            if (InputManager.Held(x.Key))
             {
                 Press(x.Value.keyCommand);
             }
@@ -129,66 +131,13 @@ public class ActorController : SerializedMonoBehaviour, IController
                 }
             }
         }
-        if(!(Input.GetKey(DataAccess.Settings.Data.gameKeys[Define.GameKey.LeftMove]) || Input.GetKey(DataAccess.Settings.Data.gameKeys[Define.GameKey.RightMove])))
+        if (!(IsHolding(Define.GameKey.LeftMove) || IsHolding(Define.GameKey.RightMove)))
         {
             inputEmptyMove?.Invoke(user);
             BufferSetDirection(0);
         }
 
-        if (!InputManager.AnyKey())
-        {
-            inputIdle?.Invoke(user);
-            BufferSetDirection(0);
-        }
-        buffer?.Routine();
-    }
-
-    public virtual void GamePadControl()
-    {
-        foreach (var x in Executors)
-        {
-            if (x.Key is Define.GameKey.LeftMove or Define.GameKey.RightMove or Define.GameKey.Down or Define.GameKey.Up) continue;
-            
-            var button = KeySettingManager.GetGameButton(x.Key);
-            if (button == null) continue;
-            
-            if (InputManager.GetButtonDown(button))
-            {
-                Press(x.Value.keyDownCommand);
-                KeyDown(x.Key);
-            }
-
-            if (InputManager.GetButton(button))
-            {
-                Press(x.Value.keyCommand);
-            }
-            else
-            {
-                if (KeyUp(x.Key))
-                {
-                    Press(x.Value.keyUpCommand);
-                }
-            }
-        }
-
-        Vector2 moveInput = Gamepad.current.leftStick.ReadValue();
-        if (moveInput.x > 0.2f)
-        {
-            Press(Executors[Define.GameKey.RightMove].keyCommand);
-        }
-        else if (moveInput.x < -0.2f)
-        {
-            Press(Executors[Define.GameKey.LeftMove].keyCommand);
-        }
-        else if (moveInput.y > 0.1f)
-        {
-            Press(Executors[Define.GameKey.Up].keyCommand);
-        }
-        else if (moveInput.y < -0.1f)
-        {
-            Press(Executors[Define.GameKey.Down].keyCommand);
-        }
-        else if(!InputManager.AnyButton())
+        if (!InputManager.AnyHeld)
         {
             inputIdle?.Invoke(user);
             BufferSetDirection(0);

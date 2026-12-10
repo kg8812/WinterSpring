@@ -60,58 +60,31 @@ namespace chamwhy.UI
         }
         
         
-        public override void KeyControl()
+        public override void Control()
         {
             if (mode == NavigationMode.Horizontal)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Left)))
+                if (InputManager.Pressed(Define.UIKey.Left))
                 {
                     MovePre();
                 } 
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Right)))
+                if (InputManager.Pressed(Define.UIKey.Right))
                 {
                     MoveNext();
                 } 
             }
             else
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Up)))
+                if (InputManager.Pressed(Define.UIKey.Up))
                 {
                     MovePre();
                 } 
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Down)))
+                if (InputManager.Pressed(Define.UIKey.Down))
                 {
                     MoveNext();
                 } 
             }
         }
 
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            
-            if (mode == NavigationMode.Horizontal)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Left)))
-                {
-                    MovePre();
-                } 
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Right)))
-                {
-                    MoveNext();
-                } 
-            }
-            else
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Up)))
-                {
-                    MovePre();
-                } 
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Down)))
-                {
-                    MoveNext();
-                } 
-            }
-        }
     }
 }

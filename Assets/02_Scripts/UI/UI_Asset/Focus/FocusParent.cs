@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Events;
 
 namespace chamwhy.UI.Focus
@@ -627,22 +628,22 @@ namespace chamwhy.UI.Focus
             return best;
         }
 
-        public void KeyControl()
+        public void Control()
         {
             if (_isFocused)
             {
                 // Debug.LogError($"cur id : {curId}");
                 if (0 <= curId && curId < focusList.Count)
-                    focusList[curId].KeyControl();
+                    focusList[curId].Control();
             }
 
             if (isQE)
             {
-                if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.LeftHeader)))
+                if (InputManager.Pressed(Define.UIKey.LeftHeader))
                 {
                     MoveFocus(true);
                 }
-                else if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.RightHeader)))
+                else if (InputManager.Pressed(Define.UIKey.RightHeader))
                 {
                     MoveFocus(false);
                 }
@@ -650,8 +651,8 @@ namespace chamwhy.UI.Focus
                 {
                     for (int i = 0; i < focusList.Count; i++)
                     {
-                        // keycode alpha 는 50부터 시작
-                        if (InputManager.GetKeyDown((KeyCode)(i + 50)))
+                        // 숫자 1 → 첫 번째(0번), ... 숫자 9 → 아홉 번째
+                        if (i < 9 && InputManager.Pressed(Keyboard.current?[Key.Digit1 + i]))
                         {
                             MoveTo(i);
                         }
@@ -662,24 +663,24 @@ namespace chamwhy.UI.Focus
             {
                 if (navigation == NavigationMode.Horizontal)
                 {
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Left)))
+                    if (InputManager.Pressed(Define.UIKey.Left))
                     {
                         MoveFocus(true);
                     }
 
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Right)))
+                    if (InputManager.Pressed(Define.UIKey.Right))
                     {
                         MoveFocus(false);
                     }
                 }
                 else if (navigation == NavigationMode.Vertical)
                 {
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Up)))
+                    if (InputManager.Pressed(Define.UIKey.Up))
                     {
                         MoveFocus(true);
                     }
 
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Down)))
+                    if (InputManager.Pressed(Define.UIKey.Down))
                     {
                         MoveFocus(false);
                     }
@@ -709,104 +710,16 @@ namespace chamwhy.UI.Focus
                             }
                         }
                     }
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Up)))
+                    if (InputManager.Pressed(Define.UIKey.Up))
                         TryMove(NavigationDirection.Up, tableData.isUpLoop, tableData.moveUp);
 
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Down)))
+                    if (InputManager.Pressed(Define.UIKey.Down))
                         TryMove(NavigationDirection.Down, tableData.isDownLoop, tableData.moveDown);
 
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Left)))
+                    if (InputManager.Pressed(Define.UIKey.Left))
                         TryMove(NavigationDirection.Left, tableData.isLeftLoop, tableData.moveLeft);
 
-                    if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Right)))
-                        TryMove(NavigationDirection.Right, tableData.isRightLoop, tableData.moveRight);
-                }
-            }
-        }
-
-        public void GamePadControl()
-        {
-            if (_isFocused)
-            {
-                // Debug.LogError($"cur id : {curId}");
-                if (0 <= curId && curId < focusList.Count)
-                    focusList[curId].GamePadControl();
-            }
-
-            if (isQE)
-            {
-                if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.LeftHeader)))
-                {
-                    MoveFocus(true);
-                }
-                else if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.RightHeader)))
-                {
-                    MoveFocus(false);
-                }
-            }
-            else
-            {
-                if (navigation == NavigationMode.Horizontal)
-                {
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Left)))
-                    {
-                        MoveFocus(true);
-                    }
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Right)))
-                    {
-                        MoveFocus(false);
-                    }
-                }
-                else if (navigation == NavigationMode.Vertical)
-                {
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Up)))
-                    {
-                        MoveFocus(true);
-                    }
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Down)))
-                    {
-                        MoveFocus(false);
-                    }
-                }
-                else if (navigation == NavigationMode.Inventory)
-                {
-                    void TryMove(NavigationDirection dir, bool loop, MoveEvent external)
-                    {
-                        UIElement next = FindElementByDirection(dir);
-
-                        if (next != null)
-                        {
-                            MoveTo(focusList.IndexOf(next));
-                        }
-                        else
-                        {
-                            if (loop)
-                            {
-                                UIElement loopTarget = FindLoopTarget(dir);
-                                if (loopTarget != null)
-                                    MoveTo(focusList.IndexOf(loopTarget));
-                            }
-                            else if (external != null)
-                            {
-                                UIElement current = focusList[curId];
-                                FocusReset();
-                                external.Invoke(current);
-                            }
-                        }
-                    }
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Up)))
-                        TryMove(NavigationDirection.Up, tableData.isUpLoop, tableData.moveUp);
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Down)))
-                        TryMove(NavigationDirection.Down, tableData.isDownLoop, tableData.moveDown);
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Left)))
-                        TryMove(NavigationDirection.Left, tableData.isLeftLoop, tableData.moveLeft);
-
-                    if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Right)))
+                    if (InputManager.Pressed(Define.UIKey.Right))
                         TryMove(NavigationDirection.Right, tableData.isRightLoop, tableData.moveRight);
                 }
             }

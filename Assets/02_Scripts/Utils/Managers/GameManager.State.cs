@@ -47,15 +47,8 @@ namespace GameStateSpace
         //     GameManager.instance.ChangeGameState(myType);
         // }
 
-        public virtual void KeyBoardControlling()
-        {
-            InputManager.ClearPushedKeycode();
-        }
-
-        public virtual void GamePadControlling()
-        {
-            InputManager.ClearPushedButtons();
-        }
+        // 이 상태에서 입력을 받을 컨트롤러들을 순서대로 호출
+        public abstract void Controlling();
     }
 }
 
@@ -211,16 +204,8 @@ public partial class GameManager : Singleton<GameManager>
     {
         if (!PreventControl)
         {
-            DetectInputType();
-            switch (inputType)
-            {
-                case InputType.GamePad:
-                    CurState.GamePadControlling();
-                    break;
-                case InputType.KeyBoard:
-                    CurState.KeyBoardControlling();
-                    break;
-            }
+            DetectInputType(); // 키 아이콘·커서 표시용
+            CurState.Controlling();
         }
     }
 

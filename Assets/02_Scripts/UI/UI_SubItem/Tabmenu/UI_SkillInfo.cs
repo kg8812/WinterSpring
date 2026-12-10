@@ -64,52 +64,26 @@ public class UI_SkillInfo : UI_Popup
     }
 
 
-    public override void KeyControl()
+    public override void Control()
     {
-        base.KeyControl();
-        
+        base.Control();
 
-        KeyCode leftKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Left);
-        KeyCode rightKey = KeySettingManager.GetUIKeyCode(Define.UIKey.Right);
-        if (InputManager.GetKeyDown(leftKey))
+        if (InputManager.Pressed(Define.UIKey.Left))
         {
             if ((UI_SkillList)navigation.CurrentNavigatable == activeList)
             {
                 activeList.equipSkillInfo.PlayVideo();
             }
         }
-        else if (InputManager.GetKeyDown(rightKey))
+        else if (InputManager.Pressed(Define.UIKey.Right))
         {
             if ((UI_SkillList)navigation.CurrentNavigatable == passiveList)
             {
                 passiveList.equipSkillInfo.PlayVideo();
             }
         }
-        navigation.KeyControl();
+        navigation.Control();
 
     }
 
-    public override void GamePadControl()
-    {
-        base.GamePadControl();
-        ButtonControl leftKey = KeySettingManager.GetUIButton(Define.UIKey.Left);
-        ButtonControl rightKey = KeySettingManager.GetUIButton(Define.UIKey.Right);
-        
-        if (InputManager.GetButtonDown(leftKey))
-        {
-            if ((UI_SkillList)navigation.CurrentNavigatable == activeList)
-            {
-                activeList.equipSkillInfo.PlayVideo();
-            }
-        }
-        else if (InputManager.GetButtonDown(rightKey))
-        {
-            if ((UI_SkillList)navigation.CurrentNavigatable == passiveList)
-            {
-                passiveList.equipSkillInfo.PlayVideo();
-            }
-        }
-        navigation.GamePadControl();
-
-    }
 }

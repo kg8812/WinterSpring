@@ -10,7 +10,6 @@ public class UI_KeyController
     public float repeatRate = 0.1f;
 
     private Dictionary<Define.UIKey, Varieties> keyVarieties = new();
-    private Dictionary<Define.UIKey, Varieties> buttonVarieties = new();
     
     class Varieties
     {
@@ -29,12 +28,6 @@ public class UI_KeyController
                 repeatTimer = 0f,
                 onKeyPress =  keyAction.onKeyPressed
             });
-            buttonVarieties.TryAdd(keyAction.key, new Varieties
-            {
-                holdTime = 0f,
-                repeatTimer = 0f,
-                onKeyPress = keyAction.onKeyPressed
-            });
         }
     }
 
@@ -42,14 +35,14 @@ public class UI_KeyController
     {
         foreach (var x in keyVarieties)
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(x.Key)))
+            if (InputManager.Pressed(x.Key))
             {
                 x.Value.holdTime = 0f;
                 x.Value.repeatTimer = 0f;
                 x.Value.onKeyPress();
             }
 
-            if (InputManager.GetKey(KeySettingManager.GetUIKeyCode(x.Key)))
+            if (InputManager.Held(x.Key))
             {
                 x.Value.holdTime += Time.unscaledDeltaTime;
                 if (x.Value.holdTime >= initialDelay)
@@ -62,40 +55,6 @@ public class UI_KeyController
                         {
                             x.Value.repeatTimer -= repeatRate;
                         }
-                        x.Value.onKeyPress();
-                    }
-                }
-            }
-            else
-            {
-                x.Value.holdTime = 0f;
-                x.Value.repeatTimer = 0f;
-            }
-        }
-    }
-
-    public void ButtonUpdate()
-    {
-        foreach (var x in buttonVarieties)
-        {
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(x.Key)))
-            {
-                x.Value.holdTime = 0f;
-                x.Value.repeatTimer = 0f;
-                x.Value.onKeyPress();
-            }
-
-            if (InputManager.GetButton(KeySettingManager.GetUIButton(x.Key)))
-            {
-                x.Value.holdTime += Time.unscaledDeltaTime;
-
-                if (x.Value.holdTime >= initialDelay)
-                {
-                    x.Value.repeatTimer += Time.unscaledDeltaTime;
-
-                    while (x.Value.repeatTimer >= repeatRate)
-                    {
-                        x.Value.repeatTimer -= repeatRate;
                         x.Value.onKeyPress();
                     }
                 }

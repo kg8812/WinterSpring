@@ -19,15 +19,9 @@ namespace chamwhy
             
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            focusParent?.KeyControl();
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            focusParent?.GamePadControl();
+            focusParent?.Control();
         }
 
         public override void OnOpen()

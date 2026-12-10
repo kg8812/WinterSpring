@@ -56,26 +56,15 @@ namespace UI
             _actions = new();
         }
 
-        public void KeyControl()
+        public void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Cancel)))
+            if (InputManager.Pressed(Define.UIKey.Cancel))
             {
                 GameManager.UI.CloseUI(this);
                 return;
             }
 
-            focusParent?.KeyControl();
-        }
-
-        public void GamePadControl()
-        {
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Cancel)))
-            {
-                GameManager.UI.CloseUI(this);
-                return;
-            }
-            focusParent?.GamePadControl();
-
+            focusParent?.Control();
         }
 
         public void SetMenu(List<MenuItem> menuItems)

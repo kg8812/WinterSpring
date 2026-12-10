@@ -15,19 +15,9 @@ namespace UI
         private const float skipDuration = 1.5f;
         public Coroutine skipKeyCoroutine;
 
-        public override void KeyControl()
+        public override void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Skip)))
-            {
-                startTime = Time.unscaledTime;
-                skipKeyCoroutine = GameManager.instance.StartCoroutineWrapper(SkipKeyBtn());
-            }
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Skip)))
+            if (InputManager.Pressed(Define.UIKey.Skip))
             {
                 startTime = Time.unscaledTime;
                 skipKeyCoroutine = GameManager.instance.StartCoroutineWrapper(SkipKeyBtn());
@@ -37,10 +27,8 @@ namespace UI
         private IEnumerator SkipKeyBtn()
         {
             float time = Time.unscaledTime;
-            while ((Gamepad.current != null &&
-                    InputManager.GetButton(KeySettingManager.GetUIButton(Define.UIKey.Skip)) ||
-                    InputManager.GetKey(KeySettingManager.GetUIKeyCode(Define.UIKey.Skip))) &&
-                   startTime + skipDuration > time)
+            var skipAction = InputManager.GetAction(Define.UIKey.Skip);
+            while (skipAction != null && skipAction.IsPressed() && startTime + skipDuration > time)
             {
                 time = Time.unscaledTime;
                 float ratio = (time - startTime) / skipDuration;

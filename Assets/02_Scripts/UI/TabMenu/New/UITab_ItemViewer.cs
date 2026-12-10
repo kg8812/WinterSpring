@@ -251,17 +251,11 @@ public class UITab_ItemViewer : UI_InventoryContent
 
     #region 컨트롤 (키보드, 게임패드) - 보기 전용이므로 최소화
 
-    public override void KeyControl()
+    public override void Control()
     {
-        // base.KeyControl(); // IsChanging 관련 로직 필요 없음
+        // base.Control(); // IsChanging 관련 로직 필요 없음
         // 오직 FocusParent 내부의 포커스 이동만 처리
-        _curFocus?.KeyControl();
-    }
-
-    public override void GamePadControl()
-    {
-        // base.GamePadControl(); // IsChanging 관련 로직 필요 없음
-        _curFocus?.GamePadControl();
+        _curFocus?.Control();
     }
 
     #endregion

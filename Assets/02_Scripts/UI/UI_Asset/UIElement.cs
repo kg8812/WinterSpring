@@ -241,12 +241,7 @@ namespace chamwhy.UI
         
         
 
-        public virtual void KeyControl()
-        {
-            
-        }
-
-        public virtual void GamePadControl()
+        public virtual void Control()
         {
             
         }

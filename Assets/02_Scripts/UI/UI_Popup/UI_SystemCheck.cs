@@ -21,27 +21,15 @@ namespace chamwhy
             NoBtn
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Cancel)))
+            if (InputManager.Pressed(Define.UIKey.Cancel))
             {
                 ChooseNo();
             }
             else
             {
-                focusParent.KeyControl();
-            }
-        }
-
-        public override void GamePadControl()
-        {
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Cancel)))
-            {
-                ChooseNo();
-            }
-            else
-            {
-                focusParent.GamePadControl();
+                focusParent.Control();
             }
         }
 

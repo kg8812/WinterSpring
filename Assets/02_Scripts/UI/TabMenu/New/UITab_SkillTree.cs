@@ -168,16 +168,11 @@ namespace chamwhy
             }
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            navigation.KeyControl();
+            base.Control();
+            navigation.Control();
         }
 
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            navigation.GamePadControl();
-        }
     }
 }

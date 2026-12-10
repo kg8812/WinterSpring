@@ -35,14 +35,9 @@ namespace UI
             base.TryActivated(force);
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            btn.KeyControl();
-        }
-
-        public override void GamePadControl()
-        {
-            btn.GamePadControl();
+            btn.Control();
         }
 
         private void Accept()

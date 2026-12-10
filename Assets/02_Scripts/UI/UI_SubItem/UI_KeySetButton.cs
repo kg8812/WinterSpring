@@ -37,11 +37,11 @@ public class UI_KeySetButton : UIAsset_Button
         SelectOn();
     }
 
-    public override void KeyControl()
+    public override void Control()
     {
         if (!_isChanging)
         {
-            base.KeyControl();
+            base.Control();
         }
         else
         {

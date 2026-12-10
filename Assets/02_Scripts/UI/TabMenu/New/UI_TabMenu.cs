@@ -70,26 +70,16 @@ namespace chamwhy
             base.TryDeactivated(force);
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            if (useTabButton && InputManager.GetKeyDown(KeySettingManager.GetGameKeyCode(Define.GameKey.Tab)))
+            if (useTabButton && InputManager.Pressed(Define.GameKey.Tab))
             {
                 CloseOwn();
                 return;
             }
-            tabHeaderMenuNtoN.KeyControl();
-            base.KeyControl();
+            tabHeaderMenuNtoN.Control();
+            base.Control();
         }
 
-        public override void GamePadControl()
-        {
-            if (useTabButton && InputManager.GetButtonDown(KeySettingManager.GetGameButton(Define.GameKey.Tab)))
-            {
-                CloseOwn();
-                return;
-            }
-            tabHeaderMenuNtoN.GamePadControl();
-            base.GamePadControl();
-        }
     }
 }

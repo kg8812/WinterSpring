@@ -5,6 +5,7 @@ using chamwhy.UI;
 using chamwhy.UI.Focus;
 using Managers;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -150,10 +151,10 @@ namespace chamwhy
         //     spScr = mapImgRect.anchoredPosition + screenQuater - mapImgRect.sizeDelta * 0.5f;
         // }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            if (InputManager.GetKeyDown(KeyCode.R))
+            base.Control();
+            if (InputManager.Pressed(Keyboard.current?.rKey))
             {
                 Reset();
             }

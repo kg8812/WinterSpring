@@ -70,16 +70,11 @@ namespace UI
         }
 
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            focusParent?.KeyControl();
+            base.Control();
+            focusParent?.Control();
         }
 
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            focusParent?.GamePadControl();
-        }
     }
 }

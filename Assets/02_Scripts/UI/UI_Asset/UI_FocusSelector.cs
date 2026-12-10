@@ -95,20 +95,12 @@ public class UI_FocusSelector : UI_Base, IUI_Navigatable ,IUI_NavigationManager
         }
     }
 
-    public void KeyControl()
+    public void Control()
     {
         // 모든 키 입력을 현재 활성화된 자식 FocusParent에게 전달
         if (_currentActiveFocusParent != null && _currentActiveFocusParent.gameObject.activeSelf)
         {
-            _currentActiveFocusParent.KeyControl();
-        }
-    }
-
-    public void GamePadControl()
-    {
-        if (_currentActiveFocusParent != null && _currentActiveFocusParent.gameObject.activeSelf)
-        {
-            _currentActiveFocusParent.GamePadControl();
+            _currentActiveFocusParent.Control();
         }
     }
 

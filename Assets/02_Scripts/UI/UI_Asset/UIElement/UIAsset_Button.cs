@@ -15,18 +15,9 @@ namespace chamwhy.UI
             OnClick ??= new UnityEvent();
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
-            {
-                OnPointerClick(null);
-            }
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Select)))
+            if (InputManager.Pressed(Define.UIKey.Select))
             {
                 OnPointerClick(null);
             }

@@ -269,18 +269,12 @@ namespace Apis
             backButton.gameObject.SetActive(isOn);
         }
 
-        public override void KeyControl()
+        public override void Control()
         {
             if (_canClose)
-                base.KeyControl();
-            focusParent?.KeyControl();
+                base.Control();
+            focusParent?.Control();
         }
 
-        public override void GamePadControl()
-        {
-            if (_canClose)
-                base.GamePadControl();
-            focusParent?.GamePadControl();
-        }
     }
 }

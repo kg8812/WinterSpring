@@ -358,23 +358,12 @@ namespace UISpaces
 
         #region Control
 
-        public override void KeyControl()
+        public override void Control()
         {
-            base.KeyControl();
-            _headerFocus.KeyControl();
-            _contentFocus.KeyControl();
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
-            {
-                TryBuy(_curSelectedListItem);
-            }
-        }
-
-        public override void GamePadControl()
-        {
-            base.GamePadControl();
-            _headerFocus.GamePadControl();
-            _contentFocus.GamePadControl();
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Select)))
+            base.Control();
+            _headerFocus.Control();
+            _contentFocus.Control();
+            if (InputManager.Pressed(Define.UIKey.Select))
             {
                 TryBuy(_curSelectedListItem);
             }

@@ -76,27 +76,10 @@ namespace UI
             });
         }
 
-        public void KeyControl()
+        public void Control()
         {
             if (curScriptData.isAuto) return;
-            if (InputManager.GetKeyDown(KeySettingManager.GetUIKeyCode(Define.UIKey.Skip)))
-            {
-                if (isAppearing)
-                {
-                    typewriter.SkipTypewriter();
-                }
-                else
-                {
-                    ToggleSkipBtn(false);
-                    ShowNextScript();
-                }
-            }
-        }
-
-        public void GamePadControl()
-        {
-            if (curScriptData.isAuto) return;
-            if (InputManager.GetButtonDown(KeySettingManager.GetUIButton(Define.UIKey.Skip)))
+            if (InputManager.Pressed(Define.UIKey.Skip))
             {
                 if (isAppearing)
                 {
