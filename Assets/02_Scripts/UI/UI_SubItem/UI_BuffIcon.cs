@@ -217,7 +217,7 @@ namespace UI
                 {
                     if (description != null)
                     {
-                        Vector3 screenPoint = Input.mousePosition;
+                        Vector3 screenPoint = InputManager.PointerPosition;
                         screenPoint.z = 10;
                         screenPoint = CameraManager.instance.UICam.ScreenToWorldPoint(screenPoint);
                         description.transform.position = screenPoint;

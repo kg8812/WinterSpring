@@ -122,7 +122,7 @@ namespace chamwhy
             AddUIEvent(GetImage((int)Images.DragSection).gameObject,
                 d =>
                 {
-                    beginMousePos = Input.mousePosition;
+                    beginMousePos = InputManager.PointerPosition;
                     beginPos = mapImgRect.anchoredPosition;
                 }, Define.UIEvent.BeginDrag);
             AddUIEvent(GetImage((int)Images.DragSection).gameObject, OnDrag, Define.UIEvent.Drag);
@@ -206,13 +206,12 @@ namespace chamwhy
         }
 
         
-        private const string MouseScrollAxis = "Mouse ScrollWheel";
         private readonly Vector3 offset = new Vector3(0, 0, -10);
         private float _wheel;
 
         private void WheelCheck()
         {
-            _wheel = Input.GetAxis(MouseScrollAxis);
+            _wheel = InputManager.ScrollWheel;
             if (Mathf.Abs(_wheel) > 0.01f)
             {
                 preZoom = zoom;
@@ -235,9 +234,8 @@ namespace chamwhy
             if (isMouse)
             {
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    mapParent, Input.mousePosition, CameraManager.instance.UICam, out mouseLocalPosition
+                    mapParent, InputManager.PointerPosition, CameraManager.instance.UICam, out mouseLocalPosition
                 );
-                // mouseLocalPosition = (Vector2)Input.mousePosition - mapParentScreenPos;
             }
             else
             {
@@ -245,7 +243,6 @@ namespace chamwhy
             }
             // Debug.Log(mapParentScreenPos);
             // Debug.Log(mouseLocalPosition);
-            // Debug.Log(Input.mousePosition);
 
             float newScale = preSize * zoom;
 

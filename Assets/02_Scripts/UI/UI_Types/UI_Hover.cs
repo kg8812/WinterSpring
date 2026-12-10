@@ -25,7 +25,7 @@ namespace UI
         protected void SetPosition()
         {
             if(!ReferenceEquals(_contentTrans, null))
-                _contentTrans.anchoredPosition = Input.mousePosition + offsetVec;
+                _contentTrans.anchoredPosition = (Vector3)InputManager.PointerPosition + offsetVec;
         }
 
         public override void TryActivated(bool force = false)

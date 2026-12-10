@@ -115,6 +115,29 @@ public class InputManager
         return Consume(control, ButtonPhase.Down, _usedDown);
     }
 
+    /// <summary> 마우스 화면 위치 (옛 Input.mousePosition). 마우스가 없으면 (0, 0) </summary>
+    public static Vector2 PointerPosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+
+    /// <summary> 이번 프레임 마우스 휠 값. 옛 Input.GetAxis("Mouse ScrollWheel")과 같은 크기 (한 칸 = 0.1) </summary>
+    public static float ScrollWheel => Mouse.current != null ? Mouse.current.scroll.ReadValue().y * LegacyScrollPerTick : 0f;
+
+    // Input System 휠 값은 한 칸 = 1 (설정 scrollDeltaBehavior = UniformAcrossAllPlatforms), 옛 축은 한 칸 = 0.1
+    private const float LegacyScrollPerTick = 0.1f;
+
+    /// <summary> 이번 프레임에 키보드 키나 마우스 버튼을 눌렀는지 (옛 Input.anyKeyDown) </summary>
+    public static bool AnyKeyboardMouseDown
+    {
+        get
+        {
+            if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) return true;
+
+            var mouse = Mouse.current;
+            return mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame
+                                     || mouse.middleButton.wasPressedThisFrame || mouse.backButton.wasPressedThisFrame
+                                     || mouse.forwardButton.wasPressedThisFrame);
+        }
+    }
+
     /// <summary> 이번 프레임에 Held로 받아간 키가 하나라도 있는지 (옛 AnyKey/AnyButton) </summary>
     public static bool AnyHeld => _usedFrame == Time.frameCount && _usedHeld.Count > 0;
 

@@ -103,7 +103,7 @@ public partial class GameManager : Singleton<GameManager>
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
-        else if(Input.anyKeyDown)
+        else if (InputManager.AnyKeyboardMouseDown)
         {
             if (inputType == InputType.GamePad)
             {

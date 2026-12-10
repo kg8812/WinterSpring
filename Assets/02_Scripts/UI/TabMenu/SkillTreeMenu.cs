@@ -42,7 +42,7 @@ public class SkillTreeMenu : SerializedMonoBehaviour
             },Define.UIEvent.PointEnter);
             UI_Base.AddUIEvent(trees[i].gameObject, x =>
             {
-                Vector3 screenPoint = Input.mousePosition;
+                Vector3 screenPoint = InputManager.PointerPosition;
                 screenPoint.z = 10;
                 screenPoint = CameraManager.instance.UICam.ScreenToWorldPoint(screenPoint);
                 descriptionWindow.transform.position = screenPoint;

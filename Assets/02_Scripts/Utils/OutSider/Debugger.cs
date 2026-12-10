@@ -27,7 +27,8 @@ namespace UtilSpace
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha0))
+            // 0키. Dev 맵이라 에디터·개발 빌드에서만 반응
+            if (InputManager.Pressed(InputManager.Actions.Dev.Debugger))
             {
                 canv.enabled = !canv.enabled;
             }

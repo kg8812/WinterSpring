@@ -1053,6 +1053,15 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Debugger"",
+                    ""type"": ""Button"",
+                    ""id"": ""4d77e71d-f671-460c-8e2e-46ee3259e2de"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1086,6 +1095,17 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard"",
                     ""action"": ""Cheat"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d94f5a67-f530-45f3-8f54-bcb3cce280b5"",
+                    ""path"": ""<Keyboard>/0"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard"",
+                    ""action"": ""Debugger"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1156,6 +1176,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         m_Dev_SlowDown = m_Dev.FindAction("SlowDown", throwIfNotFound: true);
         m_Dev_SpeedUp = m_Dev.FindAction("SpeedUp", throwIfNotFound: true);
         m_Dev_Cheat = m_Dev.FindAction("Cheat", throwIfNotFound: true);
+        m_Dev_Debugger = m_Dev.FindAction("Debugger", throwIfNotFound: true);
     }
 
     ~@GameInput()
@@ -1741,6 +1762,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Dev_SlowDown;
     private readonly InputAction m_Dev_SpeedUp;
     private readonly InputAction m_Dev_Cheat;
+    private readonly InputAction m_Dev_Debugger;
     /// <summary>
     /// Provides access to input actions defined in input action map "Dev".
     /// </summary>
@@ -1764,6 +1786,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Dev/Cheat".
         /// </summary>
         public InputAction @Cheat => m_Wrapper.m_Dev_Cheat;
+        /// <summary>
+        /// Provides access to the underlying input action "Dev/Debugger".
+        /// </summary>
+        public InputAction @Debugger => m_Wrapper.m_Dev_Debugger;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1799,6 +1825,9 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Cheat.started += instance.OnCheat;
             @Cheat.performed += instance.OnCheat;
             @Cheat.canceled += instance.OnCheat;
+            @Debugger.started += instance.OnDebugger;
+            @Debugger.performed += instance.OnDebugger;
+            @Debugger.canceled += instance.OnDebugger;
         }
 
         /// <summary>
@@ -1819,6 +1848,9 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Cheat.started -= instance.OnCheat;
             @Cheat.performed -= instance.OnCheat;
             @Cheat.canceled -= instance.OnCheat;
+            @Debugger.started -= instance.OnDebugger;
+            @Debugger.performed -= instance.OnDebugger;
+            @Debugger.canceled -= instance.OnDebugger;
         }
 
         /// <summary>
@@ -2132,5 +2164,12 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCheat(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Debugger" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDebugger(InputAction.CallbackContext context);
     }
 }
