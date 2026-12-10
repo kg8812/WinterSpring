@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using chamwhy;
 using Default;
 using DG.Tweening;
@@ -15,6 +16,8 @@ namespace Apis.SkillTree
         [LabelText("지속시간")] public float duration;
         [LabelText("이펙트 반경")] public float effectRadius;
         [LabelText("접근 거리")] public float distance;
+        [LabelText("처형 모션"), Tooltip("처형할 때 재생할 칸. 끝까지 재생되면 Idle로 돌아간다.")]
+        [SerializeField] private PlayerMotionStep executionMotion = new();
         
         private LilpaPassiveSkill skill;
         private Player player;
@@ -72,11 +75,9 @@ namespace Apis.SkillTree
             player.Rb.gravityScale = 0;
             Sequence seq = DOTween.Sequence();
             Guid pauseGuid = GameManager.instance.RegisterPause();
-            player.animator.SetInteger("PlayerType",(int)player.playerType);
-            player.animator.SetInteger("ActiveSkillType",0);
-            player.animator.ResetTrigger("PlayerSkillEnd");
-            player.animator.ResetTrigger("PlayerSkill");
-            player.animator.SetTrigger("PlayerSkillInit");
+            // 예전: PlayerSkillInit 트리거 → CharacterSkill.Lilpa, 들어갈 때 PlayerStateBehaviour가 Skill 상태로 바꿨다
+            player.SetState(EPlayerState.Skill);
+            player.SkillMotion.Start(skill, new List<PlayerMotionStep> { executionMotion }, null, false, false, false);
             
             player.animator.updateMode = AnimatorUpdateMode.UnscaledTime;
             
@@ -90,7 +91,6 @@ namespace Apis.SkillTree
             {
                 player.ControlOn();
                 player.ActorMovement.ResetGravity();
-                player.animator.SetTrigger("PlayerSkillEnd");
                 
                 EventParameters temp = new EventParameters(player, monster)
                 {

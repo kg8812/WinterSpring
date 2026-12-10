@@ -3,9 +3,9 @@ using Apis;
 using UnityEngine;
 
 /// <summary>
-/// 무기 스킬 모션 재생. 예전에는 WeaponSkillIndex 진입 조건과 화살표, WeaponSkillEnd·CounterAtk 신호로 Animator가 흐름을 정했다.
+/// 스킬 모션 재생 (무기 스킬·캐릭터 스킬 공용). 예전에는 WeaponSkillIndex / PlayerType·ActiveSkillType 진입 조건과 화살표, 끝 트리거로 Animator가 흐름을 정했다.
 /// 여기서는 스킬 에셋에 들어 있는 칸 목록을 재생기(PlayerMotionPlayer)로 틀기만 하고,
-/// "칸이 끝나면 / 끝 신호가 오면 무엇을 할지"는 스킬 클래스(MagicSkill과 그 재정의)가 정한다.
+/// "칸이 끝나면 / 끝 신호가 오면 무엇을 할지"는 스킬 클래스(Skill과 그 재정의)가 정한다.
 /// 플레이어마다 하나. 매 프레임 Player.Update에서 Tick한다 (Skill 상태에 들어가지 않는 스킬도 있으므로).
 /// </summary>
 public class PlayerSkillMotion
@@ -19,7 +19,7 @@ public class PlayerSkillMotion
     private readonly Player _player;
     private readonly PlayerMotionPlayer _motion;
 
-    private MagicSkill _skill;
+    private Skill _skill;
     private List<PlayerMotionStep> _steps;
     private bool _hideWeapon;
     private bool _finishedReported; // 지금 칸의 "끝남"을 스킬에 이미 알렸는지 (한 칸에 한 번만)
@@ -39,11 +39,11 @@ public class PlayerSkillMotion
         _motion = new PlayerMotionPlayer(player);
     }
 
-    public bool IsPlaying(MagicSkill skill) => _skill != null && _skill == skill && _motion.IsPlaying;
+    public bool IsPlaying(Skill skill) => _skill != null && _skill == skill && _motion.IsPlaying;
     public int StepCount => _steps?.Count ?? 0;
 
     /// <summary>스킬 모션을 처음부터 시작한다. 지상/공중 목록 중 하나를 고르고 0번 칸을 튼다.</summary>
-    public bool Start(MagicSkill skill, List<PlayerMotionStep> ground, List<PlayerMotionStep> air, bool isAir,
+    public bool Start(Skill skill, List<PlayerMotionStep> ground, List<PlayerMotionStep> air, bool isAir,
                       bool showWeapon, bool hideWeapon)
     {
         Stop();

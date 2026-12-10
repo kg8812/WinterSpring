@@ -64,15 +64,12 @@ public partial class JingburgerActiveSkill
 
     public interface IUseStrategy
     {
-        public int MotionType { get; }
         public void Use(Projectile rasengan);
         public void Cancel();
     }
 
     public class FireProjectile : IUseStrategy
     {
-        public int MotionType => 0;
-
         public void Use(Projectile rasengan)
         {
             rasengan?.Fire();
@@ -96,8 +93,6 @@ public partial class JingburgerActiveSkill
         }
 
         private Tween tween;
-
-        public int MotionType => 1;
 
         public void Use(Projectile rasengan)
         {

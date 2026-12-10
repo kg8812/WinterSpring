@@ -283,9 +283,12 @@ namespace Apis
             }
         }
 
+        // 스킬 코드가 "끝"이라고 알릴 때. 예전에는 WeaponSkillEnd / PlayerSkillEnd 트리거였다.
+        // 모션을 어떻게 끝낼지는 OnMotionEndSignal 재정의가 정한다.
         public virtual void EndMotion()
         {
             IsUse = false;
+            SignalMotionEnd();
         }
 
         public override void Active()

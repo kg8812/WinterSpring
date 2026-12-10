@@ -41,7 +41,6 @@ public partial class Player
         }
 
         player.playerType = character;
-        player.animator.SetInteger("PlayerType", (int)character);
         GameManager.instance.Player = player;
         player.SetUnitData(UnitDatas[character]);
         GameManager.instance.onPlayerChange.Invoke(player);

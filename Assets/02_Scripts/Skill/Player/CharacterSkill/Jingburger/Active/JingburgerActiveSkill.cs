@@ -51,12 +51,35 @@ public partial class JingburgerActiveSkill : PlayerActiveSkill
         actionList.Add(Spawn);
     }
 
-    protected override void TurnOnActiveMotion()
-    {
-        base.TurnOnActiveMotion();
-        animator?.animator.SetInteger("ActiveSkillType",useStrategy.MotionType);
+    #region 모션
 
+    [ShowIf("isMotion")] [TabGroup("사용 관련/설정", "모션")]
+    [LabelText("돌진 모션"), Tooltip("돌진 트리(투사체를 들고 돌진)를 찍었을 때 쓰는 칸 목록. 돌진이 끝날 때까지 지금 칸을 반복한다.")]
+    [ListDrawerSettings(ListElementLabelName = nameof(PlayerMotionStep.Label))]
+    [SerializeField] private List<PlayerMotionStep> rushMotion = new();
+
+    private bool IsRush => useStrategy is RushRasengan;
+
+    // 예전: ActiveSkillType = useStrategy.MotionType 으로 Animator가 Coloring/Rush를 골랐다
+    protected override void PlayMotion()
+    {
+        if (IsRush) StartMotion(rushMotion, null, false);
+        else base.PlayMotion();
     }
+
+    // 돌진 중에는 같은 칸을 반복하고, 투사체가 사라져 EndMotion()이 오면 Idle로
+    protected override void OnMotionFinished(int step)
+    {
+        if (IsRush) ReplayMotionStep();
+        else base.OnMotionFinished(step);
+    }
+
+    protected override void OnMotionEndSignal(int step)
+    {
+        if (IsRush) FinishMotion();
+    }
+
+    #endregion
 
     protected override void OnEquip(IMonoBehaviour owner)
     {

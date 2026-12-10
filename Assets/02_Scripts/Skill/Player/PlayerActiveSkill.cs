@@ -56,13 +56,6 @@ namespace Apis
             });
         }
 
-        public override void EndMotion()
-        {
-            base.EndMotion();
-
-            animator?.animator.SetTrigger("PlayerSkillEnd");
-        }
-
         protected override void OnEquip(IMonoBehaviour owner)
         {
             base.OnEquip(owner);
@@ -75,12 +68,6 @@ namespace Apis
         {
             base.AfterDuration();
             eventUser?.EventManager.ExecuteEvent(EventType.OnSkillEnd, new EventParameters(eventUser));
-        }
-
-        public override void Cancel()
-        {
-            base.Cancel();
-            animator?.animator.ResetTrigger("PlayerSkill");
         }
 
         public override void Decorate()

@@ -10,23 +10,17 @@ namespace Apis
         private PokdoStand stand;
         protected override ActiveEnums _activeType => ActiveEnums.Instant;
 
-        protected override void TurnOnActiveMotion()
+        // 연타: 1타(0번 칸) 재생 중에 다시 쓰면 2타(1번 칸), 그 밖에는 1타부터
+        protected override void PlayMotion()
         {
-            base.TurnOnActiveMotion();
-            Player player = GameManager.instance.Player;
-            animator?.animator.SetInteger("ActiveSkillType", index);
-
-            if (player.GetState() == EPlayerState.Skill)
-            {
-                animator?.animator.ResetTrigger("PlayerSkillEnd");
-                animator?.animator.ResetTrigger("PlayerSkill");
-                animator?.animator.SetTrigger("PlayerSkillInit");
-            }
+            if (MotionPlaying && MotionStep == 0 && (Motion?.StepCount ?? 0) > 1)
+                PlayMotionStep(1);
             else
-            {
-                animator?.animator.SetTrigger("PlayerSkill");
-            }
+                base.PlayMotion();
         }
+
+        // 한 타가 끝나면 다음 타로 넘어가지 않고 Idle로 (다음 타는 다시 써야 나온다)
+        protected override void OnMotionFinished(int step) => FinishMotion();
 
         public override void Active()
         {
