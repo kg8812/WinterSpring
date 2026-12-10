@@ -29,14 +29,19 @@ namespace chamwhy
         public override void Init()
         {
             base.Init();
+            // 예전에는 itemId를 채우는 곳이 없어 항상 0이었다 → 아이콘 표를 못 찾고, 프리셋 등 ItemId도 0이었다.
+            itemId = ActiveSkill.itemId;
             ActiveSkillItemDatas.activeSkillItems.TryGetValue(itemId, out _data);
-            if (Image == null && _data != null)
+            // 같은 아이템 객체를 풀에서 다른 마법에 재사용하므로, 이전 마법의 아이콘이 남지 않게 매번 다시 정한다.
+            if (_data != null)
             {
                 Image = Default.ResourceUtil.Load<Sprite>(_data.iconPath);
             }
             ActiveSkill.Init();
             _name = LanguageManager.Str(ActiveSkill.SkillName);
             description = LanguageManager.Str(ActiveSkill.Desc);
+            // 플레이버는 무기·악세서리와 같은 규칙 (20 + 아이템 번호). 예전에는 채우지 않아 항상 비어 있었다.
+            flavourText = StrUtil.GetFlavorText(itemId, 1);
         }
 
         public override void Activate()
