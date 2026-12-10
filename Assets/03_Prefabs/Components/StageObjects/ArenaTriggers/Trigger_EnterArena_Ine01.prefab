@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1110946666354819339}
   - component: {fileID: 7730127261855057352}
   - component: {fileID: 4601916885617124975}
+  - component: {fileID: 8043952396270072368}
   m_Layer: 25
   m_Name: Trigger_EnterArena_Ine01
   m_TagString: Untagged
@@ -25,13 +26,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 603740046711064617}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7730127261855057352
 BoxCollider2D:
@@ -41,11 +42,32 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 603740046711064617}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -56,7 +78,6 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &4601916885617124975
@@ -93,7 +114,52 @@ MonoBehaviour:
     boxCollider: {fileID: 0}
     priority: 0
     isOn: 0
+    resetConfiner: 0
     inGameCutSceneId: 0
+    dontSave: 0
+    endEvent:
+      m_PersistentCalls:
+        m_Calls: []
+    gameObject: {fileID: 0}
+    active: 0
+    sectorID: 0
+    exitSectorID: 0
+    injectionIDs: 
+    bgmInfo:
+      clipAddresses: []
+      initialNumber: 0
+      fadeOutTime: 0
+      delay: 0
+      fadeInTime: 0
+      channel: 0
+    playerData:
+      baseStat:
+        maxHp: 0
+        atk: 0
+        moveSpeed: 0
+        atkSpeed: 0
+        dmgReduce: 0
+        def: 0
+        mental: 0
+        critProb: 0
+        critDmg: 0
+        cdReduction: 0
+        goldRate: 0
+        extraDmg: 0
+        healRate: 0
+        shieldRate: 0
+        critHit: 0
+        body: 0
+        spirit: 0
+        finesse: 0
+      playerStat:
+        potionCount: 0
+        jumpMax: 0
+    number: 0
+    fadeTime: 0
+    mapBoxId: 0
+    monsterId: 
+    effectAddress: 
   - ActivateType: 2
     BGMAddress: []
     EnterSFXAddress: 
@@ -107,5 +173,83 @@ MonoBehaviour:
     boxCollider: {fileID: 0}
     priority: 0
     isOn: 0
+    resetConfiner: 0
     inGameCutSceneId: 0
+    dontSave: 0
+    endEvent:
+      m_PersistentCalls:
+        m_Calls: []
+    gameObject: {fileID: 0}
+    active: 0
+    sectorID: 0
+    exitSectorID: 0
+    injectionIDs: 
+    bgmInfo:
+      clipAddresses: []
+      initialNumber: 0
+      fadeOutTime: 0
+      delay: 0
+      fadeInTime: 0
+      channel: 0
+    playerData:
+      baseStat:
+        maxHp: 0
+        atk: 0
+        moveSpeed: 0
+        atkSpeed: 0
+        dmgReduce: 0
+        def: 0
+        mental: 0
+        critProb: 0
+        critDmg: 0
+        cdReduction: 0
+        goldRate: 0
+        extraDmg: 0
+        healRate: 0
+        shieldRate: 0
+        critHit: 0
+        body: 0
+        spirit: 0
+        finesse: 0
+      playerStat:
+        potionCount: 0
+        jumpMax: 0
+    number: 0
+    fadeTime: 0
+    mapBoxId: 0
+    monsterId: 
+    effectAddress: 
+  OnActivate:
+    m_PersistentCalls:
+      m_Calls: []
   _col: {fileID: 7730127261855057352}
+  useFade: 0
+  useTaskCondition: 0
+  taskIndex: 0
+--- !u!50 &8043952396270072368
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603740046711064617}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

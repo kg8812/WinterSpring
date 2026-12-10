@@ -23,13 +23,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4645011532075271237}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.445, y: 0.042, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4645011532742595192}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4645011532742595191
 GameObject:
@@ -59,6 +59,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4645011532742595191}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.23, y: -2.88, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -66,7 +67,6 @@ Transform:
   m_Children:
   - {fileID: 4645011532075271242}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4645011532742595195
 MeshFilter:
@@ -93,6 +93,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -114,13 +119,15 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2093907805
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &4645011532742595189
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -134,10 +141,12 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &4645011532742595188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,65 +208,181 @@ MonoBehaviour:
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
-  slot: {fileID: 0}
+    SerializationNodes:
+    - Name: OnEquipped
+      Entry: 6
+      Data: 
+    - Name: OnUnEquipped
+      Entry: 6
+      Data: 
+    - Name: followers
+      Entry: 6
+      Data: 
+    - Name: OnBeforeAttack
+      Entry: 6
+      Data: 
   dataId: 3034
   _skill: {fileID: 11400000, guid: a51903420557a9447bba3ad42fae61a9, type: 2}
   firePos: {fileID: 4645011532075271242}
   atkSpeed: 1.5
   appearUse: 1
-  Skill: {fileID: 0}
+  isSpine: 0
+  sprites: []
+  materials: []
+  slots: []
+  atlasRegion: []
+  atlasAsset: {fileID: 0}
   groundAtkDmgs:
   - dmg: 50
     groggy: 50
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
   - dmg: 55
     groggy: 50
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
   - dmg: 120
     groggy: 75
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
   airAtkDmgs:
   - dmg: 50
     groggy: 50
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
   - dmg: 55
     groggy: 50
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
   - dmg: 120
     groggy: 75
     cancelTime: 100
     atkCount: 1
+    knockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+    groggyKnockBackData:
+      knockBackType: 0
+      knockBackForce: 0
+      knockBackTime: 0
+      knockBackAngle: 0
+      symmetryType: 0
+      directionType: 0
+  isFollow: 0
+  isSkillIcon: 0
+  invenSlotIndex: 0
+  Skill: {fileID: 0}
   groundProjectileInfos:
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 2
+    fireTerm: 0
     groggy: 50
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 2
+    fireTerm: 0
     groggy: 50
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   airProjectileInfos:
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 2
+    fireTerm: 0
     groggy: 50
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 2
+    fireTerm: 0
     groggy: 50
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 9c70697d7c3889f458b7ca43f03324d9, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   dataId2: 3034
   currentForm: 1

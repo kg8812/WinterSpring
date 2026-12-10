@@ -26,6 +26,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 255872678033197739}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.2719994, y: 3.7111545, z: -0.44437075}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -33,10 +34,10 @@ Transform:
   m_Children:
   - {fileID: 5868069111073720631}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &-6272838358626761683
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,6 +53,11 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -73,9 +79,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2093907805
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 67d84b83231909247a54e73248c5371c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -85,7 +93,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &5816982891051676855
 MonoBehaviour:
@@ -109,17 +116,16 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: OnEquipped
+      Entry: 6
+      Data: 
+    - Name: OnUnEquipped
+      Entry: 6
+      Data: 
     - Name: followers
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[UnityEngine.GameObject, UnityEngine.CoreModule],[System.String,
         mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[UnityEngine.GameObject,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 12
       Data: 1
@@ -141,39 +147,55 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  slot: {fileID: 0}
+    - Name: OnBeforeAttack
+      Entry: 6
+      Data: 
   dataId: 3031
-  Skill: {fileID: 0}
   _skill: {fileID: 11400000, guid: ac26370ad050c8f42bc34ffeecc1cbd3, type: 2}
   firePos: {fileID: 5868069111073720631}
   atkSpeed: 2.2
   appearUse: 1
+  isSpine: 0
   sprites:
   - {fileID: 21300000, guid: 67d84b83231909247a54e73248c5371c, type: 3}
   materials:
   - {fileID: 2100000, guid: e2c0f2d3dbdf7374b9e9c5c0182a09e6, type: 2}
   slots:
   - weaponR
+  atlasRegion: []
+  atlasAsset: {fileID: 0}
   groundAtkDmgs: []
   airAtkDmgs: []
+  isFollow: 0
+  isSkillIcon: 0
+  invenSlotIndex: 0
+  Skill: {fileID: 0}
   groundProjectileInfos:
   - info: {fileID: 11400000, guid: 07b2edcf2ebfb1b45b0d8bae1a43a9f4, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 07b2edcf2ebfb1b45b0d8bae1a43a9f4, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   airProjectileInfos:
   - info: {fileID: 11400000, guid: 07b2edcf2ebfb1b45b0d8bae1a43a9f4, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   - info: {fileID: 11400000, guid: 07b2edcf2ebfb1b45b0d8bae1a43a9f4, type: 2}
     projCount: 1
+    fireTerm: 0
     groggy: 100
     cancelTime: 100
+    projType: 0
   eagle: {fileID: 0}
   dmg: 150
   atkTime: 1
@@ -264,11 +286,11 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9178813436753678621}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.41, y: 0.103, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 76157828718746604}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
