@@ -104,8 +104,9 @@ namespace Save.Schema
         /// <summary>
         /// 다음에 누르는 키로 바꾼다 (지금 쓰는 장치 기준, Esc·패드 Start는 취소).
         /// 이미 다른 키에 쓰이던 키면 서로 맞바꾼다. 끝나면(바뀌었든 취소든) onEnd 호출.
+        /// 아이콘이 없어 못 쓰는 키를 누르면 onRejected 호출 (대기는 계속).
         /// </summary>
-        public void RebindGameKey(Define.GameKey key, Action<bool> onEnd)
+        public void RebindGameKey(Define.GameKey key, Action<bool> onEnd, Action onRejected = null)
         {
             KeyBindings.StartRebind(InputManager.GetAction(key), CurrentGroup, KeyIcons.Paths,
                 _ =>
@@ -113,7 +114,8 @@ namespace Save.Schema
                     OnKeyChange?.Invoke();
                     onEnd?.Invoke(true);
                 },
-                () => onEnd?.Invoke(false));
+                () => onEnd?.Invoke(false),
+                _ => onRejected?.Invoke());
         }
 
         /// <summary> 키보드 프리셋. 1 = 기본(방향키), 2 = WASD + 마우스 </summary>

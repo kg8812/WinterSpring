@@ -16,6 +16,9 @@ public class UI_KeySetButton : UIAsset_Button
     public Image changingImg;
     private bool _isChanging;
     public float changingImgDuration = 0.2f;
+
+    /// <summary> 키를 기다리는 중에 못 쓰는 키(아이콘 없는 키)를 눌렀을 때 </summary>
+    public event System.Action RejectedKey;
     
     public override void Init()
     {
@@ -43,7 +46,7 @@ public class UI_KeySetButton : UIAsset_Button
             SelectOff();
             HoverOn();
             if (changed) UI_Setting.IsDirty = true;
-        });
+        }, () => RejectedKey?.Invoke());
     }
 
     public override void OnPointerClick(PointerEventData eventData)

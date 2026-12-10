@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.Utilities;
 
 /// <summary>
 /// 키 다시 정하기(리바인딩)·저장·되돌리기. 게임과 무관한 공용 부분.
@@ -15,6 +17,15 @@ public static class KeyBindings
 
     private static InputActionRebindingExtensions.RebindingOperation _operation;
     private static int _endFrame = -1;
+
+    // 못 쓰는 키 알림용 (리바인딩 중에만)
+    private static HashSet<string> _allowed;
+    private static string _cancelPath;
+    private static Action<string> _onRejected;
+    private static IDisposable _rejectWatch;
+
+    // 키를 바꾸는 동안 꺼 둔 UI 이벤트 시스템 (마우스 호버·클릭이 다른 버튼에 가지 않게)
+    private static EventSystem _blockedEventSystem;
 
     /// <summary>
     /// 리바인딩 중이거나 방금 끝난 프레임. 이때 게임·UI 입력을 막아서,
@@ -90,9 +101,10 @@ public static class KeyBindings
     /// allowedPaths가 있으면 그 키들만 받고, 나머지 키는 무시하고 계속 기다린다 (아이콘이 없는 키 등).
     /// null이면 그 그룹의 장치(키보드·마우스 / 패드) 키 전부.
     /// 같은 묶음에서 그 키를 이미 쓰던 Action과는 키를 맞바꾼다.
+    /// onRejected: 대기 중 목록 밖의 키를 누르면 그 키 경로로 호출 ("못 쓰는 키" 안내용). 대기는 계속된다.
     /// </summary>
     public static void StartRebind(InputAction action, string group, IEnumerable<string> allowedPaths,
-        Action<string> onComplete, Action onCancel)
+        Action<string> onComplete, Action onCancel, Action<string> onRejected = null)
     {
         int index = FindBindingIndex(action, group);
         if (index < 0)
@@ -109,25 +121,31 @@ public static class KeyBindings
         bool isGamepad = group == GamepadGroup;
         // 바인딩 번호는 넘기지 않는다: 넘기면 그 그룹의 장치 전체("<Keyboard>")가 허용 목록에 자동으로 붙어서
         // 아래의 허용 키 목록이 무시된다. 적용은 OnApplyBinding에서 직접 index에 한다.
+        string cancelPath = isGamepad ? "<Gamepad>/start" : "<Keyboard>/escape";
         var op = action.PerformInteractiveRebinding()
             .WithControlsExcluding("<Keyboard>/anyKey")
-            .WithCancelingThrough(isGamepad ? "<Gamepad>/start" : "<Keyboard>/escape");
+            .WithCancelingThrough(cancelPath);
 
         // 받을 키 목록. 목록 밖의 키는 아예 무시돼서 계속 기다린다
         // (후보에서 빼는 방식은 후보가 다 빠지면 "키 없음"으로 끝나 버림)
         string[] devices = isGamepad ? new[] { "<Gamepad>" } : new[] { "<Keyboard>", "<Mouse>" };
+        HashSet<string> allowed = null;
         if (allowedPaths == null)
         {
             foreach (var device in devices) op.WithControlsHavingToMatchPath(device);
         }
         else
         {
+            allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var path in allowedPaths)
             {
                 foreach (var device in devices)
                 {
                     if (path.StartsWith(device, StringComparison.OrdinalIgnoreCase))
+                    {
                         op.WithControlsHavingToMatchPath(path);
+                        allowed.Add(path);
+                    }
                 }
             }
         }
@@ -151,6 +169,9 @@ public static class KeyBindings
             });
 
         _operation = op;
+        _allowed = allowed;
+        _cancelPath = cancelPath;
+        _onRejected = onRejected;
 
         // 버튼을 누른 그 키(클릭·Space 등)가 바로 새 키로 잡히지 않게, 눌린 키가 모두 떼어진 뒤에 시작
         _waitingRelease = true;
@@ -162,11 +183,30 @@ public static class KeyBindings
 
     private static void StartWhenReleased()
     {
+        // 버튼을 누른 그 프레임(UI 클릭 처리 도중)이 아니라 다음 프레임부터 UI를 끈다
+        BlockUI();
+
         if (AnyButtonHeld()) return;
 
         InputSystem.onAfterUpdate -= StartWhenReleased;
         _waitingRelease = false;
         _operation?.Start();
+
+        // 목록 밖의 키를 누르면 알려 준다 (무시만 하면 플레이어는 고장으로 여김)
+        if (_operation != null && _onRejected != null && _allowed != null)
+            _rejectWatch = InputSystem.onAnyButtonPress.Call(OnAnyButtonPress);
+    }
+
+    private static void OnAnyButtonPress(InputControl control)
+    {
+        if (_operation == null) return;
+
+        string path = ToGenericPath(control);
+        if (string.IsNullOrEmpty(path)) return;
+        if (string.Equals(path, _cancelPath, StringComparison.OrdinalIgnoreCase)) return;
+        if (_allowed.Contains(path)) return;
+
+        _onRejected?.Invoke(path);
     }
 
     private static bool AnyButtonHeld()
@@ -204,10 +244,40 @@ public static class KeyBindings
 
     private static void Finish(InputAction action, bool wasEnabled)
     {
+        _rejectWatch?.Dispose();
+        _rejectWatch = null;
+        _allowed = null;
+        _onRejected = null;
         _operation?.Dispose();
         _operation = null;
         _endFrame = Time.frameCount;
         if (wasEnabled) action.Enable();
+
+        // 새 키로 누른 클릭이 손을 뗄 때 아래 버튼에 클릭으로 가지 않게, 모두 뗀 뒤 UI를 켠다
+        InputSystem.onAfterUpdate -= RestoreUIWhenReleased;
+        InputSystem.onAfterUpdate += RestoreUIWhenReleased;
+    }
+
+    private static void BlockUI()
+    {
+        InputSystem.onAfterUpdate -= RestoreUIWhenReleased;
+        if (_blockedEventSystem != null) return;
+
+        // 입력 모듈만 끄면 EventSystem이 꺼진 모듈도 계속 실행하므로 EventSystem 자체를 끈다
+        var eventSystem = EventSystem.current;
+        if (eventSystem == null || !eventSystem.enabled) return;
+
+        eventSystem.enabled = false;
+        _blockedEventSystem = eventSystem;
+    }
+
+    private static void RestoreUIWhenReleased()
+    {
+        if (AnyButtonHeld()) return;
+
+        InputSystem.onAfterUpdate -= RestoreUIWhenReleased;
+        if (_blockedEventSystem != null) _blockedEventSystem.enabled = true;
+        _blockedEventSystem = null;
     }
 
     private static void SwapIfUsed(InputAction target, string group, string newPath, string oldPath)

@@ -8,6 +8,8 @@ using chamwhy.UI.Focus;
 using Default;
 using Managers;
 using Save.Schema;
+using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,10 +35,27 @@ public class KeySettingController : UISetting_Content
         PresetBtns
     }
 
+    private enum Texts
+    {
+        description
+    }
+
     #endregion
 
     private FocusParent _curFocus;
     private FocusParent _presetBtnsFocus;
+
+    // 못 쓰는 키 경고: 아래 설명 줄을 잠깐 경고 문구로 바꿨다가 되돌린다
+    private const int RejectedKeyTextId = 10132107; // 사용할 수 없는 키입니다.
+    private const string RejectedKeyFallback = "사용할 수 없는 키입니다."; // 시트에 문구가 없을 때
+    private const float RejectedKeyDuration = 1.5f;
+    private static readonly Color RejectedKeyColor = new(0.9f, 0.3f, 0.3f);
+
+    private TextMeshProUGUI _description;
+    private ConstText _descriptionConst;
+    private int _descriptionId;
+    private Color _descriptionColor;
+    private Tween _rejectedTween;
     
     
     public override void Init()
@@ -46,6 +65,12 @@ public class KeySettingController : UISetting_Content
         Bind<UIAsset_Button>(typeof(Btns));
         Bind<ScrollRect>(typeof(ScrollRects));
         Bind<FocusParent>(typeof(FocusParents));
+        Bind<TextMeshProUGUI>(typeof(Texts));
+
+        _description = Get<TextMeshProUGUI>((int)Texts.description);
+        _descriptionConst = _description.GetComponent<ConstText>();
+        _descriptionId = _descriptionConst != null ? _descriptionConst.textId : 0;
+        _descriptionColor = _description.color;
         
         _presetBtnsFocus = Get<FocusParent>((int)FocusParents.PresetBtns);
         _presetBtnsFocus.InitCheck();
@@ -53,6 +78,8 @@ public class KeySettingController : UISetting_Content
         if (_buttons == null)
         {
             _buttons ??= transform.GetComponentsInChildren<UI_KeySetButton>().ToList();
+            foreach (var btn in _buttons)
+                btn.RejectedKey += ShowRejectedKey;
         }
         
         Get<ScrollRect>((int)ScrollRects.KeyScroll).UpdateFocusParentToScrollView(focusParent);
@@ -112,8 +139,44 @@ public class KeySettingController : UISetting_Content
 
     public override void OnOpen()
     {
+        HideRejectedKey();
         MoveToKeyBtns();
     }
+
+    public override void OnClose()
+    {
+        base.OnClose();
+        HideRejectedKey();
+    }
+
+    #region 못 쓰는 키 경고
+
+    private void ShowRejectedKey()
+    {
+        if (_description == null) return;
+
+        _descriptionConst?.ChangeId(RejectedKeyTextId);
+        if (string.IsNullOrEmpty(_description.text))
+            _description.text = RejectedKeyFallback;
+        _description.color = RejectedKeyColor;
+
+        // 연달아 누르면 시간을 처음부터 다시 센다. 메뉴는 시간이 멈춰 있으니 실제 시간 기준
+        _rejectedTween?.Kill();
+        _rejectedTween = DOVirtual.DelayedCall(RejectedKeyDuration, HideRejectedKey, true);
+    }
+
+    private void HideRejectedKey()
+    {
+        _rejectedTween?.Kill();
+        _rejectedTween = null;
+        if (_description == null) return;
+
+        if (_descriptionConst != null && _descriptionConst.textId != _descriptionId)
+            _descriptionConst.ChangeId(_descriptionId);
+        _description.color = _descriptionColor;
+    }
+
+    #endregion
 
     #region Focus이동
 
