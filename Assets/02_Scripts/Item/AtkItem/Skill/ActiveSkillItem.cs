@@ -1,6 +1,7 @@
 ﻿using Apis;
 using chamwhy.DataType;
 using chamwhy.Managers;
+using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -79,6 +80,13 @@ namespace chamwhy
 
         public void OnAttackItemChange()
         {
+        }
+
+        protected override void OnCollect()
+        {
+            base.OnCollect();
+            // 무기와 같이 얻은 적 있는 마법으로 기록 → 보관함 칸이 비어도(장착 중) 회색 아이콘으로 남는다 (MagicSlot).
+            DataAccess.Codex.UnLock(CodexData.CodexType.Item, ItemId);
         }
 
         protected override void OnEquip(IMonoBehaviour user)
