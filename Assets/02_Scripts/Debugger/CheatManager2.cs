@@ -250,6 +250,39 @@ public class CheatManager2 : UI_Scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    /// <summary>
+    /// 인벤토리 저장·불러오기 확인용 (테스트 씬 포함 어디서나).
+    /// 파일은 건드리지 않고, 지금 인벤토리를 저장 데이터로 만든 뒤 비우고 그 데이터로 다시 채운다.
+    /// 실제 슬롯 불러오기와 같은 코드(InvenSaveData.OnLoaded)를 탄다. 플레이어·스킬 트리 데이터는 그대로 둔다.
+    /// </summary>
+    public void InvenSaveLoadTest()
+    {
+        var data = new InvenSaveData();
+        data.BeforeSave();
+        int saved = data.WeaponsEquip.Count + data.WeaponsInven.Count + data.AccEquip.Count + data.AccInven.Count;
+        data.OnLoaded();
+
+        int loaded = 0;
+        foreach (var inven in new[]
+                 {
+                     InvenManager.instance.AttackItem.Invens[InvenType.Equipment],
+                     InvenManager.instance.AttackItem.Invens[InvenType.Storage],
+                     InvenManager.instance.Acc.Invens[InvenType.Equipment],
+                     InvenManager.instance.Acc.Invens[InvenType.Storage],
+                 })
+        {
+            foreach (Item item in inven.Slots)
+            {
+                if (item != null) loaded++;
+            }
+        }
+
+        if (saved == loaded)
+            Debug.Log($"[치트] 인벤 저장→불러오기: {saved}개 저장, {loaded}개 복원");
+        else
+            Debug.LogError($"[치트] 인벤 저장→불러오기: {saved}개 저장했는데 {loaded}개만 복원됨");
+    }
+
     public void ResetPlayer()
     {
         var p  = GameManager.instance.Player;

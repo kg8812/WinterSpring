@@ -58,7 +58,7 @@ namespace Save.Schema
             while (WeaponsEquip.Count > 0)
             {
                 EquipmentSaveData data = WeaponsEquip.Dequeue();
-                Weapon item = GameManager.Item.Weapon.CreateNew(data.ItemId);
+                Item item = CreateAttackItem(data.ItemId);
                 if (item == null)
                 {
                     Debug.LogError($"{data.ItemId}이 존재하지않음");
@@ -71,7 +71,7 @@ namespace Save.Schema
             while (WeaponsInven.Count > 0)
             {
                 EquipmentSaveData data = WeaponsInven.Dequeue();
-                Weapon item = GameManager.Item.Weapon.CreateNew(data.ItemId);
+                Item item = CreateAttackItem(data.ItemId);
                 if (item == null)
                 {
                     Debug.LogError($"{data.ItemId}이 존재하지않음");
@@ -108,6 +108,17 @@ namespace Save.Schema
             }
         }
         
+        /// <summary>
+        /// 공격 아이템 칸에는 무기와 마법이 같이 저장된다. 무기 목록에 없는 번호는 마법으로 만든다.
+        /// (예전에는 무기로만 만들어 마법은 불러올 때 빠졌다.)
+        /// </summary>
+        private static Item CreateAttackItem(int itemId)
+        {
+            Weapon weapon = GameManager.Item.Weapon.CreateNew(itemId);
+            if (weapon != null) return weapon;
+            return GameManager.Item.ActiveSkillItem.CreateNew(itemId);
+        }
+
         public void Initialize()
         {
             WeaponsEquip.Clear();

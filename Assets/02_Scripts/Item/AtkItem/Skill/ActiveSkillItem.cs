@@ -32,6 +32,8 @@ namespace chamwhy
             base.Init();
             // 예전에는 itemId를 채우는 곳이 없어 항상 0이었다 → 아이콘 표를 못 찾고, 프리셋 등 ItemId도 0이었다.
             itemId = ActiveSkill.itemId;
+            // 마법 36종이 한 풀을 같이 쓰므로, 이전 마법의 저장 데이터(번호)가 남지 않게 비운다. 다음 접근 때 지금 번호로 새로 만든다.
+            SaveData = null;
             ActiveSkillItemDatas.activeSkillItems.TryGetValue(itemId, out _data);
             // 같은 아이템 객체를 풀에서 다른 마법에 재사용하므로, 이전 마법의 아이콘이 남지 않게 매번 다시 정한다.
             if (_data != null)
