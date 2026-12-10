@@ -128,7 +128,8 @@ public partial class GameManager
     {
         SUpdate();
         
-        // TODO: 나중에 빌드때 없애기
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 시간 배속 조절 (에디터·개발 빌드 전용)
         if (InputManager.GetKeyDown(KeyCode.LeftBracket))
         {
             UpdateTime(Mathf.Max(0.01f, originTimeScale - 0.1f));
@@ -137,6 +138,7 @@ public partial class GameManager
         {
             UpdateTime(Mathf.Min(3f, originTimeScale + 0.1f));
         }
+#endif
 
         if (Time.timeScale > 0 && InputManager.GetKeyDown(KeyCode.F10))
         {
