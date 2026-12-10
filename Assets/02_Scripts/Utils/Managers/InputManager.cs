@@ -68,6 +68,11 @@ public class InputManager
         return dict;
     }
 
+    /// <summary> 저장된 키 설정(덮어쓰기 JSON) 적용. null이면 기본 키 </summary>
+    public static void LoadBindingOverrides(string json) => KeyBindings.LoadOverrides(Actions.asset, json);
+
+    public static string SaveBindingOverrides() => KeyBindings.SaveOverrides(Actions.asset);
+
     public static InputAction GetAction(Define.GameKey key)
     {
         if (_actions == null) InitActions();
@@ -105,7 +110,7 @@ public class InputManager
     /// <summary> 리바인딩 대상이 아닌 고정 키 (숫자키 등). 같은 프레임 소비 규칙은 똑같이 적용 </summary>
     public static bool Pressed(ButtonControl control)
     {
-        if (control == null) return false;
+        if (control == null || KeyBindings.IsBlockingInput) return false;
         RefreshFrame();
         return Consume(control, ButtonPhase.Down, _usedDown);
     }
@@ -115,7 +120,7 @@ public class InputManager
 
     private static bool Check(InputAction action, ButtonPhase phase)
     {
-        if (action == null || !action.enabled) return false;
+        if (action == null || !action.enabled || KeyBindings.IsBlockingInput) return false;
 
         RefreshFrame();
 
@@ -159,12 +164,6 @@ public class InputManager
         _usedHeld.Clear();
         _usedUp.Clear();
     }
-
-    #endregion
-
-    #region 옛 KeyCode 입력 (키 설정 UI 전용, 리바인딩 작업 때 삭제)
-
-    public static bool GetKeyDown(KeyCode keyCode) => Input.GetKeyDown(keyCode);
 
     #endregion
 }

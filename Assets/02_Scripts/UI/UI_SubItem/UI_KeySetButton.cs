@@ -24,10 +24,25 @@ public class UI_KeySetButton : UIAsset_Button
         DataAccess.Settings.Data.OnKeyChange.AddListener(SetKeyImage);
         SetKeyImage();
         _isChanging = false;
-        OnClick.AddListener(() =>
+        OnClick.AddListener(StartChange);
+    }
+
+    // 다음에 누르는 키로 바꾼다 (지금 쓰는 장치 기준). Esc·패드 Start는 취소
+    private void StartChange()
+    {
+        if (_isChanging) return;
+
+        _isChanging = true;
+        changingImg.DOFade(1, changingImgDuration).SetUpdate(true);
+
+        DataAccess.Settings.Data.RebindGameKey(gameKey, changed =>
         {
-            _isChanging = true;
-            changingImg.DOFade(1, changingImgDuration).SetUpdate(true);
+            _isChanging = false;
+            changingImg.DOFade(0, changingImgDuration).SetUpdate(true);
+            // 클릭 때 켠 "선택"을 "포커스(호버)"로 되돌린다. 이 목록은 항상 하나가 포커스된 그룹이라 포커스는 남긴다
+            SelectOff();
+            HoverOn();
+            if (changed) UI_Setting.IsDirty = true;
         });
     }
 
@@ -39,23 +54,10 @@ public class UI_KeySetButton : UIAsset_Button
 
     public override void Control()
     {
+        // 키를 기다리는 동안은 리바인딩이 입력을 받는다
         if (!_isChanging)
         {
             base.Control();
-        }
-        else
-        {
-            // TODO: 근데 기존에 있는 키만 가능하면 딴 키 할당은 못하지 않나?
-            foreach (KeyCode key in DataAccess.Settings.Data.KeycodeImages.Keys)
-            {
-                if (InputManager.GetKeyDown(key))
-                {
-                    DataAccess.Settings.Data.SetGameKey(gameKey,key);
-                    _isChanging = false;
-                    changingImg.DOFade(0, changingImgDuration).SetUpdate(true);
-                    UI_Setting.IsDirty = true;
-                }
-            }
         }
     }
 

@@ -94,7 +94,6 @@ public partial class GameManager : Singleton<GameManager>
     {
         if (Gamepad.current != null && Gamepad.current.allControls.Any(x => x.IsPressed()))
         {
-            DataAccess.Settings.Data.LoadGamePadImages();
 
             if (inputType == InputType.KeyBoard)
             {
