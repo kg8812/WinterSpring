@@ -317,23 +317,7 @@ namespace UISpaces
                 Get<GameObject>((int)GameObjects.Acc_Cost_Obj).SetActive(itemData.itemType == 1);
                 
                 
-                // 무장 영신기 스탯 설정 (2, 3 = 마법, 무기)
-                if (itemData.itemType == 2)
-                {
-                    // TODO: skill dict를 index로 가능하게끔
-                    // if (!MagicSkillDatas.magicSkills.TryGetValue(itemData.itemId, out var activeSkillData)
-                    //     || !GameManager.Item.ActiveSkill.SkillDict.TryGetValue(itemData.itemName, out var activeSkillData2))
-                    // {
-                    //     Debug.Log($"{itemData.itemId} index의 skill이 존재하지 않습니다.");
-                    // }
-                    // else
-                    // {
-                    //     GetImage((int)Images.ItemImg).sprite = ResourceUtil.Load<Sprite>(activeSkillData.iconPath);
-                    //     GetText((int)Texts.AtkItem_Spirit).text = Mathf.RoundToInt(activeSkillData2.SpiritFactor) + "%";
-                    //     GetText((int)Texts.AtkItem_Body).text = Mathf.RoundToInt(activeSkillData2.BodyFactor) + "%";
-                    //     GetText((int)Texts.AtkItem_Finesse).text = Mathf.RoundToInt(activeSkillData2.FinesseFactor) + "%";
-                    // }
-                }
+                // 무장 영신기 스탯 설정 (2, 3 = 마법, 무기). 마법(2)의 아이콘·스탯 표시는 아직 없음 (예전 시도는 git 기록에)
                 if (itemData.itemType == 3)
                 {
                     if (!WeaponData.DataLoad.TryGetWeaponData(itemData.itemId, out var wpData))
@@ -500,11 +484,6 @@ namespace UISpaces
 
 
 
-        // private void ShowShopError(int errorNameInd)
-        // {
-        //     // TODO
-        //     // LanguageManager.Str(errorNameInd);
-        // }
 
         #endregion
         

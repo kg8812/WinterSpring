@@ -12,7 +12,6 @@ public class Merchant : UIObject1
 
         if (isInit) return;
         isInit = true;
-        // TODO: Shop
         UI_Shop shop = ui as UI_Shop;
 
         if (shop != null) shop.Init(shopId);

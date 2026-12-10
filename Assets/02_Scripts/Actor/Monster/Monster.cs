@@ -184,7 +184,6 @@ namespace chamwhy
         // TODO: 저장이 바뀜에 따라 Progress Manager가 아직도 유효한지.
         public void Progressed()
         {
-            // TODO: 게임 오브젝트 비활성화
             gameObject.SetActive(false);
         }
 

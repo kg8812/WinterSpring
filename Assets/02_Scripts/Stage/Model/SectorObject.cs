@@ -27,23 +27,6 @@ public class SectorObject : SerializedMonoBehaviour
         {
             gameObject.SetActive(false);
         }
-        // else
-        // {
-        //     if(GameManager.Save.currentSlotData.SectorSaveData.saveSectorObjects.TryGetValue(guid.ToString(), out var value))
-        //     {
-        //         // 발견된 고정 sector object이거나, 새롭게 생성된 sector object인 경우 => 저장된 pos 데이터 로드.
-        //         // TODO: sector object가 sector가 옮겨지는 경우라면 awake되기 전에 그 자리에 있어야 함으로 
-        //         transform.position = value.position;
-        //     }
-        //     else
-        //     {
-        //         GameManager.Save.currentSlotData.SectorSaveData.saveSectorObjects.Add(guid.ToString(), new SectorSaveData.SaveSectorObject()
-        //         {
-        //             prefabAddress = prefabAddress,
-        //             position = transform.position
-        //         });
-        //     }
-        // }
     }
 
     public void Activate()

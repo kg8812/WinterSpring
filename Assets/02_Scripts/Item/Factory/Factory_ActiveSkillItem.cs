@@ -27,7 +27,6 @@ namespace Apis
             if (skillItemDict.TryGetValue(itemId, out var value))
             {
                 ActiveSkillItem skillItem = pool.Get(skillItemPrefab.name);
-                // TODO 새로 생성하는건지 아니면 그냥 할당인지.
                 skillItem.ActiveSkill = Object.Instantiate(value);
                 skillItem.ActiveSkill.Item = skillItem;
                 skillItem.ActiveSkill.Init();

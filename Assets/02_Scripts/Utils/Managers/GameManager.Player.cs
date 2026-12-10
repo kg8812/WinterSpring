@@ -116,7 +116,6 @@ public partial class GameManager
             
             playerRegistered.Invoke(player);
             
-            //TODO Init을 Registered 뒤로 위치 옮겼음. 후에 문제 생길시 얘기하기
             
             if (!isInit)
             {

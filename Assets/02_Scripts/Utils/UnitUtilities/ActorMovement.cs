@@ -380,8 +380,7 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
                 dirVec = new Vector2(1.0f, 0) * vel;
             }
 
-            // TODO: 어떤 의미에서의 예외처리인가? 
-            //-> 자잘한 y방향 워블 무시용인거 같은데 없으면 어떻게 되는지 모르겠음
+            // 땅에 붙어 있을 때 자잘한 y방향 워블을 무시하는 용도로 보임 (없으면 어떻게 되는지는 미확인)
             if (isStick)
             {
                 _mover.Rb.linearVelocity = dirVec * dragFactor;
@@ -492,7 +491,6 @@ public class ActorMovement // 유닛 이동관련 기능 클래스 (이동, 점�
     // TODO: Cliff 체크에는 ray 3개면 될것 같은데 왜 최소 3번, 최대 12번 하는가?
     public bool CheckCliff()
     {
-        // TODO: CheckCliff는 update 함수라 raycastHit2Ds를 밖으로 빼는 것을 제안 (수정함)
         // 몬스터 현재 방향에 대해 cliff 판단 여부 반환
         float scale = _dirUser?.DirectionScale ?? 1;
         float searchDepth = 0.1f;

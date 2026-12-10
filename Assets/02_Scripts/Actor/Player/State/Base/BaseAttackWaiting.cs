@@ -11,8 +11,6 @@ public class BaseAttackWaiting : EventState
     private bool escapeFlag = false;
     public override bool EscapeCondition()
     {
-        // var anim = _player.animator.GetCurrentAnimatorStateInfo(0);
-        // return anim.normalizedTime > 0.9999f;   // TODO: animator 리팩토링 후 변경
         return escapeFlag;
     }
 

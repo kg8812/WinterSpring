@@ -70,7 +70,6 @@ namespace Apis
             }
             Acc = new Factory_Acc(accs);
             Weapon = new Factory_Weapon(weapons);
-            // TODO: skill list
             ActiveSkillItem = new Factory_ActiveSkillItem(activeSkills, activeSkillItem);
             Gold = new Factory_Gold(golds);
             Germ = new Factory_Germ(germs);

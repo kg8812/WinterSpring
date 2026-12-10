@@ -47,16 +47,6 @@ namespace chamwhy.CommonMonster2
             if (myCrt != null)
             {
                 GameManager.instance.StopCoroutineWrapper(myCrt);
-                foreach (var proj in _cM.Projectiles)
-                {
-                    // TODO: 투사체 해당 함수 만들어 주기
-                    /*
-                    if (!proj.fired)
-                    {
-                        proj.DeActivate();
-                    }
-                    */
-                }
             }
         }
 

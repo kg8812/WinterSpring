@@ -21,10 +21,6 @@ namespace PlayerState {
 
             _player.Stop();
 
-            // TODO: AttackEvent 작업 완료 후 삭제
-            // if(_player.PressingDir != 0)
-            //     _player.Step(_player.Direction);
-            
             _player.ExecuteEvent(EventType.OnAttackStateEnter,null);
 
             _player.Attack();

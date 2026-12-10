@@ -51,13 +51,6 @@ namespace UI
             rect.localScale = Vector3.one;
             Get<TextMeshProUGUI>((int)Texts.SectorName).text = LanguageManager.Str(int.Parse($"5{_sectorDataType.sectorId}"));
             Get<TextMeshProUGUI>((int)Texts.SectorDescription).text = LanguageManager.Str(int.Parse($"8{_sectorDataType.sectorId}"));
-            /* TODO: ui icon 넘어오면 적용
-            Sprite loadedSprite = ResourceUtil.Load<Sprite>(GetIconPath(_sectorDataType.iconImg));
-            if (loadedSprite != null)
-            {
-                Get<Image>((int)Images.IconImg).sprite = loadedSprite;
-            }
-            */
         }
 
         private void SelectBtn()

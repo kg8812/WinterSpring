@@ -153,7 +153,6 @@ namespace chamwhy
         public override void KeyControl()
         {
             base.KeyControl();
-            // TODO: R키 추가 필요
             if (InputManager.GetKeyDown(KeyCode.R))
             {
                 Reset();
