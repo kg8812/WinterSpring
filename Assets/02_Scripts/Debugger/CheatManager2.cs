@@ -242,9 +242,50 @@ namespace Apis.Debugging
             }
         }
 
-        void AddSkillTree(int index)
+        // 모든 캐릭터의 스킬트리를 해금한다. (스킬트리 줍기 아이템과 같은 방식: 해금 목록에 추가, 장착은 탭에서)
+        public void UnlockAllSkillTrees()
         {
-            //SkillTreeDatas.Activate(index);
+            int count = UnlockAllSkillTreesStatic();
+            SystemManager.SystemAlert("스킬트리 전부 해금", null);
+            Debug.Log($"[치트] 스킬트리 {count}개 해금");
+        }
+
+        public static int UnlockAllSkillTreesStatic()
+        {
+            var trees = SkillTreeDatas.GetSkillTreeList();
+            trees.ForEach(x => SkillTreeDatas.activatedIndex.Add(x.Index));
+            return trees.Count;
+        }
+
+        // 쉼터에서 쉰 것처럼 지금 위치를 저장한다. 불러오면 이 위치에서 시작한다.
+        // 쉼터와 달리 체력 회복·몬스터 부활은 하지 않는다.
+        public void SaveHere()
+        {
+            int sectorId = GameManager.SectorMag.CurEnteredSector;
+            if (!SaveAtCurrentPosition(sectorId)) return;
+            SystemManager.SystemAlert("지금 위치 저장", null);
+        }
+
+        public static bool SaveAtCurrentPosition(int sectorId)
+        {
+            if (GameManager.instance.Player == null || sectorId <= 0)
+            {
+                Debug.LogError($"[치트] 저장 실패: 플레이어가 없거나 섹터 번호가 없음({sectorId})");
+                return false;
+            }
+
+            if (GameManager.Save.currentSlotData.slotId == "0")
+            {
+                Debug.LogError("[치트] 저장 실패: 임시 슬롯(\"0\")은 저장되지 않음. 타이틀이나 테스트 시작 창에서 슬롯을 만들어 시작해야 함");
+                return false;
+            }
+
+            // ShelterObject.OnInteract의 저장 부분과 같은 순서
+            GameManager.SectorMag.SetLastShelter();
+            GameManager.SectorMag.CurrentSectors[SectorManager.SectorType.MainWorld] = sectorId;
+            GameManager.instance.SaveSlot();
+            Debug.Log($"[치트] 저장: 섹터 {sectorId}, 위치 {GameManager.instance.ControllingEntity.transform.position}");
+            return true;
         }
 
         void RemoveSkillTree(int index)

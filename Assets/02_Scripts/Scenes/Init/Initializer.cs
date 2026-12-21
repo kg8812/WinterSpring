@@ -55,6 +55,15 @@ namespace Apis.Scenes
                 GameManager.UI.CreateUI("UI_MiniMap", UIType.Main);
                 GameManager.Save.LoadExceptSlot();
 
+#if UNITY_EDITOR
+                // 테스트 시작 창(WinterSpring/테스트 시작)이 켜져 있으면 타이틀 대신 테스트 슬롯으로 시작한다.
+                if (Apis.Debugging.TestStart.TryStart())
+                {
+                    staticSceneName = "";
+                    return;
+                }
+#endif
+
                 if (staticSceneName != "")
                 {
                     sceneName = staticSceneName;
