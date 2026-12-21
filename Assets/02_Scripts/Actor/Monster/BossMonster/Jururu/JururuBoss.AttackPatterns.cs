@@ -242,7 +242,7 @@ namespace Apis.Actors.Monsters.Bosses
 
             public void Attack(int index)
             {
-                midPos = GameObject.Find("Attack4Pos").transform.position;
+                midPos = _boss.GetPosition(Attack4Pos);
                 coroutine = _boss.StartCoroutine(Attack4Coroutine());
             }
 
@@ -370,7 +370,7 @@ namespace Apis.Actors.Monsters.Bosses
             private Projectile sun;
             IEnumerator AttackCoroutine()
             {
-                yield return _boss.Teleport("Attack5Pos", _boss.teleportTime5).WaitForCompletion();
+                yield return _boss.Teleport(Attack5Pos, _boss.teleportTime5).WaitForCompletion();
                 AfterEffectSpawner appear = _boss.SpawnEffectInPosition(Define.JururuBossEffect.EffectType.JururuAttack5AuraAppear).GetComponent<AfterEffectSpawner>();
                 appear.Init(_boss.EffectSpawner);
                 
@@ -1026,8 +1026,8 @@ namespace Apis.Actors.Monsters.Bosses
             }
             void TeleportToEnd()
             {
-                Vector2 leftPos = GameObject.Find("Attack10LeftPos").transform.position;
-                Vector2 rightPos = GameObject.Find("Attack10RightPos").transform.position;
+                Vector2 leftPos = _boss.GetPosition(Attack10LeftPos);
+                Vector2 rightPos = _boss.GetPosition(Attack10RightPos);
                 Actor player = GameManager.instance.ControllingEntity;
                 
                 Vector2 pos = Vector2.Distance(leftPos,player.Position) > Vector2.Distance(rightPos,player.Position) ? leftPos : rightPos;

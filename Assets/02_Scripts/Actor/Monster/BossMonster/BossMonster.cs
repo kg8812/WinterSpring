@@ -311,6 +311,14 @@ namespace Apis.Actors.Monsters.Bosses
 
         [HideInInspector] public BehaviourTreeRunner treeRunner;
 
+        [Title("위치")]
+        [LabelText("위치 모음")]
+        [InfoBox("보스방 씬에서 패턴 위치 오브젝트들의 부모를 연결합니다. 자식 오브젝트 이름으로 위치를 찾습니다.")]
+        [SerializeField] private Transform positionRoot;
+
+        // 위치 모음의 자식 이름 → Transform. Awake에서 한 번 채운다.
+        private readonly Dictionary<string, Transform> _positions = new();
+
         private GameObject _bossAttacks;
         public int cutSceneId;
         
@@ -360,13 +368,19 @@ namespace Apis.Actors.Monsters.Bosses
             stateMachine = new(this, stateDict[BossState.Wait]);
             Direction = startDirection;
             colliderList = GetComponentsInChildren<AttackObject>(true).ToList();
+            var treePositionNames = new List<string>();
             BehaviourTree.Traverse(GetComponent<BehaviourTreeRunner>().tree.rootNode, (a) =>
             {
                 if (a is IfPlayerDistance pd)
                 {
                     radiusList.Add((pd.distance, pd.color));
                 }
+                else if (a is TeleportToPos tp && !string.IsNullOrEmpty(tp.objName))
+                {
+                    treePositionNames.Add(tp.objName);
+                }
             });
+            InitPositions(treePositionNames);
             SetState(isTest ? BossState.Move : BossState.Wait);
             MonsterData = new MonsterDataType(100, MonsterType.Boss, name, 1, 1, 1, MaxGroggyGauge, GroggyRecovery, new[] { 0.5f, 1f }, false, true, true, new [] { 0.5f, 1f }, 1001,50);
             SetAttackPatterns();
@@ -379,6 +393,46 @@ namespace Apis.Actors.Monsters.Bosses
         }
 
         protected abstract void SetAttackPatterns();
+
+        // 패턴 코드에서 GetPosition으로 쓰는 위치 이름. 보스마다 재정의한다.
+        // 행동 트리(TeleportToPos)가 쓰는 이름은 Awake에서 트리를 훑어 자동으로 모은다.
+        protected virtual IEnumerable<string> RequiredPositions => Enumerable.Empty<string>();
+
+        // 위치 모음의 자식들을 이름으로 등록하고, 패턴·트리가 쓰는 위치가 빠졌으면 전투 전에 알린다.
+        private void InitPositions(IEnumerable<string> treePositionNames)
+        {
+            _positions.Clear();
+            if (positionRoot != null)
+            {
+                foreach (Transform child in positionRoot)
+                {
+                    if (!_positions.TryAdd(child.name, child))
+                    {
+                        Debug.LogWarning($"[{name}] 위치 모음에 같은 이름이 두 개 있습니다: {child.name}", this);
+                    }
+                }
+            }
+
+            var missing = RequiredPositions.Concat(treePositionNames).Distinct()
+                .Where(posName => !_positions.ContainsKey(posName)).ToList();
+            if (missing.Count > 0)
+            {
+                string root = positionRoot != null ? positionRoot.name : "연결 안 됨";
+                Debug.LogError($"[{name}] 위치 모음({root})에 없는 위치: {string.Join(", ", missing)}", this);
+            }
+        }
+
+        // 이름으로 패턴 위치를 찾는다. 없으면 에러를 남기고 보스의 현재 위치를 돌려준다(전투가 멈추지 않게).
+        public Vector3 GetPosition(string posName)
+        {
+            if (_positions.TryGetValue(posName, out var t) && t != null)
+            {
+                return t.position;
+            }
+
+            Debug.LogError($"[{name}] 위치 '{posName}'을(를) 찾지 못해 현재 위치를 씁니다. 위치 모음 연결을 확인하세요.", this);
+            return transform.position;
+        }
 
         [HideInInspector] public int currentAtkPattern;
 
@@ -582,12 +636,12 @@ namespace Apis.Actors.Monsters.Bosses
             OnTeleportStart?.Invoke();
             Hide();
             Guid guid = AddInvincibility();
-            Transform obj = GameObject.Find(posName).transform;
+            Vector3 targetPos = GetPosition(posName);
             Sequence seq = DOTween.Sequence();
             seq.SetDelay(duration);
             seq.AppendCallback(() =>
             {
-                transform.position = obj.position;
+                transform.position = targetPos;
                 RemoveInvincibility(guid);
                 Appear();
                 OnTeleportEnd?.Invoke();
@@ -600,8 +654,7 @@ namespace Apis.Actors.Monsters.Bosses
         {
             Rb.DOKill();
             OnTeleportStart?.Invoke();
-            Transform obj = GameObject.Find(posName).transform;
-            Position = obj.position;
+            Position = GetPosition(posName);
             OnTeleportEnd?.Invoke();
         }
 

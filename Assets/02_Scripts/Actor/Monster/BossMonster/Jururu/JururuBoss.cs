@@ -556,6 +556,17 @@ namespace Apis.Actors.Monsters.Bosses
             });
         }
 
+        // 패턴 코드가 쓰는 위치 이름 (보스방 씬 위치 모음의 자식 이름과 같아야 한다)
+        private const string Attack4Pos = "Attack4Pos";
+        private const string Attack5Pos = "Attack5Pos";
+        private const string Attack10LeftPos = "Attack10LeftPos";
+        private const string Attack10RightPos = "Attack10RightPos";
+
+        protected override IEnumerable<string> RequiredPositions => new[]
+        {
+            Attack4Pos, Attack5Pos, Attack10LeftPos, Attack10RightPos,
+        };
+
         protected override void SetAttackPatterns()
         {
             attackPatterns = new()
