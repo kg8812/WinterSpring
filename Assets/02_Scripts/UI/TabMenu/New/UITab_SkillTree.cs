@@ -115,12 +115,12 @@ namespace Apis.UI.TabMenu
         {
             foreach (var x in lowerSlots)
             {
-                x.OnSlotChanged(null);
+                x.Show(null);
             }
 
             foreach (var x in higherSlots)
             {
-                x.OnSlotChanged(null);
+                x.Show(null);
             }
         }
         
@@ -142,7 +142,7 @@ namespace Apis.UI.TabMenu
                         if (slot.index == slotData.slotIndex &&
                             tree.PlayerType == GameManager.instance.Player.playerType)
                         {
-                            slot.OnSlotChanged(tree);
+                            slot.Show(tree);
                             break;
                         }
                     }
@@ -154,7 +154,7 @@ namespace Apis.UI.TabMenu
                         if (slot.index == slotData.slotIndex &&
                             tree.PlayerType == GameManager.instance.Player.playerType)
                         {
-                            slot.OnSlotChanged(tree);
+                            slot.Show(tree);
                             break;
                         }
                     }
@@ -167,7 +167,7 @@ namespace Apis.UI.TabMenu
             {
                 int skillTreeIndex = inven[i].skillTreeIndex;
                 var tree = skillTrees.Find(x => x.Index == skillTreeIndex);
-                inven[i].OnSlotChanged(tree);
+                inven[i].Show(tree);
             }
         }
 

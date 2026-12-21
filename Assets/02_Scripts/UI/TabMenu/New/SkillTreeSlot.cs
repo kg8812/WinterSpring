@@ -115,12 +115,30 @@ namespace Apis.UI.TabMenu
                 {
                     SystemManager.SystemAlert("원래 위치에 넣어주세요",null);
                     skillIcon.color = Color.white;
-                
+
                     return;
                 }
-                ToChangeSlot.OnSlotChanged(_skillTree);
+
+                // 잠긴 장착 슬롯에는 놓지 않는다 (예전에는 놓으면 장착은 안 되고 원래 칸에서만 사라졌음)
+                if (ToChangeSlot.slotType != SlotType.Inven && ToChangeSlot.isLocked)
+                {
+                    skillIcon.color = Color.white;
+                    return;
+                }
+
+                // 장착·해제는 게임 로직(SkillTreeDatas)이 하고, 슬롯은 결과만 그린다
+                var tree = _skillTree;
+                if (ToChangeSlot.slotType == SlotType.Inven)
+                {
+                    SkillTreeDatas.Unequip(tree.Index);
+                }
+                else
+                {
+                    SkillTreeDatas.Equip(tree, ToChangeSlot.slotType, ToChangeSlot.index);
+                }
+                ToChangeSlot.Show(tree);
                 ToChangeSlot.SelectOn();
-                OnSlotChanged(null);
+                Show(null);
             }
             else
             {
@@ -139,24 +157,12 @@ namespace Apis.UI.TabMenu
         {
             return SkillTreeDatas.activatedIndex.Contains(skillTreeIndex);
         }
-        public void OnSlotChanged(SkillTree skillTree)
+        // 슬롯에 스킬트리를 그린다. 화면만 바꾸고 장착 효과·저장 데이터는 건드리지 않는다.
+        public void Show(SkillTree skillTree)
         {
             skillIcon.gameObject.SetActive(true);
             lockImage.SetActive(false);
 
-            if (!isLocked)
-            {
-                switch (slotType)
-                {
-                    case SlotType.High:
-                        SkillTreeDatas.highSlotOpened.Add(index);
-                        break;
-                    case SlotType.Low:
-                        SkillTreeDatas.lowSlotOpened.Add(index);
-                        break;
-                }
-            }
-       
             _skillTree = skillTree;
             skillIcon.color = Color.white;
         
@@ -180,44 +186,16 @@ namespace Apis.UI.TabMenu
                 return;
             }
 
-            var trees = GameManager.Save.currentSlotData.TempSaveData.SkillTreeData.equippedSkillTrees;
-            switch (slotType)
+            if (slotType == SlotType.Inven)
             {
-                case SlotType.Low:
-                    if (!SkillTreeDatas.lowSlotOpened.Contains(index))
-                    {
-                        Lock();
-                        return;
-                    }
-                    SkillTreeDatas.ApplySkillTree(skillTree.Index,1);
-                    trees.TryAdd(skillTree.Index, new SkillTreeSaveData.SkillTreeSlotData());
-                    trees[skillTree.Index] = new SkillTreeSaveData.SkillTreeSlotData()
-                    {
-                        slotIndex = index,
-                        slotType = SlotType.Low,
-                    };
-                    break;
-                case SlotType.High:
-                    if (!SkillTreeDatas.highSlotOpened.Contains(index))
-                    {
-                        Lock();
-                        return;
-                    }
-                    SkillTreeDatas.ApplySkillTree(skillTree.Index, 2);
-                    trees.TryAdd(skillTree.Index, new SkillTreeSaveData.SkillTreeSlotData());
-                    trees[skillTree.Index] = new SkillTreeSaveData.SkillTreeSlotData()
-                    {
-                        slotIndex = index,
-                        slotType = SlotType.High,
-                    };
-                    break;
-                case SlotType.Inven:
-                    SkillTreeDatas.DeApplySkillTree(skillTree.Index);
-                    trees.Remove(skillTree.Index);
-                    SetLevelIcon(skillTree);
-                    break;
+                SetLevelIcon(skillTree);
             }
-        
+            else if (isLocked)
+            {
+                Lock();
+                return;
+            }
+
             skillIcon.sprite = skillTree.icon;
         }
 

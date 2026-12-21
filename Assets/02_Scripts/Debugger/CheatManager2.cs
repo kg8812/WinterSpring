@@ -249,7 +249,7 @@ namespace Apis.Debugging
 
         void RemoveSkillTree(int index)
         {
-            SkillTreeDatas.DeApplySkillTree(index);
+            SkillTreeDatas.Unequip(index);
         }
 
         public void ResetScene()

@@ -16,6 +16,7 @@ using Apis.Items.AttackItems;
 using Apis.Items.AttackItems.Weapons;
 using Apis.Items.Inventories;
 using Apis.Save;
+using Apis.Skills.Players.SkillTrees;
 using Apis.Sounds;
 using Apis.SpawnObjects.AttackObjects;
 using Apis.Stages.Objects;
@@ -246,6 +247,8 @@ namespace Apis.Actors.Players
 
             if (GameManager.instance.Player == this)
             {
+                // 장착된 스킬트리를 이 플레이어의 새 스킬에 적용 (예전에는 스킬트리 탭을 열 때만 적용됐음)
+                SkillTreeDatas.OnPlayerStart(this);
                 GameManager.instance.afterPlayerStart.Invoke(this);
             }
         
