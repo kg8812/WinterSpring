@@ -49,6 +49,7 @@ namespace Apis
 
         protected override void Update()
         {
+            base.Update();
             dmgText.text = $"dps : {currentDPS:F2}";
             groggyText.text = $"groggy : {currentGPS:F2}";
         }
