@@ -1,18 +1,23 @@
 ﻿using System.Collections;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-public class CallTriggerWithDelay: StateMachineBehaviour
+namespace Apis.Utilities
 {
-    public string triggerName = "loopEnd";
-    public float delayTime = 2f;
-    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        GameManager.instance.StartCoroutineWrapper(SetTriggerDelay(animator));
-    }
 
-    private IEnumerator SetTriggerDelay(Animator anim)
+    public class CallTriggerWithDelay: StateMachineBehaviour
     {
-        yield return new WaitForSeconds(delayTime);
-        anim.SetTrigger(triggerName);
+        public string triggerName = "loopEnd";
+        public float delayTime = 2f;
+        public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+        {
+            GameManager.instance.StartCoroutineWrapper(SetTriggerDelay(animator));
+        }
+
+        private IEnumerator SetTriggerDelay(Animator anim)
+        {
+            yield return new WaitForSeconds(delayTime);
+            anim.SetTrigger(triggerName);
+        }
     }
 }

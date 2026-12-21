@@ -1,8 +1,7 @@
 
 using System;
-using Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     [Serializable]
     public class TempSaveData : SlotSaveData

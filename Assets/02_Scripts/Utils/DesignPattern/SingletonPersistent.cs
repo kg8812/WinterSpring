@@ -1,13 +1,17 @@
 using UnityEngine;
 
-public class SingletonPersistent<T> : Singleton<T> where T : Component
+namespace Apis.Utilities.DesignPatterns
 {
-    protected override void Awake()
+
+    public class SingletonPersistent<T> : Singleton<T> where T : Component
     {
-        base.Awake();
-        if (transform.parent == null)
+        protected override void Awake()
         {
-            DontDestroyOnLoad(gameObject);
+            base.Awake();
+            if (transform.parent == null)
+            {
+                DontDestroyOnLoad(gameObject);
+            }
         }
     }
 }

@@ -4,7 +4,11 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class GUIDHandler : MonoBehaviour
+namespace Apis.Utilities
 {
-   [ReadOnly] public string guid;
+
+    public class GUIDHandler : MonoBehaviour
+    {
+       [ReadOnly] public string guid;
+    }
 }

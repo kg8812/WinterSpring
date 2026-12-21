@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class SubBuffCollector
     {

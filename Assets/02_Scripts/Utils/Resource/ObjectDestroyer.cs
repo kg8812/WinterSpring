@@ -3,28 +3,33 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities.Managers;
 
-public class ObjectDestroyer : MonoBehaviour
+namespace Apis.Utilities.AssetLoading
 {
-    private bool isReturn;
 
-    private void OnEnable()
+    public class ObjectDestroyer : MonoBehaviour
     {
-        isReturn = false;
-    }
+        private bool isReturn;
 
-    IEnumerator Destroy(float time,UnityAction AfterDestroy)
-    {
-        if (isReturn) yield break;
-        isReturn = true;
-        yield return new WaitForSeconds(time);
-        GameManager.Factory.Return((gameObject));
-        isReturn = false;
-        AfterDestroy.Invoke();
-    }
-    public void DestroyInTime(float time,UnityAction AfterDestroy)
-    {
-        if (!gameObject.activeSelf) return;
-        StartCoroutine(Destroy(time,AfterDestroy));
+        private void OnEnable()
+        {
+            isReturn = false;
+        }
+
+        IEnumerator Destroy(float time,UnityAction AfterDestroy)
+        {
+            if (isReturn) yield break;
+            isReturn = true;
+            yield return new WaitForSeconds(time);
+            GameManager.Factory.Return((gameObject));
+            isReturn = false;
+            AfterDestroy.Invoke();
+        }
+        public void DestroyInTime(float time,UnityAction AfterDestroy)
+        {
+            if (!gameObject.activeSelf) return;
+            StartCoroutine(Destroy(time,AfterDestroy));
+        }
     }
 }

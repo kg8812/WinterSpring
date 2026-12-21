@@ -2,12 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy.Components;
 using UnityEngine;
+using Apis.Skills.Players;
 
-public class PlayerRobotController : MonoBehaviour
+namespace Apis.Actors.Players
 {
-    [HideInInspector]public Player player;
-    [HideInInspector]public SeguMecha mecha;
+
+    public class PlayerRobotController : MonoBehaviour
+    {
+        [HideInInspector]public Player player;
+        [HideInInspector]public SeguMecha mecha;
     
+    }
 }

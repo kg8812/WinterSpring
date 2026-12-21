@@ -1,31 +1,35 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
-using chamwhy;
-using Default;
-using NewNewInvenSpace;
 using UnityEngine;
+using Apis.Items;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class UI_CheatAccessoryPage : UI_CheatItemPage
+namespace Apis.UI.SubItems
 {
-    protected override List<Entry> GetEntries()
-    {
-        return GameManager.Item.Accessories.OrderBy(x => x.ItemId)
-            .Select(x => new Entry(x.ItemId, StrUtil.GetEquipmentName(x.ItemId))).ToList();
-    }
 
-    protected override void AddItem(int itemId)
+    public class UI_CheatAccessoryPage : UI_CheatItemPage
     {
-        if (InvenManager.instance.Acc.IsFull(InvenType.Storage))
+        protected override List<Entry> GetEntries()
         {
-            var pickUp = GameManager.Item.AccPickUp.CreateNew(itemId);
-            pickUp.transform.position = GameManager.instance.ControllingEntity.transform.position;
+            return GameManager.Item.Accessories.OrderBy(x => x.ItemId)
+                .Select(x => new Entry(x.ItemId, StrUtil.GetEquipmentName(x.ItemId))).ToList();
         }
-        else
+
+        protected override void AddItem(int itemId)
         {
-            var acc = GameManager.Item.GetAcc(itemId);
-            InvenManager.instance.Acc.Add(acc, InvenType.Storage);
+            if (InvenManager.instance.Acc.IsFull(InvenType.Storage))
+            {
+                var pickUp = GameManager.Item.AccPickUp.CreateNew(itemId);
+                pickUp.transform.position = GameManager.instance.ControllingEntity.transform.position;
+            }
+            else
+            {
+                var acc = GameManager.Item.GetAcc(itemId);
+                InvenManager.instance.Acc.Add(acc, InvenType.Storage);
+            }
         }
     }
 }

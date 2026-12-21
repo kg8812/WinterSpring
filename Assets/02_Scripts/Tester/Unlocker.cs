@@ -1,8 +1,8 @@
-﻿using Save.Schema;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Save;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class Unlocker: MonoBehaviour
     {

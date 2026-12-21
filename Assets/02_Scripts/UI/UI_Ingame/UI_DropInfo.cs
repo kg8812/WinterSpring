@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_DropInfo : UI_Ingame
     {

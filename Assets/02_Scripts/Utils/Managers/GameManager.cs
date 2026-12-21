@@ -1,215 +1,218 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using chamwhy;
-using chamwhy.CommonMonster2;
-using chamwhy.Managers;
-using Managers;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players;
+using Apis.Cameras;
+using Apis.Stages;
+using Apis.UI;
 
-public partial class GameManager
+namespace Apis.Utilities.Managers
 {
-    public float originTimeScale = 1f;
 
-    private bool isInit;
+    public partial class GameManager
+    {
+        public float originTimeScale = 1f;
 
-    private UnityEvent _whenReturnedToTitle;
+        private bool isInit;
+
+        private UnityEvent _whenReturnedToTitle;
     
-    [HideInInspector] public UnityEvent<bool> whenArenaStateChanged;
-    public UnityEvent WhenReturnedToTitle => _whenReturnedToTitle ??= new();
+        [HideInInspector] public UnityEvent<bool> whenArenaStateChanged;
+        public UnityEvent WhenReturnedToTitle => _whenReturnedToTitle ??= new();
 
-    [FormerlySerializedAs("WhenConvenienceUnlock")] [HideInInspector] public UnityEvent WhenUnlock = new();
-    private bool isCountPlayTime;
+        [FormerlySerializedAs("WhenConvenienceUnlock")] [HideInInspector] public UnityEvent WhenUnlock = new();
+        private bool isCountPlayTime;
 
-    private static bool _isQuitting;
-    public static bool IsQuitting => _isQuitting;
-    public Coroutine StartCoroutineWrapper(IEnumerator aEnumerator)
-    {
-        return StartCoroutine(aEnumerator);
-    }
-
-    public void StopCoroutineWrapper(Coroutine coroutine)
-    {
-        if (coroutine != null)
+        private static bool _isQuitting;
+        public static bool IsQuitting => _isQuitting;
+        public Coroutine StartCoroutineWrapper(IEnumerator aEnumerator)
         {
-            StopCoroutine(coroutine);
+            return StartCoroutine(aEnumerator);
         }
-    }
 
-    public static void DontDestroyObject(GameObject obj)
-    {
-        DontDestroyOnLoad(obj);
-    }
-
-    #region 일시정지 관리
-
-    private HashSet<Guid> _pauseGuids = new();
-
-    public Guid RegisterPause()
-    {
-        Guid guid = Guid.NewGuid();
-        _pauseGuids.Add(guid);
-        Pause();
-        return guid;
-    }
-
-    public bool RemovePause(Guid guid)
-    {
-        if (_pauseGuids.Remove(guid))
+        public void StopCoroutineWrapper(Coroutine coroutine)
         {
-            if (_pauseGuids.Count == 0)
+            if (coroutine != null)
             {
-                Resume();
-                return true;
+                StopCoroutine(coroutine);
             }
         }
-        return false;
-    }
 
-    [Button]
-    private void Pause()
-    {
-        Time.timeScale = 0;
-        Physics2D.simulationMode = SimulationMode2D.Update;
-    }
+        public static void DontDestroyObject(GameObject obj)
+        {
+            DontDestroyOnLoad(obj);
+        }
 
-    [Button]
-    private void Resume()
-    {
-        Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
-        Time.timeScale = originTimeScale;
-    }
+        #region 일시정지 관리
 
-    public void UpdateTime(float time)
-    {
-        originTimeScale = time;
-        if(_pauseGuids.Count == 0)
+        private HashSet<Guid> _pauseGuids = new();
+
+        public Guid RegisterPause()
+        {
+            Guid guid = Guid.NewGuid();
+            _pauseGuids.Add(guid);
+            Pause();
+            return guid;
+        }
+
+        public bool RemovePause(Guid guid)
+        {
+            if (_pauseGuids.Remove(guid))
+            {
+                if (_pauseGuids.Count == 0)
+                {
+                    Resume();
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        [Button]
+        private void Pause()
+        {
+            Time.timeScale = 0;
+            Physics2D.simulationMode = SimulationMode2D.Update;
+        }
+
+        [Button]
+        private void Resume()
+        {
+            Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
             Time.timeScale = originTimeScale;
-    }
+        }
 
-    #endregion
+        public void UpdateTime(float time)
+        {
+            originTimeScale = time;
+            if(_pauseGuids.Count == 0)
+                Time.timeScale = originTimeScale;
+        }
+
+        #endregion
 
     
 
-    public void ToggleArena(bool isIn)
-    {
-        whenArenaStateChanged.Invoke(isIn);
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        _isQuitting = false;
-        playerInit = new();
-        playerRegistered = new();
-        whenArenaStateChanged = new();
-        isInit = false;
-        // player = FindObjectOfType<Player>();
-        Data.Load();
-        DontDestroyOnLoad(this);
-
-        DefaultController = new DefaultController();
-        
-        SAwake();
-        
-        // 게임 데이터 저장하려면 프로그레싱이 선행되어야 하기 때문에 ProgressManager자체에서 이벤트 연결
-        // Scene.WhenSceneLoaded.AddListener(_ => SaveSlot());
-        
-        Scene.WhenSceneLoaded.AddListener(PlayerToggleWhenSceneChanged);
-        Sector.WhenSectorEnter += ShowStageInfo;
-    }
-
-    private void Update()
-    {
-        SUpdate();
-        
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // 개발용 키 (에디터·개발 빌드 전용): 시간 배속, 치트창
-        var dev = InputManager.Actions.Dev;
-        if (InputManager.Pressed(dev.SlowDown))
+        public void ToggleArena(bool isIn)
         {
-            UpdateTime(Mathf.Max(0.01f, originTimeScale - 0.1f));
+            whenArenaStateChanged.Invoke(isIn);
         }
-        if (InputManager.Pressed(dev.SpeedUp))
+
+        protected override void Awake()
         {
-            UpdateTime(Mathf.Min(3f, originTimeScale + 0.1f));
+            base.Awake();
+            _isQuitting = false;
+            playerInit = new();
+            playerRegistered = new();
+            whenArenaStateChanged = new();
+            isInit = false;
+            // player = FindObjectOfType<Player>();
+            Data.Load();
+            DontDestroyOnLoad(this);
+
+            DefaultController = new DefaultController();
+        
+            SAwake();
+        
+            // 게임 데이터 저장하려면 프로그레싱이 선행되어야 하기 때문에 ProgressManager자체에서 이벤트 연결
+            // Scene.WhenSceneLoaded.AddListener(_ => SaveSlot());
+        
+            Scene.WhenSceneLoaded.AddListener(PlayerToggleWhenSceneChanged);
+            Sector.WhenSectorEnter += ShowStageInfo;
         }
-        if (Time.timeScale > 0 && InputManager.Pressed(dev.Cheat))
+
+        private void Update()
         {
-            UI.CreateUI("NewCheatUI", UIType.Scene);
-        }
-#endif
+            SUpdate();
+        
+    #if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // 개발용 키 (에디터·개발 빌드 전용): 시간 배속, 치트창
+            var dev = InputManager.Actions.Dev;
+            if (InputManager.Pressed(dev.SlowDown))
+            {
+                UpdateTime(Mathf.Max(0.01f, originTimeScale - 0.1f));
+            }
+            if (InputManager.Pressed(dev.SpeedUp))
+            {
+                UpdateTime(Mathf.Min(3f, originTimeScale + 0.1f));
+            }
+            if (Time.timeScale > 0 && InputManager.Pressed(dev.Cheat))
+            {
+                UI.CreateUI("NewCheatUI", UIType.Scene);
+            }
+    #endif
        
-        if (isCountPlayTime)
-        {
-            playTime += Time.deltaTime;
+            if (isCountPlayTime)
+            {
+                playTime += Time.deltaTime;
+            }
         }
-    }
     
 
-    private void OnDisable()
-    {
-        // Scene.RemoveSceneLoaded();
-    }
-    public void GameOver()
-    {
-        Sound.StopArenaBGM(0.5f);
-        Sound.StopSceneBGM();
-        FadeManager.instance.Fading(() =>
+        private void OnDisable()
         {
-            SectorMag.MoveToLastShelter(true);
-            instance.BattleStateClass.ResetMonsterHpBar();
-            instance.Player.ResetPlayerStatus();
-        });
-       
-    }
-
-    private void OnApplicationQuit()
-    {
-        _isQuitting = true;
-    }
-
-    /**
-     * 예외처리
-     */
-    private void PlayerToggleWhenSceneChanged(SceneData sceneData)
-    {
-        if (!sceneData.isPlayerMustExist)
-        {
-            UI.ToggleMainUI(false);
-            if (Player != null)
-            {
-                Player.gameObject.SetActive(false);
-            }
-            CameraManager.instance.ResetPlayerCamToggle(true);
+            // Scene.RemoveSceneLoaded();
         }
-        else
+        public void GameOver()
         {
-            UI.ToggleMainUI(true);
-            if (Player != null)
+            Sound.StopArenaBGM(0.5f);
+            Sound.StopSceneBGM();
+            FadeManager.instance.Fading(() =>
             {
-                CameraManager.instance.ResetPlayerCamToggle(false);
+                SectorMag.MoveToLastShelter(true);
+                instance.BattleStateClass.ResetMonsterHpBar();
+                instance.Player.ResetPlayerStatus();
+            });
+       
+        }
+
+        private void OnApplicationQuit()
+        {
+            _isQuitting = true;
+        }
+
+        /**
+         * 예외처리
+         */
+        private void PlayerToggleWhenSceneChanged(SceneData sceneData)
+        {
+            if (!sceneData.isPlayerMustExist)
+            {
+                UI.ToggleMainUI(false);
+                if (Player != null)
+                {
+                    Player.gameObject.SetActive(false);
+                }
+                CameraManager.instance.ResetPlayerCamToggle(true);
             }
+            else
+            {
+                UI.ToggleMainUI(true);
+                if (Player != null)
+                {
+                    CameraManager.instance.ResetPlayerCamToggle(false);
+                }
             
+            }
         }
-    }
 
-    private void ShowStageInfo(Sector sector)
-    {
-        //UI_StageInfo newInfo = UI.CreateUI("UI_StageInfo", UIType.Main) as UI_StageInfo;
-        //newInfo.Show("임시방편 텍스트");
-    }
-
-    public void SaveSlot()
-    {
-        if (Scene.CurSceneData.isPlayerMustExist && Player != null)
+        private void ShowStageInfo(Sector sector)
         {
-            Slot.SaveCurrentSlot();
+            //UI_StageInfo newInfo = UI.CreateUI("UI_StageInfo", UIType.Main) as UI_StageInfo;
+            //newInfo.Show("임시방편 텍스트");
+        }
+
+        public void SaveSlot()
+        {
+            if (Scene.CurSceneData.isPlayerMustExist && Player != null)
+            {
+                Slot.SaveCurrentSlot();
+            }
         }
     }
 }

@@ -1,8 +1,10 @@
-﻿using chamwhy;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items.Inventories;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class PresetTester: MonoBehaviour
     {

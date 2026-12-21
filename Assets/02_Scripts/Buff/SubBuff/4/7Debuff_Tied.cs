@@ -1,10 +1,12 @@
 using System.Collections.Generic;
-using chamwhy;
-using Default;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Tied : Debuff_base
     {

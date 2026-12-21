@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using UnityEngine;
+using Apis.Skills;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using Skill = Apis.Actors.Players.States.Skill;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Skill : EventState , IInterruptable
     {
         //TODO: OnFinalAttack 임시 작업

@@ -1,6 +1,13 @@
 using System;
 using UnityEngine;
-namespace Command
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Utilities;
+using Dash = Apis.Commands.Dash;
+using IceDrillCharge = Apis.Commands.IceDrillCharge;
+using Move = Apis.Commands.Move;
+using Run = Apis.Commands.Run;
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Move", menuName = "ActorCommand/Player/Move", order = 1)]
     public class Move : PlayerCommand

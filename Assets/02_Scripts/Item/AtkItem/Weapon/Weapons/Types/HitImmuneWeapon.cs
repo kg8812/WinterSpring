@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using Apis.Actors.Players;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class HitImmuneWeapon : Weapon
     {

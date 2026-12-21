@@ -1,83 +1,90 @@
-using Apis;
 using UnityEngine;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-public class BarrierCalculator
+namespace Apis.Buffs
 {
-    float _barrier;
 
-    private IEventManager user;
-    private SubBuffManager buffManager;
-    public BarrierCalculator(IEventManager user, SubBuffManager buffManager)
+    public class BarrierCalculator
     {
-        this.user = user;
-        this.buffManager = buffManager;
-    }
+        float _barrier;
 
-    public void Calculate(EventParameters parameters)
-    {
-        parameters.hitData.dmg = (int)MinusBarrier(parameters.hitData.dmg);
-        if (_barrier >= parameters.hitData.dmg)
+        private IEventManager user;
+        private SubBuffManager buffManager;
+        public BarrierCalculator(IEventManager user, SubBuffManager buffManager)
         {
-            _barrier -= parameters.hitData.dmg;
-            parameters.hitData.dmg = 0;
+            this.user = user;
+            this.buffManager = buffManager;
         }
-        else
-        {
-            parameters.hitData.dmg -= (int)_barrier;
-            _barrier = 0;
-        }
-    }
-    public void AddBarrier(float value)
-    {
-        _barrier += value;
-        user?.ExecuteEvent(EventType.OnBarrierChange,null);
-    }
-    public float Barrier
-    {
-        get
-        {
-            float value = 0;
 
-            buffManager.Traverse(x => { if (x is BarrierBase barrier) value += barrier.Barrier; });
-            return _barrier + value;
-        }
-    }
-    
-    float MinusBarrier(float dmg)
-    {
-        buffManager.Traverse(x =>
+        public void Calculate(EventParameters parameters)
         {
-            if (dmg <= 0) return;
-        
-            if(x is Buff_Barrier barrier)
+            parameters.hitData.dmg = (int)MinusBarrier(parameters.hitData.dmg);
+            if (_barrier >= parameters.hitData.dmg)
             {
-                if(barrier.Barrier > dmg)
-                {
-                    barrier.Barrier -= dmg;
-                    dmg = 0;
-                }
-                else
-                {
-                    dmg -= barrier.Barrier;
-                    barrier.Barrier = 0;
-                    barrier.onBarrierDestroy.Invoke();
-                }
+                _barrier -= parameters.hitData.dmg;
+                parameters.hitData.dmg = 0;
             }
-        });
-        
-        if (dmg <= 0) return dmg;
-        
-        if (_barrier >= dmg)
-        {
-            _barrier -= dmg;
-            dmg = 0;
+            else
+            {
+                parameters.hitData.dmg -= (int)_barrier;
+                _barrier = 0;
+            }
         }
-        else
+        public void AddBarrier(float value)
         {
-            dmg -= _barrier;
-            _barrier = 0;
+            _barrier += value;
+            user?.ExecuteEvent(EventType.OnBarrierChange,null);
         }
+        public float Barrier
+        {
+            get
+            {
+                float value = 0;
 
-        return dmg;
+                buffManager.Traverse(x => { if (x is BarrierBase barrier) value += barrier.Barrier; });
+                return _barrier + value;
+            }
+        }
+    
+        float MinusBarrier(float dmg)
+        {
+            buffManager.Traverse(x =>
+            {
+                if (dmg <= 0) return;
+        
+                if(x is Buff_Barrier barrier)
+                {
+                    if(barrier.Barrier > dmg)
+                    {
+                        barrier.Barrier -= dmg;
+                        dmg = 0;
+                    }
+                    else
+                    {
+                        dmg -= barrier.Barrier;
+                        barrier.Barrier = 0;
+                        barrier.onBarrierDestroy.Invoke();
+                    }
+                }
+            });
+        
+            if (dmg <= 0) return dmg;
+        
+            if (_barrier >= dmg)
+            {
+                _barrier -= dmg;
+                dmg = 0;
+            }
+            else
+            {
+                dmg -= _barrier;
+                _barrier = 0;
+            }
+
+            return dmg;
+        }
     }
 }

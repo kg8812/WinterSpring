@@ -1,6 +1,5 @@
-using chamwhy;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class JingPaint : Projectile
     {

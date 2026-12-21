@@ -1,6 +1,7 @@
-﻿using Apis;
+﻿using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public partial class CommonMonster2
     {

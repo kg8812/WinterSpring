@@ -2,7 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree1C : SkillTree
     {

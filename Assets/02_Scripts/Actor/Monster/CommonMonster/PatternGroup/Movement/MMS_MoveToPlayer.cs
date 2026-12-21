@@ -1,7 +1,8 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MoveToPlayer", menuName = "Scriptable/Monster/Movement/MoveToPlayer")]
     [System.Serializable]

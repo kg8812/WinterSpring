@@ -4,8 +4,16 @@ using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Diagnostics;
+using Apis.Actors;
+using Apis.Actors.Summons;
+using Apis.Items;
+using Apis.Items.AttackItems.Weapons;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     [CreateAssetMenu(fileName = "DoorLockKeySkill", menuName = "Scriptable/Skill/Weapon/DoorLockKeySkill")]
     public class DoorLockKeySkill : MagicSkill
@@ -53,7 +61,7 @@ namespace Apis
                 Define.PlayerSkillObjects.LilpaDagger,
                 user.Position + Vector3.left * direction.DirectionScale + Vector3.up * 0.3f * idx);
             blades.Enqueue(dagger);
-            var follower = Default.Utils.GetOrAddComponent<PetFollower>(dagger.gameObject);
+            var follower = global::Apis.Utilities.Utils.GetOrAddComponent<PetFollower>(dagger.gameObject);
             follower.Init(user.transform,user as Actor,Vector3.right + Vector3.up * 0.3f * idx);
             dagger.Init(attacker,new AtkItemCalculation(attacker as Actor, this));
             dagger.Init(projInfo);

@@ -1,9 +1,12 @@
 using System;
-using Apis;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Stages.Objects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public partial class Monster : IOnInteract
     {

@@ -1,9 +1,14 @@
-using Apis;
-using Apis.SkillTree;
-using chamwhy;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.Skills.Players.SkillTrees;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "CounterAttack",menuName = "ActorCommand/Player/ViichanCounterAtk")]
     public class CounterAttack : PlayerCommand

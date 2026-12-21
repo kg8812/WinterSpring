@@ -1,4 +1,4 @@
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class JingBoss : BossMonster
     {

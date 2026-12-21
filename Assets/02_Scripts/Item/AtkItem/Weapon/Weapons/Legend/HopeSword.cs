@@ -3,8 +3,14 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class HopeSword : Weapon
     {

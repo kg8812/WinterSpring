@@ -1,11 +1,14 @@
 using System.Collections;
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class MoonLightRain : MagicSkill
     {

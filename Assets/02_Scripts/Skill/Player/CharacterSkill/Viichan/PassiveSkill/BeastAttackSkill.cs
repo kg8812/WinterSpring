@@ -1,7 +1,10 @@
 
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "BeastAttack", menuName = "Scriptable/Skill/Viichan/BeastAttack", order = 1)]
     public class BeastAttackSkill : ActiveSkill

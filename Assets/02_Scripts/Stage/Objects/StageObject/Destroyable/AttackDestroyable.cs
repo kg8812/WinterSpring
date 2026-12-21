@@ -1,8 +1,10 @@
-﻿using Apis;
-using EventData;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace chamwhy.Destroyable
+namespace Apis.Stages.Objects
 {
     public class AttackDestroyable: DestroyableObject, IAttackable
     {

@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
-using chamwhy;
+using Apis.Items.AttackItems;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items
 {
     public class Factory_ActiveSkillPickUp : ItemFactory<ActiveSkill_PickUp>
     {

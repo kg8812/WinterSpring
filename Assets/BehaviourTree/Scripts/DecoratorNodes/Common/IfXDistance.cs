@@ -1,4 +1,6 @@
 using UnityEngine;
+using Apis.Actors;
+using Apis.Utilities;
 
 namespace Apis.BehaviourTreeTool
 {

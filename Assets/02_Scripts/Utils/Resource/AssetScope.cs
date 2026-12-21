@@ -10,7 +10,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     수명이 같은 애셋들을 하나로 묶어 관리하는 단위.

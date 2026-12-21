@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     씬 이름 → 그 씬에서만 쓰는 애셋 목록.

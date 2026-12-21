@@ -1,7 +1,11 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class ViichanTree1E : ViichanTree
     {

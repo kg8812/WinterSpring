@@ -1,10 +1,14 @@
 ﻿using System.Collections.Generic;
 using DG.Tweening;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using EventType = Apis.Utilities.EventType;
 
-namespace EasterEggBasket
+namespace Apis.EasterEggs
 {
     public class Egg03 : SerializedMonoBehaviour
     {

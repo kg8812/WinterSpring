@@ -1,11 +1,15 @@
-using chamwhy.DataType;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using IObserver = Apis.Utilities.DesignPatterns.IObserver;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class SubSingleStack : IBuffCollectionUpdate
     {
@@ -82,9 +86,9 @@ namespace Apis
             }
         }
         
-         List<IObserver<List<SubBuff>>> _observers;
-         List<IObserver<List<SubBuff>>> Observers => _observers ??= new();
-        public void Attach(IObserver<List<SubBuff>> observer)
+         List<Apis.Utilities.DesignPatterns.IObserver<List<SubBuff>>> _observers;
+         List<Apis.Utilities.DesignPatterns.IObserver<List<SubBuff>>> Observers => _observers ??= new();
+        public void Attach(Apis.Utilities.DesignPatterns.IObserver<List<SubBuff>> observer)
         {
             if (!Observers.Contains(observer))
             {
@@ -92,7 +96,7 @@ namespace Apis
             }
         }
 
-        public void Detach(IObserver<List<SubBuff>> observer)
+        public void Detach(Apis.Utilities.DesignPatterns.IObserver<List<SubBuff>> observer)
         {
             Observers.Remove(observer);
         }
@@ -119,7 +123,7 @@ namespace Apis
 
             _stackStrategy = new SubSingleStack(this);           
 
-            string str = "Apis." + type;
+            string str = typeof(SubBuff).Namespace + "." + type;
             Type tp = Type.GetType(str);
 
             if (tp != null && tp.IsSubclassOf(typeof(Debuff_DotDmg)))

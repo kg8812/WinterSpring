@@ -1,21 +1,26 @@
-using Apis;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-public class ViichanShieldColorController : ShieldColorController
+namespace Apis.Skills.Players
 {
-    private bool isNull;
-    private ViichanActiveSkill skill;
-    public override void Start()
-    {
-        base.Start();
-        skill = GameManager.instance.Player.ActiveSkill as ViichanActiveSkill;
-        isNull = skill == null;
-    }
 
-    public override void Update()
+    public class ViichanShieldColorController : ShieldColorController
     {
-        base.Update();
-        if (isNull) return;
+        private bool isNull;
+        private ViichanActiveSkill skill;
+        public override void Start()
+        {
+            base.Start();
+            skill = GameManager.instance.Player.ActiveSkill as ViichanActiveSkill;
+            isNull = skill == null;
+        }
 
-        range = skill.CurGauge / skill.MaxGauge;
+        public override void Update()
+        {
+            base.Update();
+            if (isNull) return;
+
+            range = skill.CurGauge / skill.MaxGauge;
+        }
     }
 }

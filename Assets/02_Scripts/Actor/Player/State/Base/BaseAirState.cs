@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
 
-namespace PlayerState{
+namespace Apis.Actors.Players.States{
     public class BaseAirState : BaseState
     {
     public override void OnEnter(Player t)

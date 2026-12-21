@@ -1,22 +1,25 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class PermanentActivator : SerializedMonoBehaviour
+namespace Apis.Stages.Objects
 {
-    public UnityEvent ActivateEvent;
 
-    public Func<bool> CheckCondition;
-
-    private void Start()
+    public class PermanentActivator : SerializedMonoBehaviour
     {
-        if (CheckCondition == null || CheckCondition())
+        public UnityEvent ActivateEvent;
+
+        public Func<bool> CheckCondition;
+
+        private void Start()
         {
-            ActivateEvent?.Invoke();
+            if (CheckCondition == null || CheckCondition())
+            {
+                ActivateEvent?.Invoke();
+            }
         }
     }
 }

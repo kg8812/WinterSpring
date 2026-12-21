@@ -1,12 +1,15 @@
 using System.Collections;
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Players.States;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     [RequireComponent(typeof(Rigidbody2D))]
     public class Boomerang : Projectile

@@ -1,6 +1,7 @@
-using chamwhy;
+using Apis.Actors.Monsters;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Stun : Debuff_CC
     {

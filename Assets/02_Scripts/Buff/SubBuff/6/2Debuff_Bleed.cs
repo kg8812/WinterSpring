@@ -1,7 +1,8 @@
 
 using UnityEngine;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Bleed : Debuff_DotDmg
     {

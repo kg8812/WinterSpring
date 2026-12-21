@@ -1,13 +1,11 @@
-﻿using chamwhy.Managers;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using UI;
-using DG.Tweening;
-using Default;
-using Save.Schema;
+﻿using DG.Tweening;
 using UnityEngine;
+using Apis.Save;
+using Apis.Scenes;
+using Apis.UI.Elements;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI
 {
     public class UI_Intro: UI_Base, IController
     {

@@ -1,11 +1,14 @@
-﻿using Apis;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using Save.Schema;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Data;
+using Apis.Save;
+using Apis.Skills;
+using Apis.Skills.Weapons;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Items.AttackItems
 {
     public class ActiveSkillItem: Item, IAttackItem
     {
@@ -38,7 +41,7 @@ namespace chamwhy
             // 같은 아이템 객체를 풀에서 다른 마법에 재사용하므로, 이전 마법의 아이콘이 남지 않게 매번 다시 정한다.
             if (_data != null)
             {
-                Image = Default.ResourceUtil.Load<Sprite>(_data.iconPath);
+                Image = ResourceUtil.Load<Sprite>(_data.iconPath);
             }
             ActiveSkill.Init();
             _name = LanguageManager.Str(ActiveSkill.SkillName);

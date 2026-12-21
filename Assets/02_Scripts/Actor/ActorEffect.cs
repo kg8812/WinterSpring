@@ -1,9 +1,13 @@
 ﻿using System;
-using Apis;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy
+namespace Apis.Actors
 {
     [RequireComponent(typeof(Actor))]
     public class ActorEffect: MonoBehaviour

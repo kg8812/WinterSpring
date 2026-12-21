@@ -2,8 +2,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Commands;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Dash = Apis.Commands.Dash;
+using Heal = Apis.Commands.Heal;
+using Jump = Apis.Commands.Jump;
 
-namespace Command
+namespace Apis.Actors.Players
 {
     public enum ECommandType {
         None, Special, Attack, Dash, Jump, Heal

@@ -1,57 +1,63 @@
-using Default;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Skills.Players;
+using Apis.Utilities;
 
-public class PokdoSkeleonAttach : SkeletonAttach
+namespace Apis.Actors.Summons
 {
-    public enum EffectType
-    {
-        JururuSoulKnightFireball,
-        JururuSoulKnightRelease,
-        JururuSoulKnightScratch,
-        JururuSoulKnightScratchFin,
-        JururuSoulKnightSummon,
-        JururuSoulKnightTeleport,
-    }
 
-    private PokdoStand pokdo;
-
-    string GetEffectAddress(EffectType type)
+    public class PokdoSkeleonAttach : SkeletonAttach
     {
-        string address = type switch
+        public enum EffectType
         {
-            EffectType.JururuSoulKnightFireball => Define.PlayerEffect.JururuSoulKnightFireball,
-            EffectType.JururuSoulKnightRelease => Define.PlayerEffect.JururuSoulKnightRelease,
-            EffectType.JururuSoulKnightScratch => Define.PlayerEffect.JururuSoulKnightScratch,
-            EffectType.JururuSoulKnightScratchFin => Define.PlayerEffect.JururuSoulKnightScratchFin,
-            EffectType.JururuSoulKnightSummon => Define.PlayerEffect.JururuSoulKnightSummon,
-            EffectType.JururuSoulKnightTeleport => Define.PlayerEffect.JururuSoulKnightTeleport,
-            _ => ""
-        };
+            JururuSoulKnightFireball,
+            JururuSoulKnightRelease,
+            JururuSoulKnightScratch,
+            JururuSoulKnightScratchFin,
+            JururuSoulKnightSummon,
+            JururuSoulKnightTeleport,
+        }
 
-        return address;
-    }
-    public void SpawnVFX(EffectType type)
-    {
-        string address = GetEffectAddress(type);
-        SpawnVFX(address);
-    }
+        private PokdoStand pokdo;
 
-    public void SpawnVFXInSpine(EffectType type)
-    {
-        SpawnVFXInSpine(GetEffectAddress(type));
-    }
-    protected override void Awake()
-    {
-        pokdo = Utils.GetComponentInParentAndChild<PokdoStand>(gameObject);
-    }
+        string GetEffectAddress(EffectType type)
+        {
+            string address = type switch
+            {
+                EffectType.JururuSoulKnightFireball => Define.PlayerEffect.JururuSoulKnightFireball,
+                EffectType.JururuSoulKnightRelease => Define.PlayerEffect.JururuSoulKnightRelease,
+                EffectType.JururuSoulKnightScratch => Define.PlayerEffect.JururuSoulKnightScratch,
+                EffectType.JururuSoulKnightScratchFin => Define.PlayerEffect.JururuSoulKnightScratchFin,
+                EffectType.JururuSoulKnightSummon => Define.PlayerEffect.JururuSoulKnightSummon,
+                EffectType.JururuSoulKnightTeleport => Define.PlayerEffect.JururuSoulKnightTeleport,
+                _ => ""
+            };
 
-    public void PokdoAttack(int combo)
-    {
-        pokdo.Attack(combo);
-    }
+            return address;
+        }
+        public void SpawnVFX(EffectType type)
+        {
+            string address = GetEffectAddress(type);
+            SpawnVFX(address);
+        }
 
-    public void Pull(float time)
-    {
-        pokdo.Pull(time);
+        public void SpawnVFXInSpine(EffectType type)
+        {
+            SpawnVFXInSpine(GetEffectAddress(type));
+        }
+        protected override void Awake()
+        {
+            pokdo = Utils.GetComponentInParentAndChild<PokdoStand>(gameObject);
+        }
+
+        public void PokdoAttack(int combo)
+        {
+            pokdo.Attack(combo);
+        }
+
+        public void Pull(float time)
+        {
+            pokdo.Pull(time);
+        }
     }
 }

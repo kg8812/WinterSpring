@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Tester
+namespace Apis.Testing
 {
     public class ColliderTest: MonoBehaviour
     {

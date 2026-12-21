@@ -1,8 +1,7 @@
-﻿using chamwhy;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
-namespace Scenes.Tutorial
+namespace Apis.Scenes
 {
     public class KeyUIItem: MonoBehaviour
     {

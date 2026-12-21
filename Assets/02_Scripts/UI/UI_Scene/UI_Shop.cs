@@ -1,20 +1,22 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using _02_Scripts.UI.UI_SubItem;
-using Apis;
-using chamwhy;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using NewNewInvenSpace;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using Apis.Data;
+using Apis.Items;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Items.Inventories;
+using Apis.Skills.Players.SkillTrees;
+using Apis.Stages.Components;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UISpaces
+namespace Apis.UI.Screens
 {
     public class UI_Shop : UI_Scene
     {

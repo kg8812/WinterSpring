@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
-using Managers;
 using UnityEngine;
+using Apis.Cameras;
+using Apis.Utilities.DesignPatterns;
 
-namespace chamwhy.Managers
+namespace Apis.Utilities.Managers
 {
     [System.Serializable]
     public struct ConfinerEntity

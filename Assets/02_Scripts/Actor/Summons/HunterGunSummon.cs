@@ -1,8 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Actors.Summons
 {
     public class HunterGunSummon : Summon
     {

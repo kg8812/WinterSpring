@@ -1,8 +1,7 @@
-using Default;
 using TMPro;
 using UnityEngine.UI;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_CutSceneSub : UI_Base
     {

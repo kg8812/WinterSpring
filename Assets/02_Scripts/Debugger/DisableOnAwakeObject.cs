@@ -2,10 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DisableOnAwakeObject : MonoBehaviour
+namespace Apis.Debugging
 {
-    public void Awake()
+
+    public class DisableOnAwakeObject : MonoBehaviour
     {
-        gameObject.SetActive(false);
+        public void Awake()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

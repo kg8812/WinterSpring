@@ -1,10 +1,17 @@
 ﻿using System.Collections;
-using chamwhy;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree1D : SkillTree
     {

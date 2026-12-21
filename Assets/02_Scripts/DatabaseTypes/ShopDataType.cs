@@ -1,4 +1,4 @@
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     public class ShopDataType
     {

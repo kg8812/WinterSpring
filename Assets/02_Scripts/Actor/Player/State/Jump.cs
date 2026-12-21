@@ -1,8 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Jump : EventState, IAnimate
     {
         public override EPlayerState NextState { get => _player.IsRun ? EPlayerState.AirRun : EPlayerState.AirIdle; set{} }

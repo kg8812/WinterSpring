@@ -1,12 +1,9 @@
-using chamwhy.Managers;
-using Default;
-using chamwhy.UI;
-using Managers;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Save;
+using Apis.UI.Elements;
 
-namespace chamwhy
+namespace Apis.UI.Popups
 { 
     public class UI_Setting : UI_Popup
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     [Serializable]
     public enum GuitarInvenType

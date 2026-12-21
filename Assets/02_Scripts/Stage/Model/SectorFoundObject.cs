@@ -1,8 +1,12 @@
 ﻿using System;
-using GameStateSpace;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Maps;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Model
+namespace Apis.Stages
 {
     [RequireComponent(typeof(SectorObject))]
     public class SectorFoundObject: MonoBehaviour, IMarkerObject

@@ -3,60 +3,64 @@ using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class UI_HoveringShader : MonoBehaviour
+namespace Apis.UI
 {
 
-    Image image;
-    bool isSelected;
-
-    [HideInInspector] public int isHovering;
-
-    [FormerlySerializedAs("OnHoverOn")] public UnityEvent OnHoverEnter = new();
-    public UnityEvent OnHoverExit = new();
-
-    private void Start() {
-        image = GetComponent<Image>();
-        Material mat = Instantiate(image.material);
-        image.material = mat;
-
-    }
-    void Update()
+    public class UI_HoveringShader : MonoBehaviour
     {
-        if (isHovering == 1 || isSelected)
+
+        Image image;
+        bool isSelected;
+
+        [HideInInspector] public int isHovering;
+
+        [FormerlySerializedAs("OnHoverOn")] public UnityEvent OnHoverEnter = new();
+        public UnityEvent OnHoverExit = new();
+
+        private void Start() {
+            image = GetComponent<Image>();
+            Material mat = Instantiate(image.material);
+            image.material = mat;
+
+        }
+        void Update()
         {
-            image.material.SetInt("_IsHovering",isHovering);
-            image.material.SetFloat("_UnScaledTime",Time.unscaledTime);
+            if (isHovering == 1 || isSelected)
+            {
+                image.material.SetInt("_IsHovering",isHovering);
+                image.material.SetFloat("_UnScaledTime",Time.unscaledTime);
             
+            }
         }
-    }
 
-    public void HoverEnter()
-    {
-        if (isSelected) 
+        public void HoverEnter()
+        {
+            if (isSelected) 
+                isHovering = 0;
+            else 
+                isHovering = 1;
+
+            OnHoverEnter.Invoke();
+        }
+
+        public void HoverExit()
+        {
             isHovering = 0;
-        else 
-            isHovering = 1;
-
-        OnHoverEnter.Invoke();
-    }
-
-    public void HoverExit()
-    {
-        isHovering = 0;
-        if (!isSelected) {
-            gameObject.SetActive(false);
+            if (!isSelected) {
+                gameObject.SetActive(false);
+            }
+            OnHoverExit.Invoke();
         }
-        OnHoverExit.Invoke();
+
+        public void Select() {
+            isHovering = 0;
+            isSelected = true;
+
+        }
+        public void UnSelect() {
+            isSelected = false;
+
+        }
+
     }
-
-    public void Select() {
-        isHovering = 0;
-        isSelected = true;
-
-    }
-    public void UnSelect() {
-        isSelected = false;
-
-    }
-
 }

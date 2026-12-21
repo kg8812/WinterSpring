@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Default;
-using Directing;
 using UnityEngine;
+using Apis.Directing;
+using Apis.Utilities;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class NPCSaveData : SlotSaveData
     {

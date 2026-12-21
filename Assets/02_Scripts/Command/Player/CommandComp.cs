@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "CommandComp", menuName = "ActorCommand/CommandComp", order = 0)]
 

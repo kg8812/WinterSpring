@@ -1,63 +1,66 @@
 using System;
 using System.Collections.Generic;
-using Apis;
-using chamwhy;
-using chamwhy.CommonMonster2;
-using EventData;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Buffs.SubBuffs;
+using Apis.Skills;
+using Apis.SpawnObjects.AttackObjects;
 
-public class EventParameters
+namespace Apis.Utilities.Units
 {
-    // 이벤트 관련 파라미터 목록
+    public class EventParameters
+    {
+        // 이벤트 관련 파라미터 목록
     
-    public readonly IEventUser user; // 효과 사용자
-    public IEventUser master; // 실 사용자 (이벤트 사용을 무기가 했을 시, 무기를 장착한 플레이어)
-                              // 무기로 이벤트를 사용했을 때 플레이어에 적용되는 효과들이 있어서 필요함
+        public readonly IEventUser user; // 효과 사용자
+        public IEventUser master; // 실 사용자 (이벤트 사용을 무기가 했을 시, 무기를 장착한 플레이어)
+                                  // 무기로 이벤트를 사용했을 때 플레이어에 적용되는 효과들이 있어서 필요함
 
-    public IOnHit target; // 공격하는 타겟
+        public IOnHit target; // 공격하는 타겟
     
-    public MonsterState monsterState; // common monster에서만 씀.
+        public MonsterState monsterState; // common monster에서만 씀.
 
-    // 데이터 목록
+        // 데이터 목록
 
-    public AttackEventData atkData; // 공격 관련 파라미터
-    public KnockBackData knockBackData; // 넉백 관련 파라미터
-    public KnockBackData groggyKnockBackData; // 그로기넉백 관련 파라미터
-    public HitEventData hitData; // 피격 관련 파라미터
-    public BuffEventData buffData; // 버프 관련 파라미터
-    public StatEventData statData; // 스탯 관련 파라미터
-    public CollideEventData collideData; // 충돌 관련 파라미터
-    public SkillEventData skillData; // 스킬 관련 파라미터
+        public AttackEventData atkData; // 공격 관련 파라미터
+        public KnockBackData knockBackData; // 넉백 관련 파라미터
+        public KnockBackData groggyKnockBackData; // 그로기넉백 관련 파라미터
+        public HitEventData hitData; // 피격 관련 파라미터
+        public BuffEventData buffData; // 버프 관련 파라미터
+        public StatEventData statData; // 스탯 관련 파라미터
+        public CollideEventData collideData; // 충돌 관련 파라미터
+        public SkillEventData skillData; // 스킬 관련 파라미터
 
    
-    public EventParameters(IEventUser user)
-    {
-        this.user = user;
-        master = user;
-    }
-    public EventParameters(IEventUser user, IOnHit target)
-    {
-        this.user = user;
-        master = user;
-        this.target = target;
-    }
+        public EventParameters(IEventUser user)
+        {
+            this.user = user;
+            master = user;
+        }
+        public EventParameters(IEventUser user, IOnHit target)
+        {
+            this.user = user;
+            master = user;
+            this.target = target;
+        }
 
-    public void Reset()
-    {
-        atkData.Reset();
-        knockBackData.Reset();
-        groggyKnockBackData.Reset();
-        hitData.Reset();
-        buffData.Reset();
-        statData.Reset();
-        collideData.Reset();
-        skillData.Reset();
+        public void Reset()
+        {
+            atkData.Reset();
+            knockBackData.Reset();
+            groggyKnockBackData.Reset();
+            hitData.Reset();
+            buffData.Reset();
+            statData.Reset();
+            collideData.Reset();
+            skillData.Reset();
+        }
     }
 }
 
 
 
-namespace EventData
+namespace Apis.Utilities.Units
 {
     public interface IReset
     {

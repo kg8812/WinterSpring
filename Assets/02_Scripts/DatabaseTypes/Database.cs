@@ -1,4 +1,7 @@
-public abstract class Database
+namespace Apis.Data
 {
-    public abstract void ProcessDataLoad();
+    public abstract class Database
+    {
+        public abstract void ProcessDataLoad();
+    }
 }

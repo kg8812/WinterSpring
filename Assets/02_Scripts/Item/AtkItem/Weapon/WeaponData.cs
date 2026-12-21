@@ -1,8 +1,9 @@
-using chamwhy.DataType;
 using System.Collections.Generic;
 using System.Linq;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class WeaponData : Database
     {
@@ -47,13 +48,13 @@ namespace Apis
             {
                 isInit = true;
                 {
-                    var dict = GameManager.Data.GetDataTable<WeaponDataType>(chamwhy.DataTableType.Weapon);
+                    var dict = GameManager.Data.GetDataTable<WeaponDataType>(DataTableType.Weapon);
                     dataDict = dict.ToDictionary(x => int.Parse(x.Key), x => x.Value);
                 }
                 {
-                    motionDict = GameManager.Data.GetDataTable<MotionDataType>(chamwhy.DataTableType.Motion)
+                    motionDict = GameManager.Data.GetDataTable<MotionDataType>(DataTableType.Motion)
                         .ToDictionary(x => int.Parse(x.Key), x => x.Value);
-                    motionGroupDict = GameManager.Data.GetDataTable<MotionGroupDataType>(chamwhy.DataTableType.MotionGroup)
+                    motionGroupDict = GameManager.Data.GetDataTable<MotionGroupDataType>(DataTableType.MotionGroup)
                         .ToDictionary(x => int.Parse(x.Key), x => x.Value);
                 }
             }

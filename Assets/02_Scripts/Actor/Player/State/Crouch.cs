@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Crouch : BaseGroundState, IAnimate
     {
         public override void OnEnter(Player t)

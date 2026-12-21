@@ -1,5 +1,6 @@
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_CritProb : Buff_Stat
     {

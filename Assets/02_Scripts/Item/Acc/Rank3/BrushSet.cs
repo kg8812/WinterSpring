@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class BrushSet : Accessory
     {

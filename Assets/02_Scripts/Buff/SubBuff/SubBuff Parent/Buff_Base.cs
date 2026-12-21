@@ -1,4 +1,4 @@
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public abstract class Buff_Base : SubBuff
     {

@@ -1,7 +1,7 @@
 using System;
 using Sirenix.OdinInspector;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree3C : SkillTree
     {

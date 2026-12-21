@@ -3,13 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
-using Default;
-using EventData;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players.States;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public struct AttackObjectInfo
     {

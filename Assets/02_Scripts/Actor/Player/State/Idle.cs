@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Commands;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using Idle = Apis.Actors.Players.States.Idle;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Idle : BaseGroundState, IAnimate
     {
         public override void OnEnter(Player t)

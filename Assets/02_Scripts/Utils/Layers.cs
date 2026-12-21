@@ -1,6 +1,13 @@
 ﻿using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players;
+using Apis.Actors.Summons;
+using Apis.Maps;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Stages.Components;
+using Apis.Stages.ItemDrops;
 
-namespace chamwhy
+namespace Apis.Utilities
 {
     public class LayerMasks
     {

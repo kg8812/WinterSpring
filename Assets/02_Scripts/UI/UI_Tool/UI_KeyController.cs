@@ -2,67 +2,73 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-[Serializable]
-public class UI_KeyController
+namespace Apis.UI
 {
-    public float initialDelay = 0.3f;
-    public float repeatRate = 0.1f;
 
-    private Dictionary<Define.UIKey, Varieties> keyVarieties = new();
-    
-    class Varieties
+    [Serializable]
+    public class UI_KeyController
     {
-        public float holdTime;
-        public float repeatTimer;
-        public Action onKeyPress;
-    }
+        public float initialDelay = 0.3f;
+        public float repeatRate = 0.1f;
+
+        private Dictionary<Define.UIKey, Varieties> keyVarieties = new();
     
-    public void Init(List<(Define.UIKey key, Action onKeyPressed)> keyPressedActions)
-    {
-        foreach (var keyAction in keyPressedActions)
+        class Varieties
         {
-            keyVarieties.TryAdd(keyAction.key, new  Varieties
-            {
-                holdTime = 0f,
-                repeatTimer = 0f,
-                onKeyPress =  keyAction.onKeyPressed
-            });
+            public float holdTime;
+            public float repeatTimer;
+            public Action onKeyPress;
         }
-    }
-
-    public void KeyUpdate()
-    {
-        foreach (var x in keyVarieties)
+    
+        public void Init(List<(Define.UIKey key, Action onKeyPressed)> keyPressedActions)
         {
-            if (InputManager.Pressed(x.Key))
+            foreach (var keyAction in keyPressedActions)
             {
-                x.Value.holdTime = 0f;
-                x.Value.repeatTimer = 0f;
-                x.Value.onKeyPress();
-            }
-
-            if (InputManager.Held(x.Key))
-            {
-                x.Value.holdTime += Time.unscaledDeltaTime;
-                if (x.Value.holdTime >= initialDelay)
+                keyVarieties.TryAdd(keyAction.key, new  Varieties
                 {
-                    x.Value.repeatTimer += Time.unscaledDeltaTime;
+                    holdTime = 0f,
+                    repeatTimer = 0f,
+                    onKeyPress =  keyAction.onKeyPressed
+                });
+            }
+        }
 
-                    if (x.Value.repeatTimer >= repeatRate)
+        public void KeyUpdate()
+        {
+            foreach (var x in keyVarieties)
+            {
+                if (InputManager.Pressed(x.Key))
+                {
+                    x.Value.holdTime = 0f;
+                    x.Value.repeatTimer = 0f;
+                    x.Value.onKeyPress();
+                }
+
+                if (InputManager.Held(x.Key))
+                {
+                    x.Value.holdTime += Time.unscaledDeltaTime;
+                    if (x.Value.holdTime >= initialDelay)
                     {
-                        while (x.Value.repeatTimer >= repeatRate)
+                        x.Value.repeatTimer += Time.unscaledDeltaTime;
+
+                        if (x.Value.repeatTimer >= repeatRate)
                         {
-                            x.Value.repeatTimer -= repeatRate;
+                            while (x.Value.repeatTimer >= repeatRate)
+                            {
+                                x.Value.repeatTimer -= repeatRate;
+                            }
+                            x.Value.onKeyPress();
                         }
-                        x.Value.onKeyPress();
                     }
                 }
-            }
-            else
-            {
-                x.Value.holdTime = 0f;
-                x.Value.repeatTimer = 0f;
+                else
+                {
+                    x.Value.holdTime = 0f;
+                    x.Value.repeatTimer = 0f;
+                }
             }
         }
     }

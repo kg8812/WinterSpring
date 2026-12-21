@@ -1,11 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using EventData;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Apis.Stages.Components;
+using Apis.Utilities;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Damaged : BaseHitState, IAnimate
     {
         public override EPlayerState NextState { get => base.NextState; set => base.NextState = value; }

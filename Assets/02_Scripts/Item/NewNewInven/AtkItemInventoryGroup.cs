@@ -1,9 +1,12 @@
 ﻿using System;
-using Apis;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items.AttackItems;
+using Apis.Skills;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     public class AtkItemInventoryGroup: InventoryGroup
     {

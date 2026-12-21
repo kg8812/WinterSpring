@@ -1,4 +1,4 @@
-﻿namespace chamwhy
+﻿namespace Apis.Maps
 {
     public interface IMarkerObject
     {

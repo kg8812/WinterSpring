@@ -1,10 +1,14 @@
 using UnityEngine.UIElements;
 
-
-public class SplitView : TwoPaneSplitView
+namespace Apis.BehaviourTreeTool
 {
-    public new class UxmlFactory : UxmlFactory<SplitView, UxmlTraits>
-    {
 
+
+    public class SplitView : TwoPaneSplitView
+    {
+        public new class UxmlFactory : UxmlFactory<SplitView, UxmlTraits>
+        {
+
+        }
     }
 }

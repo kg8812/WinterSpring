@@ -1,10 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class DotDmgExtension : ProjectileExtension
     {

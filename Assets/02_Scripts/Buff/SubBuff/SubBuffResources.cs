@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Default;
 using System.Linq;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class SubBuffResources
     {
@@ -30,7 +31,7 @@ namespace Apis
                 {
                     list[j] = list[j].Replace(" ", "").Replace(",", "").Replace("\n", "").Replace("\t", "").Trim();
                     
-                    list[j] = "Apis." + list[j];
+                    list[j] = typeof(SubBuff).Namespace + "." + list[j];
                 }
                 
                 buffList.Add(list);

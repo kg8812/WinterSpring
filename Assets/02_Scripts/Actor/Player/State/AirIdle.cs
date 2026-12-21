@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class AirIdle : BaseAirState, IAnimate
     {
         public override void OnEnter(Player t)

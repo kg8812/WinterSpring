@@ -1,23 +1,29 @@
 using System;
 using Apis.BehaviourTreeTool;
-using chamwhy;
 using System.Collections.Generic;
 using UnityEngine;
-using chamwhy.DataType;
 using UnityEngine.Events;
 using System.Linq;
 using DG.Tweening;
-using Directing;
 using Sirenix.OdinInspector;
-using Default;
-using Save.Schema;
 using Spine.Unity;
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Cameras;
+using Apis.Data;
+using Apis.Directing;
+using Apis.Save;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public abstract class BossMonster : Monster
     { 

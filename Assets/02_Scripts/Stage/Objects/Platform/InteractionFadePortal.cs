@@ -1,52 +1,56 @@
 using System;
 using System.Collections;
-using Directing;
-using Managers;
-using UI;
 using UnityEngine;
+using Apis.Cameras;
+using Apis.UI;
+using Apis.Utilities.Managers;
 
-public class InteractionFadePortal : MonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
-    [SerializeField] private Transform toPos;
 
-    private bool portaled = false;
-
-    bool CheckPortaled()
+    public class InteractionFadePortal : MonoBehaviour,IOnInteract
     {
-        return !portaled;
-    }
+        [SerializeField] private Transform toPos;
 
-    public Func<bool> InteractCheckEvent { get; set; }
+        private bool portaled = false;
 
-    private void Awake()
-    {
-        InteractCheckEvent += CheckPortaled;
-    }
-
-    public void OnInteract()
-    {
-        Portaled();
-    }
-    
-    public void Portaled()
-    {
-        portaled = true;
-        FadeManager.instance.Fading(() =>
+        bool CheckPortaled()
         {
-            GameManager.instance.ControllingEntity.transform.position = toPos.position;
-            GameManager.instance.ControllingEntity.MoveToFloor();
-            TargetGroupCamera.instance.DoUpdate();
-            CameraManager.instance.SetPlayerCamConfinerBox2D(null);
-            CameraManager.instance.ToggleCameraFix(false);
-            CameraManager.instance.InitPlayerCamPosition();
-        },null,0.5f);
-    }
-    
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.gameObject.CompareTag("Player") && !other.isTrigger)
+            return !portaled;
+        }
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        private void Awake()
         {
-            portaled = false;
+            InteractCheckEvent += CheckPortaled;
+        }
+
+        public void OnInteract()
+        {
+            Portaled();
+        }
+    
+        public void Portaled()
+        {
+            portaled = true;
+            FadeManager.instance.Fading(() =>
+            {
+                GameManager.instance.ControllingEntity.transform.position = toPos.position;
+                GameManager.instance.ControllingEntity.MoveToFloor();
+                TargetGroupCamera.instance.DoUpdate();
+                CameraManager.instance.SetPlayerCamConfinerBox2D(null);
+                CameraManager.instance.ToggleCameraFix(false);
+                CameraManager.instance.InitPlayerCamPosition();
+            },null,0.5f);
+        }
+    
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.gameObject.CompareTag("Player") && !other.isTrigger)
+            {
+                portaled = false;
+            }
         }
     }
 }

@@ -1,9 +1,8 @@
-﻿using chamwhy.UI.Focus;
-using NewNewInvenSpace;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Items.Inventories;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_Accessory : UITab_Inventory
     {

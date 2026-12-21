@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public abstract class MonsterAction: ScriptableObject
     {
-        protected CommonMonster2.CommonMonster2 _cM;
+        protected CommonMonster2 _cM;
         protected bool isPlayed;
 
-        public virtual void Action(CommonMonster2.CommonMonster2 monster)
+        public virtual void Action(CommonMonster2 monster)
         {
             isPlayed = false;
             _cM = monster;

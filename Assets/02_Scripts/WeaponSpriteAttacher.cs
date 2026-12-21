@@ -30,13 +30,15 @@
 // Original Contribution by: Mitch Thompson
 
 using System;
+using Spine;
+using Spine.Unity;
 using Spine.Unity.AttachmentTools;
 using System.Collections.Generic;
 using Sirenix.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace Spine.Unity.Examples {
+namespace Apis {
     public class WeaponSpriteAttacher : MonoBehaviour {
 
         #region Inspector

@@ -1,5 +1,7 @@
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public abstract class Buff_Stat : Buff_Base
     {

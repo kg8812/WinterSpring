@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using NewNewInvenSpace;
 using UnityEngine;
+using Apis.Items.Inventories;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_GuitarInventory : UI_InventoryContent
     {

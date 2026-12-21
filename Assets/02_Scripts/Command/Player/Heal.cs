@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Actors.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Heal", menuName = "ActorCommand/Player/Heal", order = 1)]
     public class Heal : PlayerCommand

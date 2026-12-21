@@ -1,30 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy.StageObj;
-using Save.Schema;
 using UnityEngine;
+using Apis.Save;
 
-public class PermanentLever : Lever
+namespace Apis.Stages.Objects
 {
-    public int index;
 
-    protected override void Awake()
+    public class PermanentLever : Lever
     {
-        base.Awake();
-    }
+        public int index;
 
-    protected override void Start()
-    {
-        base.Start();
-        if (DataAccess.TaskData.IsDone(index))
+        protected override void Awake()
         {
-            MoveLever();
+            base.Awake();
         }
-    }
 
-    public override void OnInteract()
-    {
-        base.OnInteract();
-        DataAccess.TaskData.ActivateTask(index);
+        protected override void Start()
+        {
+            base.Start();
+            if (DataAccess.TaskData.IsDone(index))
+            {
+                MoveLever();
+            }
+        }
+
+        public override void OnInteract()
+        {
+            base.OnInteract();
+            DataAccess.TaskData.ActivateTask(index);
+        }
     }
 }

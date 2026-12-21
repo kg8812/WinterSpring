@@ -1,4 +1,5 @@
-namespace chamwhy.DataType
+using Apis.Utilities;
+namespace Apis.Data
 {
     [System.Serializable]
     public class ConvenienceDataType

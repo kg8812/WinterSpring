@@ -5,6 +5,10 @@ using UnityEngine.Timeline;
 using Spine.Unity;
 using Spine.Unity.Playables;
 
-public class PlayerSkeletonAnimationMixerBehaviour : SpineAnimationStateMixerBehaviour
+namespace Apis.Directing
 {
+
+    public class PlayerSkeletonAnimationMixerBehaviour : SpineAnimationStateMixerBehaviour
+    {
+    }
 }

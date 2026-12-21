@@ -4,20 +4,24 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class TriggerEvent : MonoBehaviour
+namespace Apis.Utilities
 {
-    public UnityEvent<Collider2D> triggerEnterEvent;
-    public UnityEvent<Collider2D> triggerExitEvent;
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public class TriggerEvent : MonoBehaviour
     {
-        triggerEnterEvent ??= new();
-        triggerEnterEvent?.Invoke(other);
-    }
+        public UnityEvent<Collider2D> triggerEnterEvent;
+        public UnityEvent<Collider2D> triggerExitEvent;
 
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        triggerExitEvent ??= new();
-        triggerExitEvent?.Invoke(other);
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            triggerEnterEvent ??= new();
+            triggerEnterEvent?.Invoke(other);
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            triggerExitEvent ??= new();
+            triggerExitEvent?.Invoke(other);
+        }
     }
 }

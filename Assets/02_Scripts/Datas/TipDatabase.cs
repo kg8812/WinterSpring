@@ -1,21 +1,23 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.DataType;
-using Save.Schema;
+using Apis.Utilities.Managers;
 
-public class TipDatabase : Database
+namespace Apis.Data
 {
-    private static Dictionary<int, TipDataType> dict;
 
-    public override void ProcessDataLoad()
+    public class TipDatabase : Database
     {
-        dict = GameManager.Data.GetDataTable<TipDataType>(DataTableType.Tip)
-            ?.ToDictionary(x => int.Parse(x.Key), x => x.Value);
-    }
+        private static Dictionary<int, TipDataType> dict;
 
-    public static bool TryGetTipData(int index, out TipDataType data)
-    {
-        return dict.TryGetValue(index, out data);
+        public override void ProcessDataLoad()
+        {
+            dict = GameManager.Data.GetDataTable<TipDataType>(DataTableType.Tip)
+                ?.ToDictionary(x => int.Parse(x.Key), x => x.Value);
+        }
+
+        public static bool TryGetTipData(int index, out TipDataType data)
+        {
+            return dict.TryGetValue(index, out data);
+        }
     }
 }

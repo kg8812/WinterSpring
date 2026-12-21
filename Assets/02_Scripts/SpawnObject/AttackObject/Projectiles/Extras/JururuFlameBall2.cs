@@ -1,26 +1,33 @@
-using Apis;
-using chamwhy;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-public class JururuFlameBall2 : JururuFlameBall
+namespace Apis.SpawnObjects.AttackObjects
 {
-    private Buff buff;
 
-    protected override string disEffect => Define.JururuBossEffect.Get(Define.JururuBossEffect.EffectType.JururuAttack3DisBlue);
-
-    public override void Init(AttackObjectInfo atkObjectInfo)
+    public class JururuFlameBall2 : JururuFlameBall
     {
-        base.Init(atkObjectInfo);
-        
-        hitEffect = Define.JururuBossEffect.Get(Define.JururuBossEffect.EffectType.JururuAttack3HitBlue);
-    }
+        private Buff buff;
 
-    protected override void AttackInvoke(EventParameters parameters)
-    {
-        base.AttackInvoke(parameters);
+        protected override string disEffect => Define.JururuBossEffect.Get(Define.JururuBossEffect.EffectType.JururuAttack3DisBlue);
 
-        if (parameters?.target is Actor t)
+        public override void Init(AttackObjectInfo atkObjectInfo)
         {
-            t.AddSubBuff(_eventUser,SubBuffType.Debuff_Burn);
+            base.Init(atkObjectInfo);
+        
+            hitEffect = Define.JururuBossEffect.Get(Define.JururuBossEffect.EffectType.JururuAttack3HitBlue);
+        }
+
+        protected override void AttackInvoke(EventParameters parameters)
+        {
+            base.AttackInvoke(parameters);
+
+            if (parameters?.target is Actor t)
+            {
+                t.AddSubBuff(_eventUser,SubBuffType.Debuff_Burn);
+            }
         }
     }
 }

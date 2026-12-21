@@ -1,7 +1,11 @@
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class InvalidityOrder : Accessory
     {

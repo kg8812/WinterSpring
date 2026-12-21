@@ -1,8 +1,7 @@
-﻿using chamwhy;
-using Default;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace UISpaces
+namespace Apis.UI
 {
     public class UI_Main: UI_Base
     {

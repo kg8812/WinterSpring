@@ -1,13 +1,11 @@
 using System;
-using Default;
-using chamwhy.Managers;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Managers;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Popups
 {
     public class UI_MenuPopup : UI_Popup
     {
@@ -27,12 +25,12 @@ namespace UI
 
             Get<UIAsset_Button>((int)Buttons.SettingBtn).OnClick.AddListener(() =>
             {
-                GameManager.UI.CreateUI("UI_Setting", chamwhy.UIType.Popup);
+                GameManager.UI.CreateUI("UI_Setting", UIType.Popup);
             });
             Get<UIAsset_Button>((int)Buttons.TipBtn).OnClick.AddListener(() =>
             {
                 CloseOwn();
-                GameManager.UI.CreateUI("UI_TipList", chamwhy.UIType.Scene);
+                GameManager.UI.CreateUI("UI_TipList", UIType.Scene);
             });
             Get<UIAsset_Button>((int)Buttons.TitleBtn).OnClick.AddListener(() =>
             {

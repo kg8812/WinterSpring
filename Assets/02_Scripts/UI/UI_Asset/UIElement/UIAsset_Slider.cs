@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy.UI.Focus;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Utilities;
 
-namespace chamwhy.UI
+namespace Apis.UI.Elements
 {
     public class UIAsset_Slider: UIEffector
     {

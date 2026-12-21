@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using PlayerState;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState{
+namespace Apis.Actors.Players.States{
     public abstract class EventState : BaseState, IAutoEscape
     {
         public abstract EPlayerState NextState{ get; set; }

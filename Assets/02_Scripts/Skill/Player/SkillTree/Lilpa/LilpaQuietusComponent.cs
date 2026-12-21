@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis.SkillTree;
-using Default;
 using UnityEngine;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.Utilities;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaQuietusComponent : MonoBehaviour
     {

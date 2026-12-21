@@ -1,10 +1,14 @@
-using chamwhy.UI;
+using Apis.UI.Elements;
 
-public class UI_Selectable : UIEffector
+namespace Apis.UI
 {
-    // protected override void SelectStateOn()
-    // {
-    //     base.SelectStateOn();
-    //     OnSelected.Invoke();
-    // }
+
+    public class UI_Selectable : UIEffector
+    {
+        // protected override void SelectStateOn()
+        // {
+        //     base.SelectStateOn();
+        //     OnSelected.Invoke();
+        // }
+    }
 }

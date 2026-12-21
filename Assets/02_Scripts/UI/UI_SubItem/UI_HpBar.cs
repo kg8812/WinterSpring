@@ -1,12 +1,16 @@
 using DG.Tweening;
-using Default;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_HpBar : UI_Base
     {

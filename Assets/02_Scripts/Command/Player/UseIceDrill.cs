@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Stages.Components;
+using Apis.Utilities;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "UseIceDrill",menuName = "ActorCommand/Player/IceDrill")]
     public class UseIceDrill : PlayerCommand

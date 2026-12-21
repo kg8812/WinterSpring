@@ -1,69 +1,73 @@
-using Apis;
+using Apis.Utilities.Managers;
 
-public class SkillConfig : ISkill
+namespace Apis.Skills
 {
-    public int SkillName;
-    public int Desc;
+
+    public class SkillConfig : ISkill
+    {
+        public int SkillName;
+        public int Desc;
     
-    public SkillConfig(SkillStat stat)
-    {
-        Stat = stat;
-    }
-
-    public SkillStat Stat { get; }
-}
-
-public class SkillAttachment : ISkill
-{
-    public virtual SkillStat Stat { get; }
-
-    public SkillAttachment(SkillStat stat)
-    {
-        Stat = stat;
-    }
-}
-
-public class SkillDecorator : ISkill
-{
-    public SkillStat Stat
-    {
-        get
+        public SkillConfig(SkillStat stat)
         {
-            return config.Stat + attachment.Stat;
+            Stat = stat;
+        }
+
+        public SkillStat Stat { get; }
+    }
+
+    public class SkillAttachment : ISkill
+    {
+        public virtual SkillStat Stat { get; }
+
+        public SkillAttachment(SkillStat stat)
+        {
+            Stat = stat;
         }
     }
 
-    private readonly ISkill config;
-    private readonly ISkill attachment;
-
-    public SkillDecorator(ISkill skill, ISkill attachment)
+    public class SkillDecorator : ISkill
     {
-        config = skill;
-        this.attachment = attachment;
-    }
-}
-
-public class PlayerSkillAttachment : ISkill
-{
-    private TagManager.SkillTreeTag tagType;
-    private float increment;
-
-    private SkillStat _stat;
-    
-    public PlayerSkillAttachment(TagManager.SkillTreeTag tagType,float increment)
-    {
-        this.tagType = tagType;
-        this.increment = increment;
-    }
-
-    public SkillStat Stat
-    {
-        get
+        public SkillStat Stat
         {
-            _stat ??= new();
+            get
+            {
+                return config.Stat + attachment.Stat;
+            }
+        }
 
-            _stat.dmgRatio = GameManager.Tag.GetTagCount(tagType) * increment;
-            return _stat;
+        private readonly ISkill config;
+        private readonly ISkill attachment;
+
+        public SkillDecorator(ISkill skill, ISkill attachment)
+        {
+            config = skill;
+            this.attachment = attachment;
+        }
+    }
+
+    public class PlayerSkillAttachment : ISkill
+    {
+        private TagManager.SkillTreeTag tagType;
+        private float increment;
+
+        private SkillStat _stat;
+    
+        public PlayerSkillAttachment(TagManager.SkillTreeTag tagType,float increment)
+        {
+            this.tagType = tagType;
+            this.increment = increment;
+        }
+
+        public SkillStat Stat
+        {
+            get
+            {
+                _stat ??= new();
+
+                _stat.dmgRatio = GameManager.Tag.GetTagCount(tagType) * increment;
+                return _stat;
+            }
         }
     }
 }

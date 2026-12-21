@@ -1,8 +1,13 @@
 using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.Utilities;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class LilpaSword : Weapon
     {

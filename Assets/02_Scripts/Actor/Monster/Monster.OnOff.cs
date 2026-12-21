@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public partial class Monster
     {

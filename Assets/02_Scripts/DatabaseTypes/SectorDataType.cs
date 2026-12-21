@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
 
     public enum SectorType

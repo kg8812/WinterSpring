@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Utilities.AssetLoading;
 
-namespace Apis
+namespace Apis.Skills
 {
     public abstract partial class Skill
     {

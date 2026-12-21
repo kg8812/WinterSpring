@@ -2,8 +2,11 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class FrozenFlag : HitImmuneWeapon
     {

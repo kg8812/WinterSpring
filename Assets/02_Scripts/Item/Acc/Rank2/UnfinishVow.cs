@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class UnfinishVow : Accessory
     {

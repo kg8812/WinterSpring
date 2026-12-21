@@ -1,9 +1,12 @@
-public interface ISubject<T>
+namespace Apis.Utilities.DesignPatterns
 {
-    public void Attach(IObserver<T> observer);
+    public interface ISubject<T>
+    {
+        public void Attach(IObserver<T> observer);
 
-    public void Detach(IObserver<T> observer);
+        public void Detach(IObserver<T> observer);
 
-    public void NotifyObservers();
+        public void NotifyObservers();
     
+    }
 }

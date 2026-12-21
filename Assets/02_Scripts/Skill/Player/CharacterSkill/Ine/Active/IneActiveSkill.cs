@@ -1,15 +1,22 @@
 using System;
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
-using NewNewInvenSpace;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Players;
+using Apis.Actors.Summons;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "IneActive", menuName = "Scriptable/Skill/IneActive")]
     public class IneActiveSkill : PlayerActiveSkill , IPresetOwner

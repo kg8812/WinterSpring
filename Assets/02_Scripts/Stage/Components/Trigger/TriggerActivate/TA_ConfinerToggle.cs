@@ -1,9 +1,8 @@
-﻿using chamwhy.Managers;
-using Managers;
-using UI;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Cameras;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     
     public class TA_ConfinerToggle: ITriggerActivate

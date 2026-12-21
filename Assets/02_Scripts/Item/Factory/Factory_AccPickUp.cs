@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Apis.Items.Accessories;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items
 {   
     public class Factory_AccPickUp : ItemFactory<Acc_PickUp>
     {

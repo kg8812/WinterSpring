@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class TA_SpawnComponent: ITriggerActivate
     {

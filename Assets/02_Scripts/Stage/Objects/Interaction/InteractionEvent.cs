@@ -5,25 +5,29 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class InteractionEvent : SerializedMonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
-    public UnityEvent OnInteractEvent;
 
-    public Func<bool> CheckEvent;
-
-    bool Check()
+    public class InteractionEvent : SerializedMonoBehaviour,IOnInteract
     {
-        return CheckEvent == null || CheckEvent();
-    }
-    private void Awake()
-    {
-        InteractCheckEvent += Check;
-    }
+        public UnityEvent OnInteractEvent;
 
-    public Func<bool> InteractCheckEvent { get; set; }
+        public Func<bool> CheckEvent;
 
-    public void OnInteract()
-    {
-        OnInteractEvent?.Invoke();
+        bool Check()
+        {
+            return CheckEvent == null || CheckEvent();
+        }
+        private void Awake()
+        {
+            InteractCheckEvent += Check;
+        }
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        public void OnInteract()
+        {
+            OnInteractEvent?.Invoke();
+        }
     }
 }

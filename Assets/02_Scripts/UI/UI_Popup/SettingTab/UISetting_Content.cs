@@ -1,7 +1,6 @@
-﻿using chamwhy.UI.Focus;
-using Save.Schema;
+﻿using Apis.UI.Elements;
 
-namespace chamwhy
+namespace Apis.UI.Popups
 {
     public class UISetting_Content: UI_FocusContent
     {

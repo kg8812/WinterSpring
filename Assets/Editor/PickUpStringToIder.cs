@@ -1,12 +1,14 @@
 ﻿using UnityEditor;
 using System.Collections.Generic;
 using System.IO;
-using Apis;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.Items;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems;
 
-namespace chamwhy
+namespace Apis.EditorTools
 {
     public class PickUpStringToIder : EditorWindow
     {

@@ -1,7 +1,13 @@
 ﻿using System.Collections;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public partial class Monster
     {

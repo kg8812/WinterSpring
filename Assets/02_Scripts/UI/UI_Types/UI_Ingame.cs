@@ -1,9 +1,8 @@
-using chamwhy;
-using Default;
-using Managers;
 using UnityEngine;
+using Apis.Cameras;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI
 {
     public class UI_Ingame: UI_Base
     {

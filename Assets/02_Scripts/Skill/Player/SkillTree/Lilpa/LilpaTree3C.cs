@@ -1,7 +1,13 @@
 ﻿using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree3C : SkillTree
     {

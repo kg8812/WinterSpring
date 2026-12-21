@@ -1,7 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class Wand : ProjectileWeapon
     {

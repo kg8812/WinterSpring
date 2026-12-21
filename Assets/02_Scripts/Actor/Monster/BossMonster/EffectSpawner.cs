@@ -1,12 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Default;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class EffectSpawner
     {

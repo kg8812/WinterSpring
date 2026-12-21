@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using PlayerState;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Stop : BaseState, IAnimate
     {
         public override void OnEnter(Player t)

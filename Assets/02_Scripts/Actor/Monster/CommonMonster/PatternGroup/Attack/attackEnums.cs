@@ -1,8 +1,8 @@
 ﻿using System;
-using Apis;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     [Serializable]
     public struct AttackObjectData

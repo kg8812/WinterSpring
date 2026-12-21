@@ -1,8 +1,15 @@
 
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class HotOrangeTree : Weapon
     {

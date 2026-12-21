@@ -1,4 +1,4 @@
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     주소와 소속 스코프를 한 번에 선언해두는 값. Load 시점에 Scene/Global을 라이브로 뒤지지 않고,

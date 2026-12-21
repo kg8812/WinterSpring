@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Apis
+namespace Apis.Utilities.Units
 {
     public interface IStat
     {

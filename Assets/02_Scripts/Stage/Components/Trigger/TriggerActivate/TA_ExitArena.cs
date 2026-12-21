@@ -1,4 +1,5 @@
-﻿namespace chamwhy.Components
+﻿using Apis.Utilities.Managers;
+namespace Apis.Stages.Components
 {
     public class TA_ExitArena: ITriggerActivate
     {

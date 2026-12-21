@@ -1,13 +1,12 @@
 ﻿using System.Text.RegularExpressions;
-using Apis;
-using chamwhy;
-using chamwhy.Managers;
-using Directing;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.Actors.Players;
+using Apis.Directing;
+using Apis.Save;
+using Apis.UI.Screens;
 
-namespace Managers
+namespace Apis.Utilities.Managers
 {
     public class SlotManager
     {

@@ -1,11 +1,11 @@
-﻿using Directing;
-using UI;
-using Managers;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Cameras;
+using Apis.UI;
+using Apis.Utilities.Managers;
 
-namespace Scenes.Tutorial
+namespace Apis.Stages.Objects
 {
     public class FadePortal: MonoBehaviour
     {

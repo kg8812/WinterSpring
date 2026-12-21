@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.DataType;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace Directing
+namespace Apis.Directing
 {
     public class InGameCutSceneModel : Database
     {

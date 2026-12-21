@@ -1,8 +1,7 @@
 ﻿using TMPro;
-using UISpaces;
 using UnityEngine.UI;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_SideAlert: UI_Main
     {

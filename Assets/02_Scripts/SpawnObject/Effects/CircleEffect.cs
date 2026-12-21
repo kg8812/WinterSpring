@@ -1,16 +1,21 @@
 using UnityEngine;
+using Apis.Utilities;
 
-public class CircleEffect : MonoBehaviour
+namespace Apis.SpawnObjects
 {
-    public CircleAround move;
 
-    public void Init(IMonoBehaviour actor,float radius,float speed)
+    public class CircleEffect : MonoBehaviour
     {
-        move = new(actor, transform, radius, speed);
-    }
+        public CircleAround move;
 
-    private void Update()
-    {
-        move.Update();
+        public void Init(IMonoBehaviour actor,float radius,float speed)
+        {
+            move = new(actor, transform, radius, speed);
+        }
+
+        private void Update()
+        {
+            move.Update();
+        }
     }
 }

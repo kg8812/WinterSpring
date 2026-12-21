@@ -1,8 +1,13 @@
-using Apis;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New CreateObjectUnderPlayer", menuName = "Scriptable/Monster/Attack/CreateObjectUnderPlayer")]
     [System.Serializable]

@@ -2,21 +2,27 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-public class TutorialHpDown : TaskActivation
+namespace Apis.Stages.Components
 {
-    [LabelText("체력조절 %")] public float hpRatio;
-    protected override void Task()
-    {
-        base.Task();
-        HpDown();
-    }
 
-    public void HpDown()
+    public class TutorialHpDown : TaskActivation
     {
-        Player player = GameManager.instance.Player;
-        if (player == null || player.CurHp < player.MaxHp / 100 * hpRatio) return;
+        [LabelText("체력조절 %")] public float hpRatio;
+        protected override void Task()
+        {
+            base.Task();
+            HpDown();
+        }
 
-        player.CurHp = player.MaxHp / 100 * hpRatio;
+        public void HpDown()
+        {
+            Player player = GameManager.instance.Player;
+            if (player == null || player.CurHp < player.MaxHp / 100 * hpRatio) return;
+
+            player.CurHp = player.MaxHp / 100 * hpRatio;
+        }
     }
 }

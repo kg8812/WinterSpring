@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-namespace Scenes.Lobby
+namespace Apis.Scenes
 {
     public class PlayerSpawner: MonoBehaviour
     {

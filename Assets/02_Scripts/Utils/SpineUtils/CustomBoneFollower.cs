@@ -1,13 +1,17 @@
 using Spine.Unity;
 using UnityEngine;
 
-public class CustomBoneFollower : BoneFollower
+namespace Apis.Utilities
 {
-    public Vector3 offset;
-    
-    public new void LateUpdate()
+
+    public class CustomBoneFollower : BoneFollower
     {
-        base.LateUpdate();
-        transform.localPosition += offset;
+        public Vector3 offset;
+    
+        public new void LateUpdate()
+        {
+            base.LateUpdate();
+            transform.localPosition += offset;
+        }
     }
 }

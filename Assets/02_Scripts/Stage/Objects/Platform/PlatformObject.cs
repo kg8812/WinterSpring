@@ -3,22 +3,27 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
 
-public abstract class PlatformObject : MonoBehaviour
+namespace Apis.Stages.Objects
 {
-    public bool applyToOnlyPlayer;
-    [HideIf("applyToOnlyPlayer")]
-    public LayerMask layers;
 
-    protected bool CheckAvailable(GameObject other)
+    public abstract class PlatformObject : MonoBehaviour
     {
-        IPlayer iPlayer = null;
+        public bool applyToOnlyPlayer;
+        [HideIf("applyToOnlyPlayer")]
+        public LayerMask layers;
 
-        if (other.transform.parent != null)
+        protected bool CheckAvailable(GameObject other)
         {
-            iPlayer = other.transform.parent.GetComponent<IPlayer>();
+            IPlayer iPlayer = null;
+
+            if (other.transform.parent != null)
+            {
+                iPlayer = other.transform.parent.GetComponent<IPlayer>();
+            }
+            iPlayer ??= other.GetComponent<IPlayer>();
+            return applyToOnlyPlayer && iPlayer != null || (((1 << other.layer) & layers) != 0);
         }
-        iPlayer ??= other.GetComponent<IPlayer>();
-        return applyToOnlyPlayer && iPlayer != null || (((1 << other.layer) & layers) != 0);
     }
 }

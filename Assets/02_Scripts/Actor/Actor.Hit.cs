@@ -4,82 +4,88 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
 using Sirenix.OdinInspector;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-
-public abstract partial class Actor
+namespace Apis.Actors
 {
-    protected MeshRenderer meshRenderer;
 
-    Tweener blinkTweener;
-    private IEnumerator _blinkCoroutine;
 
-    public virtual bool HitImmune => ImmunityController.IsImmune("HitImmunity");
-
-    public Guid AddHitImmunity()
+    public abstract partial class Actor
     {
-        if (!ImmunityController.Contains("HitImmunity"))
+        protected MeshRenderer meshRenderer;
+
+        Tweener blinkTweener;
+        private IEnumerator _blinkCoroutine;
+
+        public virtual bool HitImmune => ImmunityController.IsImmune("HitImmunity");
+
+        public Guid AddHitImmunity()
         {
-            ImmunityController.MakeNewType("HitImmunity");
+            if (!ImmunityController.Contains("HitImmunity"))
+            {
+                ImmunityController.MakeNewType("HitImmunity");
+            }
+            return ImmunityController.AddCount("HitImmunity");
         }
-        return ImmunityController.AddCount("HitImmunity");
-    }
 
-    public void RemoveHitImmunity(Guid guid)
-    {
-        ImmunityController.MinusCount("HitImmunity",guid);
-    }
-    public void ForceRemoveHitImmunity()
-    {
-        ImmunityController.MakeCountToZero("HitImmunity");
-    }
-    /* 피격시 깜빡임 함수 
-    Skeleton을 Child로 가진 액터만 사용 가능
-    Skeleton의 meterial shader를 skeleton fill 모드로 설정해야 사용 가능 */
-    public void InvokeBlink()
-    {
-        // blinkTweener?.Kill();
-        // if(_blinkCoroutine != null) { StopCoroutine(_blinkCoroutine); }
-        // _blinkCoroutine = Blink();
-        //
-        // if(gameObject.activeSelf)
-        //     StartCoroutine(_blinkCoroutine);
-    }
+        public void RemoveHitImmunity(Guid guid)
+        {
+            ImmunityController.MinusCount("HitImmunity",guid);
+        }
+        public void ForceRemoveHitImmunity()
+        {
+            ImmunityController.MakeCountToZero("HitImmunity");
+        }
+        /* 피격시 깜빡임 함수 
+        Skeleton을 Child로 가진 액터만 사용 가능
+        Skeleton의 meterial shader를 skeleton fill 모드로 설정해야 사용 가능 */
+        public void InvokeBlink()
+        {
+            // blinkTweener?.Kill();
+            // if(_blinkCoroutine != null) { StopCoroutine(_blinkCoroutine); }
+            // _blinkCoroutine = Blink();
+            //
+            // if(gameObject.activeSelf)
+            //     StartCoroutine(_blinkCoroutine);
+        }
 
-    //IEnumerator Blink()
-    //{
-        // if (meshRenderer == null) yield break;
-        //
-        // MaterialPropertyBlock mpblock = new MaterialPropertyBlock();
-        // mpblock.SetFloat("_FillPhase", 0);
-        //
-        // 빙결 PropertyBlock와 겹쳐서 주석처리했습니다.
+        //IEnumerator Blink()
+        //{
+            // if (meshRenderer == null) yield break;
+            //
+            // MaterialPropertyBlock mpblock = new MaterialPropertyBlock();
+            // mpblock.SetFloat("_FillPhase", 0);
+            //
+            // 빙결 PropertyBlock와 겹쳐서 주석처리했습니다.
         
-        // meshRenderer.SetPropertyBlock(mpblock);
-        // blinkTweener = DOTween.To(()=>0, x=> { mpblock.SetFloat("_FillPhase", x); meshRenderer.SetPropertyBlock(mpblock); }, 0.8f, blinkFrequency/2f)
-        //                 .SetLoops((int)Mathf.Round(blinkTime/blinkFrequency) * 2, LoopType.Yoyo);
-        //yield return new WaitForSeconds(blinkTime);
-        //?.Kill();
-    //}
+            // meshRenderer.SetPropertyBlock(mpblock);
+            // blinkTweener = DOTween.To(()=>0, x=> { mpblock.SetFloat("_FillPhase", x); meshRenderer.SetPropertyBlock(mpblock); }, 0.8f, blinkFrequency/2f)
+            //                 .SetLoops((int)Mathf.Round(blinkTime/blinkFrequency) * 2, LoopType.Yoyo);
+            //yield return new WaitForSeconds(blinkTime);
+            //?.Kill();
+        //}
 
-    protected Coroutine KnockBackCoroutine;
+        protected Coroutine KnockBackCoroutine;
 
-    private UnityEvent _onHide;
-    private UnityEvent _onAppear;
+        private UnityEvent _onHide;
+        private UnityEvent _onAppear;
     
-    public UnityEvent OnHide => _onHide ??= new();
-    public UnityEvent OnAppear => _onAppear ??= new();
-    public void Hide()
-    {
-        if(!meshRenderer.enabled) return;
-        meshRenderer.enabled = false;
+        public UnityEvent OnHide => _onHide ??= new();
+        public UnityEvent OnAppear => _onAppear ??= new();
+        public void Hide()
+        {
+            if(!meshRenderer.enabled) return;
+            meshRenderer.enabled = false;
         
-        OnHide.Invoke();
-    }
+            OnHide.Invoke();
+        }
 
-    public void Appear()
-    {
-        if(meshRenderer.enabled) return;
-        meshRenderer.enabled = true;
-        OnAppear.Invoke();
+        public void Appear()
+        {
+            if(meshRenderer.enabled) return;
+            meshRenderer.enabled = true;
+            OnAppear.Invoke();
+        }
     }
 }

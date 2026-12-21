@@ -1,29 +1,32 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy.UI;
 using UnityEngine;
 using UnityEngine.Events;
 
-[RequireComponent(typeof(UIAsset_Toggle))]
-public class UIAsset_ToggleEventTool : MonoBehaviour
+namespace Apis.UI.Elements
 {
-    private UIAsset_Toggle _assetToggle;
 
-    UIAsset_Toggle AssetToggle => _assetToggle ??= GetComponent<UIAsset_Toggle>();
-
-    public UnityEvent OnSelected;
-    public UnityEvent OnDeselected;
-
-    private void Awake()
+    [RequireComponent(typeof(UIAsset_Toggle))]
+    public class UIAsset_ToggleEventTool : MonoBehaviour
     {
-        AssetToggle.OnValueChanged.AddListener(x =>
+        private UIAsset_Toggle _assetToggle;
+
+        UIAsset_Toggle AssetToggle => _assetToggle ??= GetComponent<UIAsset_Toggle>();
+
+        public UnityEvent OnSelected;
+        public UnityEvent OnDeselected;
+
+        private void Awake()
         {
-            if(x) OnSelected.Invoke();
-            else
+            AssetToggle.OnValueChanged.AddListener(x =>
             {
-                OnDeselected.Invoke();
-            }
-        });
+                if(x) OnSelected.Invoke();
+                else
+                {
+                    OnDeselected.Invoke();
+                }
+            });
+        }
     }
 }

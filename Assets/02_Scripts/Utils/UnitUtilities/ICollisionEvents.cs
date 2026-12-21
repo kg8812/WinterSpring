@@ -2,8 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface ICollisionEvents
+namespace Apis.Utilities.Units
 {
-    public void OnCollide(GameObject other);
-    public void OnCollideExit(GameObject other);
+
+    public interface ICollisionEvents
+    {
+        public void OnCollide(GameObject other);
+        public void OnCollideExit(GameObject other);
+    }
 }

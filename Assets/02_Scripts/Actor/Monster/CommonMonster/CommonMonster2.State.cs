@@ -1,8 +1,13 @@
 ﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public enum MonsterState
     {

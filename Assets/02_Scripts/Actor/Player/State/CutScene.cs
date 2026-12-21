@@ -1,8 +1,11 @@
 using System;
-using Directing;
 using UnityEngine;
+using Apis.Directing;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState
+namespace Apis.Actors.Players.States
 {
     public class CutScene : EventState, IAnimate
     {

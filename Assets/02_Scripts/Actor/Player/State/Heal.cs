@@ -1,7 +1,10 @@
 using DG.Tweening;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Heal : EventState, IAnimate, IInterruptable
     {
         public override EPlayerState NextState { get => EPlayerState.HealEnd; set {} }

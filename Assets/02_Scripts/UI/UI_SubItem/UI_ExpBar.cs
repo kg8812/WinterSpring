@@ -1,34 +1,37 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using chamwhy.DataType;
-using Default;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-public class UI_ExpBar : UI_Base
+namespace Apis.UI.SubItems
 {
-    public Image expBar;
-    public TextMeshProUGUI levelText;
 
-    public override void Init()
+    public class UI_ExpBar : UI_Base
     {
-        base.Init();
-        GameManager.instance.levelChange += SetLevelText;
-        GameManager.instance.expChange += SetExpBar;
-        SetExpBar(0);
-        SetLevelText(1);
-    }
+        public Image expBar;
+        public TextMeshProUGUI levelText;
 
-    void SetExpBar(int exp)
-    {
-        int maxExp = LevelDatabase.GetLevelData(GameManager.instance.Level).exp;
-        expBar.fillAmount = exp / (float)maxExp;
-    }
+        public override void Init()
+        {
+            base.Init();
+            GameManager.instance.levelChange += SetLevelText;
+            GameManager.instance.expChange += SetExpBar;
+            SetExpBar(0);
+            SetLevelText(1);
+        }
 
-    void SetLevelText(int level)
-    {
-        levelText.text = level.ToString();
+        void SetExpBar(int exp)
+        {
+            int maxExp = LevelDatabase.GetLevelData(GameManager.instance.Level).exp;
+            expBar.fillAmount = exp / (float)maxExp;
+        }
+
+        void SetLevelText(int level)
+        {
+            levelText.text = level.ToString();
+        }
     }
 }

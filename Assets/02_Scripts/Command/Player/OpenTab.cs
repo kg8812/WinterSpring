@@ -1,18 +1,21 @@
-using Command;
-using chamwhy;
-using GameStateSpace;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-[CreateAssetMenu(fileName = "Tab", menuName = "ActorCommand/Player/Tab")]
-public class OpenTab : PlayerCommand
+namespace Apis.Commands
 {
-    protected override void Invoke(Player go)
-    {
-        GameManager.UI.CreateUI("UI_TabMenu", UIType.Scene);
-    }
 
-    public override bool InvokeCondition(Player go)
+    [CreateAssetMenu(fileName = "Tab", menuName = "ActorCommand/Player/Tab")]
+    public class OpenTab : PlayerCommand
     {
-        return true;
+        protected override void Invoke(Player go)
+        {
+            GameManager.UI.CreateUI("UI_TabMenu", UIType.Scene);
+        }
+
+        public override bool InvokeCondition(Player go)
+        {
+            return true;
+        }
     }
 }

@@ -1,29 +1,36 @@
 using System;
-using Apis;
-using Default;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors.Players;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class BuffObject : MonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
 
-    public int buffGroupIndex;
-
-    public Func<bool> InteractCheckEvent { get; set; }
-
-    public void OnInteract()
+    public class BuffObject : MonoBehaviour,IOnInteract
     {
-        if (BuffDatabase.DataLoad.TryGetBuffList(buffGroupIndex, out var datas))
+
+        public int buffGroupIndex;
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        public void OnInteract()
         {
-            datas = Utils.GetChanceList(datas);
-
-            int rand = Random.Range(0, datas.Count);
-
-            if (BuffDatabase.DataLoad.TryGetBuff(datas[rand].buffIndex, out var buff))
+            if (BuffDatabase.DataLoad.TryGetBuffList(buffGroupIndex, out var datas))
             {
-                SubBuff sub = SubBuffResources.Get(buff);
-                GameManager.instance.Player.AddSubBuff(GameManager.instance.Player,buff,sub);
-                Destroy(gameObject);
+                datas = Utils.GetChanceList(datas);
+
+                int rand = Random.Range(0, datas.Count);
+
+                if (BuffDatabase.DataLoad.TryGetBuff(datas[rand].buffIndex, out var buff))
+                {
+                    SubBuff sub = SubBuffResources.Get(buff);
+                    GameManager.instance.Player.AddSubBuff(GameManager.instance.Player,buff,sub);
+                    Destroy(gameObject);
+                }
             }
         }
     }

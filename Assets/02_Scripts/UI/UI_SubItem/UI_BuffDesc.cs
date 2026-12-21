@@ -1,10 +1,9 @@
-using Default;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_BuffDesc : UI_Base
     {

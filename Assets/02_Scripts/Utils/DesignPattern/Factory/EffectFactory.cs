@@ -1,26 +1,29 @@
-using Apis;
-using Default;
 using Unity.Mathematics;
 using UnityEngine;
+using Apis.Utilities.AssetLoading;
 
-public class EffectFactory : IObjectFactory
+namespace Apis.Utilities.DesignPatterns
 {
-    public override GameObject Get(string addressName, Vector2? pos = null)
+
+    public class EffectFactory : IObjectFactory
     {
-        GameObject obj = Pool.Get(addressName,pos);
-        if (obj == null) return null;
-
-        obj.transform.rotation = quaternion.identity;
-        obj.GetOrAddComponent<ParticleDestroyer>();
-        Utils.ActionAfterFrame(() =>
+        public override GameObject Get(string addressName, Vector2? pos = null)
         {
-            if (obj.TryGetComponent(out ParticleSystem effect))
-            {
-                effect.Simulate(0, true, true);
-                effect.Play();
-            }
-        });
+            GameObject obj = Pool.Get(addressName,pos);
+            if (obj == null) return null;
 
-        return obj;
+            obj.transform.rotation = quaternion.identity;
+            obj.GetOrAddComponent<ParticleDestroyer>();
+            Utils.ActionAfterFrame(() =>
+            {
+                if (obj.TryGetComponent(out ParticleSystem effect))
+                {
+                    effect.Simulate(0, true, true);
+                    effect.Play();
+                }
+            });
+
+            return obj;
+        }
     }
 }

@@ -1,12 +1,11 @@
 using System;
-using chamwhy;
-using NewNewInvenSpace;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players.States;
+using Apis.Items.Inventories;
 
 
-namespace Apis
+namespace Apis.Items.AttackItems
 {
     public static class AttackItemManager
     {

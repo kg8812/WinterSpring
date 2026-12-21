@@ -1,25 +1,30 @@
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-public class PlayerFollower: MonoBehaviour
+namespace Apis.Actors.Players
 {
-    private Player _player;
-    private Transform thisTrans;
-    private void Awake()
-    {
-        thisTrans = transform;
-        DontDestroyOnLoad(gameObject);
-        GameManager.instance.playerRegistered.AddListener(player =>
-        {
-            _player = player;
-        });
-    }
 
-    private void LateUpdate()
+    public class PlayerFollower: MonoBehaviour
     {
-        if (_player != null)
+        private Player _player;
+        private Transform thisTrans;
+        private void Awake()
         {
-            thisTrans.position = _player.Position;
+            thisTrans = transform;
+            DontDestroyOnLoad(gameObject);
+            GameManager.instance.playerRegistered.AddListener(player =>
+            {
+                _player = player;
+            });
         }
+
+        private void LateUpdate()
+        {
+            if (_player != null)
+            {
+                thisTrans.position = _player.Position;
+            }
         
+        }
     }
 }

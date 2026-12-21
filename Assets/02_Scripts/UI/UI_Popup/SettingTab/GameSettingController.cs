@@ -1,8 +1,8 @@
-﻿using chamwhy.UI;
-using Save.Schema;
-using UnityEngine.UI;
+﻿using UnityEngine.UI;
+using Apis.Save;
+using Apis.UI.Elements;
 
-namespace chamwhy
+namespace Apis.UI.Popups
 {
     public class GameSettingController : UISetting_Content
     {

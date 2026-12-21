@@ -1,4 +1,4 @@
-﻿namespace _02_Scripts.Utils.Interface
+﻿namespace Apis.Utilities
 {
     public interface IHasFlavorText
     {

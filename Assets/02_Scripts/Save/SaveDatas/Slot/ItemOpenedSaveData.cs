@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using Save.Schema;
 using UnityEngine;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class ItemOpenedSaveData : ISaveData
     {

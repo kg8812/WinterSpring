@@ -1,7 +1,12 @@
 using UnityEngine;
+using Apis.Utilities.DesignPatterns;
 
-public class LobbyManager : Singleton<LobbyManager>
+namespace Apis.Utilities.Managers
 {
-    public Transform[] spawnPos;
 
+    public class LobbyManager : Singleton<LobbyManager>
+    {
+        public Transform[] spawnPos;
+
+    }
 }

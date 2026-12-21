@@ -1,15 +1,17 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using DG.Tweening;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Events;
 using Object = UnityEngine.Object;
+using Apis.Sounds;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
 
-namespace Default
+namespace Apis.Utilities.Managers
 {
     public class SoundManager
     {

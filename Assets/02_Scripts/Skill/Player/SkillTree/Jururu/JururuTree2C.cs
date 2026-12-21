@@ -1,6 +1,7 @@
-﻿using chamwhy;
+﻿using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class JururuTree2C : SkillTree
     {

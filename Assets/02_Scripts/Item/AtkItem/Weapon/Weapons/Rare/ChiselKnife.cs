@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class ChiselKnife : ProjectileWeapon
     {

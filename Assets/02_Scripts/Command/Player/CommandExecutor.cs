@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Utilities;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Executor", menuName = "ActorCommand/Executor", order = 0)]
     public class CommandExecutor : ScriptableObject

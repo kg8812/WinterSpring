@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Utilities.Units
 {
     public interface IStatCalculator
     {

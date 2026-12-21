@@ -1,14 +1,18 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Items;
+using Apis.Items.AttackItems;
+using Apis.Utilities;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Skills
 {
     public abstract class ActiveSkill : Skill
     {

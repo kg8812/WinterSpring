@@ -1,6 +1,7 @@
-using Apis;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [System.Serializable]
     public class WeaponDataType

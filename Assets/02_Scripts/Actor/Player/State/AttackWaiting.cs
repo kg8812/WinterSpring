@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class AttackWaiting : BaseAttackWaiting, IInterruptable, IAnimate
     {
 

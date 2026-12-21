@@ -1,20 +1,24 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy.Components;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Utilities.Managers;
 
-public class SceneMusicFadeArea : MonoBehaviour
+namespace Apis.Sounds
 {
-    public int number;
-    public float fadeTime;
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public class SceneMusicFadeArea : MonoBehaviour
     {
-        if (other.CompareTag("Player"))
+        public int number;
+        public float fadeTime;
+
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            GameManager.Sound.SwapSceneBGMWithIndex(number,fadeTime);
+            if (other.CompareTag("Player"))
+            {
+                GameManager.Sound.SwapSceneBGMWithIndex(number,fadeTime);
+            }
         }
     }
 }

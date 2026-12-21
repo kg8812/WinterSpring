@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
-using chamwhy.Components;
-using Directing;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Directing;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     public class TA_PlayInGameCutScene: ITriggerActivate
     {

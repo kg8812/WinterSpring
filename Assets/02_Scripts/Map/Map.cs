@@ -3,8 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public partial class Map: SingletonPersistent<Map>
     {

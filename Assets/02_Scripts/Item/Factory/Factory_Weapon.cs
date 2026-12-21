@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Apis.Items.AttackItems.Weapons;
 
-namespace Apis
+namespace Apis.Items
 {
     public class Factory_Weapon : ItemFactory<Weapon>
     {

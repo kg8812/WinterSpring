@@ -1,8 +1,12 @@
-using chamwhy;
-using chamwhy.DataType;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class GuardianSpearEffect : Projectile
     {

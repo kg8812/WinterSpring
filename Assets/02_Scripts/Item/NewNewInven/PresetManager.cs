@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using Apis;
-using chamwhy;
-using chamwhy.Managers;
 using Cinemachine;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
+using Apis.Utilities;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     public class PresetManager
     {

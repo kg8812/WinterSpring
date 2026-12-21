@@ -1,12 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
-using Default;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-public class UI_TestScene : UI_Scene
+namespace Apis.UI.Screens
 {
-    public void MoveToScene(string sceneName)
+
+    public class UI_TestScene : UI_Scene
     {
-        GameManager.Scene.SceneLoad(sceneName);
+        public void MoveToScene(string sceneName)
+        {
+            GameManager.Scene.SceneLoad(sceneName);
+        }
     }
 }

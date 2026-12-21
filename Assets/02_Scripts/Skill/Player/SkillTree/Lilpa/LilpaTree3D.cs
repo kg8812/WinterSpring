@@ -1,7 +1,9 @@
-﻿using chamwhy.DataType;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree3D : SkillTree
     {

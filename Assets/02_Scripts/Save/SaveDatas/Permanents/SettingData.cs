@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-using Default;
-using GameStateSpace;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using Apis.Actors.Players;
+using Apis.Inputs;
+using Apis.Skills;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class SettingData : ISaveData
     {

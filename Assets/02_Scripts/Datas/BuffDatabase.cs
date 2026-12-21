@@ -1,8 +1,10 @@
-using chamwhy.DataType;
 using System.Collections.Generic;
 using System.Linq;
+using Apis.Buffs;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Data
 {
     public class BuffDatabase : Database
     {
@@ -71,18 +73,18 @@ namespace Apis
         }
         public override void ProcessDataLoad()
         {
-            buffDict = GameManager.Data.GetDataTable<BuffDataType>(chamwhy.DataTableType.Buff).ToDictionary(
+            buffDict = GameManager.Data.GetDataTable<BuffDataType>(DataTableType.Buff).ToDictionary(
                 x => int.Parse(x.Key), x =>
                 {
                     x.Value.index = int.Parse(x.Key);
                     return x.Value;
                 });
-            subBuffDict = GameManager.Data.GetDataTable<SubBuffOptionDataType>(chamwhy.DataTableType.SubBuffOption)
+            subBuffDict = GameManager.Data.GetDataTable<SubBuffOptionDataType>(DataTableType.SubBuffOption)
                 .ToDictionary(
                     x => int.Parse(x.Key), x => x.Value);
 
             {
-                var dict = GameManager.Data.GetDataTable<BuffGroupDataType>(chamwhy.DataTableType.BuffGroup);
+                var dict = GameManager.Data.GetDataTable<BuffGroupDataType>(DataTableType.BuffGroup);
                 buffGroupDict = dict.GroupBy(kv => kv.Value.buffGroup, kv => kv.Value)
                     .ToDictionary(kv => kv.Key, kv => kv.ToList());
                 buffGroupDataDict = dict.GroupBy(kv => kv.Value.buffGroup)
@@ -90,7 +92,7 @@ namespace Apis
             }
 
             {
-                var dict = GameManager.Data.GetDataTable<SubBuffTypeDataType>(chamwhy.DataTableType.SubBuffType);
+                var dict = GameManager.Data.GetDataTable<SubBuffTypeDataType>(DataTableType.SubBuffType);
 
                 subBuffTypeDict = dict.ToDictionary(x => x.Value.typeName, x => int.Parse(x.Key));
                 subBuffTypeDict2 = dict.ToDictionary(x => int.Parse(x.Key), x => x.Value.typeName);

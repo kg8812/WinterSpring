@@ -1,13 +1,11 @@
-﻿using chamwhy;
-using chamwhy.Managers;
-using NewNewInvenSpace;
-using PlayerState;
-using Save.Schema;
-using UI;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
+using Apis.Items.Inventories;
+using Apis.Stages.ItemDrops;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems
 {
     public class ActiveSkill_PickUp : DropItem
     {
@@ -41,7 +39,7 @@ namespace Apis
             // DataAccess.Codex.UnLock(CodexData.CodexType.Item,item.Index);
             OnCollect.Invoke(this);
             GameManager.Item.ActiveSkillPickUp.Return(this);
-            GameManager.UI.CreateUI("UI_ItemPopup", chamwhy.UIType.Main).GetComponent<UI_ItemPopUp>().Init(item);
+            GameManager.UI.CreateUI("UI_ItemPopup", UIType.Main).GetComponent<UI_ItemPopUp>().Init(item);
         }       
 
         public void CreateNew(int skillItem)

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public abstract class MonsterMovementStrategy: ScriptableObject
     {

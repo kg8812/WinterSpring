@@ -1,4 +1,4 @@
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class PriestWand : Wand
     {

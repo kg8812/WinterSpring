@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using EventData;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class BaseHitState : EventState
     {
         public override EPlayerState NextState { get{ return EPlayerState.Idle; } set{} }

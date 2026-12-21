@@ -1,7 +1,11 @@
-using chamwhy;
 using UnityEngine;
+using Apis.SpawnObjects;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public class IneFeather : Projectile
     {

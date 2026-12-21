@@ -1,9 +1,13 @@
-﻿using chamwhy;
-using chamwhy.DataType;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class Jingburger2E : SkillTree
     {

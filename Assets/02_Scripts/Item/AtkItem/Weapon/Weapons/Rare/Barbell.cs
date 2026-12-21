@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class Barbell : Weapon
     {

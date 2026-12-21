@@ -1,53 +1,57 @@
 using System.Collections.Generic;
-using chamwhy;
 using UnityEngine;
+using Apis.Utilities;
 
-public class ItemStorage
+namespace Apis.Items
 {
-    private HashSet<Item> storage = new();
-    private readonly GameObject parent;
 
-    public ItemStorage(string name)
+    public class ItemStorage
     {
-        parent = new GameObject(name);
-        Object.DontDestroyOnLoad(parent);
-    }
-    public void Store(Item item)
-    {
-        if (storage.Add(item))
+        private HashSet<Item> storage = new();
+        private readonly GameObject parent;
+
+        public ItemStorage(string name)
         {
-            item.transform.SetParent(parent.transform);
+            parent = new GameObject(name);
+            Object.DontDestroyOnLoad(parent);
         }
-    }
+        public void Store(Item item)
+        {
+            if (storage.Add(item))
+            {
+                item.transform.SetParent(parent.transform);
+            }
+        }
 
-    public Item Get(Item item)
-    {
-        return Get<Item>(item);
-    }
+        public Item Get(Item item)
+        {
+            return Get<Item>(item);
+        }
     
-    public T Get<T>(T item) where T : Item
-    {
-        if (storage.Remove(item))
+        public T Get<T>(T item) where T : Item
         {
-            return item;
+            if (storage.Remove(item))
+            {
+                return item;
+            }
+            return null;
         }
-        return null;
-    }
 
-    public void HardReset()
-    {
-        foreach (var st in storage)
+        public void HardReset()
         {
-            st.Return();
+            foreach (var st in storage)
+            {
+                st.Return();
+            }
+            storage.Clear();
         }
-        storage.Clear();
-    }
 
-    public void Print()
-    {
-        foreach (var item in storage)
+        public void Print()
         {
-            Debug.Log($"{parent.name}-{StrUtil.GetEquipmentName(item.ItemId)}");
+            foreach (var item in storage)
+            {
+                Debug.Log($"{parent.name}-{StrUtil.GetEquipmentName(item.ItemId)}");
+            }
         }
     }
 }

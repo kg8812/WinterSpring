@@ -1,15 +1,22 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.Managers;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.Data;
+using Apis.Items.AttackItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills
 {
     public abstract partial class Skill : SerializedScriptableObject , IAttackItemStat
     {

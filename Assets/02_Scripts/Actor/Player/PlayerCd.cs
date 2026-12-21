@@ -3,151 +3,156 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities.Managers;
 
-public enum EPlayerCd
+namespace Apis.Actors.Players
 {
-    Dash,
-    Jump,
-    AirAttack,
-    Skill,
-    DashToAttack,
-    DashToJump,
-    JumpToAttack,
-    AttackComboDelay,
-    AttackAfterDelay,
-}
 
-public class PlayerCd
-{
-    private Player _player;
-    private readonly Dictionary<EPlayerCd, Coroutine> CdCoroutineDict;
-    private readonly Dictionary<EPlayerCd, bool> CdDict;
-    private readonly Dictionary<EPlayerCd, UnityAction> CdEventDict;
-    private readonly bool[] AirAttackCd;
-    public PlayerCd(Player player)
+    public enum EPlayerCd
     {
-        _player = player;
-        CdCoroutineDict = new();
-        CdDict = new();
-        CdEventDict = new();
-        AirAttackCd = new bool[4];
-        Init();
-    } 
+        Dash,
+        Jump,
+        AirAttack,
+        Skill,
+        DashToAttack,
+        DashToJump,
+        JumpToAttack,
+        AttackComboDelay,
+        AttackAfterDelay,
+    }
 
-    public void StartCd(EPlayerCd state, float time = -1)
+    public class PlayerCd
     {
-        var cd = CdCoroutineDict[state];
-
-        if(cd != null)
-            GameManager.instance.StopCoroutineWrapper(cd);
-
-        // 음수 time이면 StopCD 호출 전까지 계속 false
-        if(time < 0)
+        private Player _player;
+        private readonly Dictionary<EPlayerCd, Coroutine> CdCoroutineDict;
+        private readonly Dictionary<EPlayerCd, bool> CdDict;
+        private readonly Dictionary<EPlayerCd, UnityAction> CdEventDict;
+        private readonly bool[] AirAttackCd;
+        public PlayerCd(Player player)
         {
-            CdDict[state] = false;  
-            return;
+            _player = player;
+            CdCoroutineDict = new();
+            CdDict = new();
+            CdEventDict = new();
+            AirAttackCd = new bool[4];
+            Init();
+        } 
+
+        public void StartCd(EPlayerCd state, float time = -1)
+        {
+            var cd = CdCoroutineDict[state];
+
+            if(cd != null)
+                GameManager.instance.StopCoroutineWrapper(cd);
+
+            // 음수 time이면 StopCD 호출 전까지 계속 false
+            if(time < 0)
+            {
+                CdDict[state] = false;  
+                return;
+            }
+
+
+            IEnumerator cdCoroutine()
+            {
+                CdDict[state] = false;
+                yield return new WaitForSeconds(time);
+                CdDict[state] = true;
+                CdCoroutineDict[state] = null;
+                if(CdEventDict.TryGetValue(state, out var onFinish)){
+                    onFinish.Invoke();
+                    CdEventDict.Remove(state);
+                }
+            }
+
+            CdCoroutineDict[state] = GameManager.instance.StartCoroutineWrapper(cdCoroutine());
         }
 
-
-        IEnumerator cdCoroutine()
+        public void StartCd(EPlayerCd state, UnityAction onFinish, float time = -1)
         {
-            CdDict[state] = false;
-            yield return new WaitForSeconds(time);
-            CdDict[state] = true;
+            StartCd(state, time);
+
+            if(!CdEventDict.TryGetValue(state, out var events))
+                CdEventDict.Add(state, onFinish);
+            else
+                CdEventDict[state] += onFinish;
+        }
+
+        public void Init()
+        {
+            CdCoroutineDict.Clear();
+            foreach (EPlayerCd cd in Enum.GetValues(typeof(EPlayerCd)))
+            {
+                CdCoroutineDict.Add(cd,  null);
+                CdDict.Add(cd, true);
+            }
+            for(int i = 0; i < AirAttackCd.Length; i++)
+            {
+                AirAttackCd[i] = false;
+            }
+        }
+
+        public void StopCd(EPlayerCd state)
+        {
+            if(CdDict[state]) return;
+
+            if(CdCoroutineDict[state] != null)
+                GameManager.instance.StopCoroutine(CdCoroutineDict[state]);
+
             CdCoroutineDict[state] = null;
+            CdDict[state] = true;
+            if(CdEventDict.ContainsKey(state)){
+                CdEventDict.Remove(state);
+            }
+        }
+
+        public void CompleteCd(EPlayerCd state)
+        {
+            if(CdDict[state]) return;
+
+            if(CdCoroutineDict[state] != null)
+                GameManager.instance.StopCoroutine(CdCoroutineDict[state]);
+
+            CdCoroutineDict[state] = null;
+            CdDict[state] = true;
+
             if(CdEventDict.TryGetValue(state, out var onFinish)){
                 onFinish.Invoke();
                 CdEventDict.Remove(state);
             }
         }
 
-        CdCoroutineDict[state] = GameManager.instance.StartCoroutineWrapper(cdCoroutine());
-    }
+        public bool GetCd(EPlayerCd state) => CdDict[state];
 
-    public void StartCd(EPlayerCd state, UnityAction onFinish, float time = -1)
-    {
-        StartCd(state, time);
-
-        if(!CdEventDict.TryGetValue(state, out var events))
-            CdEventDict.Add(state, onFinish);
-        else
-            CdEventDict[state] += onFinish;
-    }
-
-    public void Init()
-    {
-        CdCoroutineDict.Clear();
-        foreach (EPlayerCd cd in Enum.GetValues(typeof(EPlayerCd)))
+        /* 공중 공격 쿨다운용 */
+        #region AirAttackCd
+        public void SetAirAttackCd(int index, bool isCd)
         {
-            CdCoroutineDict.Add(cd,  null);
-            CdDict.Add(cd, true);
+            if(index > 3) return;
+
+            AirAttackCd[index] = isCd;
         }
-        for(int i = 0; i < AirAttackCd.Length; i++)
+
+        public void ResetAirAttackCd()
         {
-            AirAttackCd[i] = false;
+            for(int i = 0; i < AirAttackCd.Length; i++)
+            {
+                AirAttackCd[i] = false;
+            }
         }
-    }
 
-    public void StopCd(EPlayerCd state)
-    {
-        if(CdDict[state]) return;
-
-        if(CdCoroutineDict[state] != null)
-            GameManager.instance.StopCoroutine(CdCoroutineDict[state]);
-
-        CdCoroutineDict[state] = null;
-        CdDict[state] = true;
-        if(CdEventDict.ContainsKey(state)){
-            CdEventDict.Remove(state);
-        }
-    }
-
-    public void CompleteCd(EPlayerCd state)
-    {
-        if(CdDict[state]) return;
-
-        if(CdCoroutineDict[state] != null)
-            GameManager.instance.StopCoroutine(CdCoroutineDict[state]);
-
-        CdCoroutineDict[state] = null;
-        CdDict[state] = true;
-
-        if(CdEventDict.TryGetValue(state, out var onFinish)){
-            onFinish.Invoke();
-            CdEventDict.Remove(state);
-        }
-    }
-
-    public bool GetCd(EPlayerCd state) => CdDict[state];
-
-    /* 공중 공격 쿨다운용 */
-    #region AirAttackCd
-    public void SetAirAttackCd(int index, bool isCd)
-    {
-        if(index > 3) return;
-
-        AirAttackCd[index] = isCd;
-    }
-
-    public void ResetAirAttackCd()
-    {
-        for(int i = 0; i < AirAttackCd.Length; i++)
+        public bool GetAirAttackCd(int index)
         {
-            AirAttackCd[i] = false;
+            if(!_player.onAir) return true;
+
+            // 콤보가 남았는지는 실제 재생과 같은 최대 타수로 판단 (공격 모션 표 + 무기 타수)
+            return _player.AttackMotion.HasNextAirHit() && !AirAttackCd[index];
         }
-    }
 
-    public bool GetAirAttackCd(int index)
-    {
-        if(!_player.onAir) return true;
-
-        // 콤보가 남았는지는 실제 재생과 같은 최대 타수로 판단 (공격 모션 표 + 무기 타수)
-        return _player.AttackMotion.HasNextAirHit() && !AirAttackCd[index];
+        public bool HasAirAttackCd(int index)
+        {
+            return AirAttackCd[index];
+        }
+        #endregion
     }
-
-    public bool HasAirAttackCd(int index)
-    {
-        return AirAttackCd[index];
-    }
-    #endregion
 }

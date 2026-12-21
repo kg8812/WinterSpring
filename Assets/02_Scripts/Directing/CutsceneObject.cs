@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy.Components;
 using Cinemachine;
-using Managers;
 using UnityEngine;
 using UnityEngine.Playables;
+using Apis.Cameras;
+using Apis.Stages.Components;
 
-namespace Directing {
+namespace Apis.Directing {
     [RequireComponent(typeof(PlayableDirector))]
     public class CutsceneObject : MonoBehaviour
     {

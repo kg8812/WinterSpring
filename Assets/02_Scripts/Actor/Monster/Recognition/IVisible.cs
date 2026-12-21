@@ -1,4 +1,4 @@
-﻿namespace chamwhy
+﻿namespace Apis.Actors.Monsters
 {
     public interface IVisible
     {

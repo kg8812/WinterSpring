@@ -1,7 +1,8 @@
-using chamwhy;
 using Sirenix.OdinInspector;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class HolyArea : AttackObject
     {

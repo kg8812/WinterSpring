@@ -1,10 +1,14 @@
 using System;
-using chamwhy;
-using NewNewInvenSpace;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "JururuActive", menuName = "Scriptable/Skill/JururuActive")]
     public class JururuActiveSkill : PlayerActiveSkill , IPresetOwner

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities.DesignPatterns;
 
-namespace Apis
+namespace Apis.Items
 {
     public abstract class ItemFactory<T> where T : Component
     {

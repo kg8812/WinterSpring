@@ -1,31 +1,36 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using chamwhy;
-using chamwhy.Components;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Stages.Components;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-public class TA_MonsterLab : ITriggerActivate
+namespace Apis.Stages.Objects
 {
-    private readonly Trigger trigger;
-    readonly List<int> spawnInfos;
-    private readonly string effectAddress;
-    public TA_MonsterLab(Trigger trigger,List<int> spawnInfos,string effectAddress)
+
+    public class TA_MonsterLab : ITriggerActivate
     {
-        this.spawnInfos = spawnInfos;
-        this.trigger = trigger;
-        this.effectAddress = effectAddress;
-    }
-    public void Activate()
-    {
-        if (!string.IsNullOrEmpty(effectAddress))
+        private readonly Trigger trigger;
+        readonly List<int> spawnInfos;
+        private readonly string effectAddress;
+        public TA_MonsterLab(Trigger trigger,List<int> spawnInfos,string effectAddress)
         {
-            GameManager.Factory.Get(FactoryManager.FactoryType.Effect, effectAddress, trigger.transform.position);
+            this.spawnInfos = spawnInfos;
+            this.trigger = trigger;
+            this.effectAddress = effectAddress;
         }
-        spawnInfos.ForEach(x =>
+        public void Activate()
         {
-            var monster = GameManager.Factory.Get<Monster>(FactoryManager.FactoryType.Monster, x.ToString(), trigger.transform.position);
-            monster.MoveToFloor();
-        });
+            if (!string.IsNullOrEmpty(effectAddress))
+            {
+                GameManager.Factory.Get(FactoryManager.FactoryType.Effect, effectAddress, trigger.transform.position);
+            }
+            spawnInfos.ForEach(x =>
+            {
+                var monster = GameManager.Factory.Get<Monster>(FactoryManager.FactoryType.Monster, x.ToString(), trigger.transform.position);
+                monster.MoveToFloor();
+            });
+        }
     }
 }

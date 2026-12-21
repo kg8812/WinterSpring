@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     [System.Serializable]
     public class UnityAnimationEvent : UnityEvent<string>

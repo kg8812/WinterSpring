@@ -1,37 +1,47 @@
-using Apis;
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
+using Apis.Actors.Players;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-public class HotOrange : CollideItem
+namespace Apis.Stages.ItemDrops
 {
-    [LabelText("지속시간")] public float duration;
-    [LabelText("방어력 증가량")]public float amount;
-    [LabelText("버프 최대스택")] public int maxStack;
-    [LabelText("잔재 획득량")] public int goldAmount;
 
-    private Buff buff;
+    public class HotOrange : CollideItem
+    {
+        [LabelText("지속시간")] public float duration;
+        [LabelText("방어력 증가량")]public float amount;
+        [LabelText("버프 최대스택")] public int maxStack;
+        [LabelText("잔재 획득량")] public int goldAmount;
 
-    public void Init(HotOrangeTree.OrangeInfo info)
-    {
-        duration = info.duration;
-        amount = info.amount;
-        maxStack = info.maxStack;
-        goldAmount = info.goldAmount;
-    }
-    public override void InvokeInteraction()
-    {
-        if (buff == null)
+        private Buff buff;
+
+        public void Init(HotOrangeTree.OrangeInfo info)
         {
-            BuffDataType data = new(SubBuffType.Buff_Def)
-            {
-                buffPower = new []{amount}, buffCategory = 1, buffDuration = duration,
-                buffDispellType = 1,
-                buffMaxStack = maxStack, valueType = ValueType.Value, showIcon = false
-            };
-            buff = new(data, GameManager.instance.Player);
+            duration = info.duration;
+            amount = info.amount;
+            maxStack = info.maxStack;
+            goldAmount = info.goldAmount;
         }
+        public override void InvokeInteraction()
+        {
+            if (buff == null)
+            {
+                BuffDataType data = new(SubBuffType.Buff_Def)
+                {
+                    buffPower = new []{amount}, buffCategory = 1, buffDuration = duration,
+                    buffDispellType = 1,
+                    buffMaxStack = maxStack, valueType = ValueType.Value, showIcon = false
+                };
+                buff = new(data, GameManager.instance.Player);
+            }
         
-        buff.AddSubBuff(GameManager.instance.Player,new EventParameters(GameManager.instance.Player));
-        GameManager.instance.Soul += goldAmount;
+            buff.AddSubBuff(GameManager.instance.Player,new EventParameters(GameManager.instance.Player));
+            GameManager.instance.Soul += goldAmount;
+        }
     }
 }

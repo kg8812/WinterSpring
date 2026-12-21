@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Dead : BaseState, IAnimate
     {
         private Guid guid;

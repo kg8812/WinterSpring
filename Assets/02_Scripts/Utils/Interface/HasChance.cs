@@ -1,4 +1,4 @@
-﻿namespace chamwhy.Util
+﻿namespace Apis.Utilities
 {
     public interface HasChance
     {

@@ -1,14 +1,18 @@
 using UnityEngine;
 
-public class TweenTester : MonoBehaviour
+namespace Apis.Testing
 {
-    private void OnCollisionEnter2D(Collision2D other)
-    {
-        Debug.Log("Collide");
-    }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public class TweenTester : MonoBehaviour
     {
-        Debug.Log("Enter");
+        private void OnCollisionEnter2D(Collision2D other)
+        {
+            Debug.Log("Collide");
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            Debug.Log("Enter");
+        }
     }
 }

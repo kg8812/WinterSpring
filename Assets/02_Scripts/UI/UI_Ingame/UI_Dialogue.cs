@@ -1,14 +1,14 @@
 ﻿using System.Text.RegularExpressions;
-using chamwhy.Managers;
-using Directing;
-using Managers;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Apis.Directing;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_Dialogue: UI_Ingame, IController
     {

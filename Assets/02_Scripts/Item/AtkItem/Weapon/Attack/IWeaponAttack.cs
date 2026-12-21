@@ -1,15 +1,21 @@
 using System;
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
-using Default;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public interface IWeaponAttack
     {

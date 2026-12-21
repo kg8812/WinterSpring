@@ -1,10 +1,11 @@
 using System;
-using Default;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Utilities
 {
     public class BuffEvent : MonoBehaviour,IEventManager,IEventChild
     {

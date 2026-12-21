@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
-using chamwhy.DataType;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
     public class DropManager
     {

@@ -1,10 +1,11 @@
-using chamwhy;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Apis.Items;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Stages.Components
 {
     public class Shop_BuyUI : MonoBehaviour
     {

@@ -1,9 +1,12 @@
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Items.AttackItems.Weapons;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     class LeadVocalSkill : MagicSkill
     {

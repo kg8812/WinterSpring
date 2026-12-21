@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
-using chamwhy.UI.Focus;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.UI
+namespace Apis.UI.Elements
 {
     public class UIAsset_Carousel: UIEffector
     {

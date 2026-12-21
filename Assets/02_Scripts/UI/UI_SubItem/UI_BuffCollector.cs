@@ -1,11 +1,17 @@
-using Apis;
-using Default;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_BuffCollector : UI_Base, IObserver<UI_BuffIcon>
     {

@@ -1,14 +1,14 @@
 ﻿using System;
-using chamwhy;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using chamwhy.UI;
-using Default;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Data;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.UI.UI_SubItem
+namespace Apis.UI.SubItems
 {
     public class UI_ShopListItem: UIAsset_Toggle
     {

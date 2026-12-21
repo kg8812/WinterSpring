@@ -1,4 +1,4 @@
-﻿namespace chamwhy.Interface
+﻿namespace Apis.Actors.Monsters
 {
     public interface IActivation
     {

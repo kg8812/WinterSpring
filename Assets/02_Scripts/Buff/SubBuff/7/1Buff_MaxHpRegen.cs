@@ -1,7 +1,9 @@
 using System.Collections;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_MaxHpRegen : SubBuff
     {

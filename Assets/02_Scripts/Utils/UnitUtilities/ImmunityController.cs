@@ -3,54 +3,58 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// 면역 관리 클래스
-public class ImmunityController
+namespace Apis.Utilities.Units
 {
-    private readonly Dictionary<string, HashSet<Guid>> lists = new();
 
-    // 새로운 타입 추가 (무적, 버프 면역 등 필요할때마다 추가하세요)
-    public bool MakeNewType(string type)
+    // 면역 관리 클래스
+    public class ImmunityController
     {
-        return lists.TryAdd(type, new HashSet<Guid>());
-    }
+        private readonly Dictionary<string, HashSet<Guid>> lists = new();
 
-    // 특정 타입 카운트 추가
-    public Guid AddCount(string type)
-    {
-        if (!lists.TryGetValue(type, out var set)) return Guid.Empty;
+        // 새로운 타입 추가 (무적, 버프 면역 등 필요할때마다 추가하세요)
+        public bool MakeNewType(string type)
+        {
+            return lists.TryAdd(type, new HashSet<Guid>());
+        }
+
+        // 특정 타입 카운트 추가
+        public Guid AddCount(string type)
+        {
+            if (!lists.TryGetValue(type, out var set)) return Guid.Empty;
         
-        Guid guid = Guid.NewGuid();
+            Guid guid = Guid.NewGuid();
 
-        set.Add(guid);
+            set.Add(guid);
 
-        return guid;
-    }
+            return guid;
+        }
 
-    // 특정 타입 카운트 제거
-    public void MinusCount(string type, Guid guid)
-    {
-        if (!lists.TryGetValue(type, out var set)) return;
+        // 특정 타입 카운트 제거
+        public void MinusCount(string type, Guid guid)
+        {
+            if (!lists.TryGetValue(type, out var set)) return;
         
-        set.Remove(guid);
-    }
+            set.Remove(guid);
+        }
     
-    // 특정 타입 면역 제거
-    public void MakeCountToZero(string type)
-    {
-        if (!lists.TryGetValue(type, out var set)) return;
+        // 특정 타입 면역 제거
+        public void MakeCountToZero(string type)
+        {
+            if (!lists.TryGetValue(type, out var set)) return;
         
-        set.Clear();
-    }
-   // 면역 확인
-    public bool IsImmune(string type)
-    {
-        bool b = lists.TryGetValue(type, out var set) && set.Count > 0;
-        return b;
-    }
+            set.Clear();
+        }
+       // 면역 확인
+        public bool IsImmune(string type)
+        {
+            bool b = lists.TryGetValue(type, out var set) && set.Count > 0;
+            return b;
+        }
     
-    public bool Contains(string type)
-    {
-        return lists.ContainsKey(type);
-    }
+        public bool Contains(string type)
+        {
+            return lists.ContainsKey(type);
+        }
     
+    }
 }

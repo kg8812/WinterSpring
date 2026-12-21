@@ -1,13 +1,15 @@
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.DataType;
-using Default;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Data;
+using Apis.Save;
+using Apis.UI.Popups;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Screens
 {
     public class UI_Convenience : UI_Scene
     {

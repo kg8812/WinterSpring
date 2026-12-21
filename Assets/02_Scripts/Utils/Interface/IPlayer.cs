@@ -2,7 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IPlayer : IMonoBehaviour
+namespace Apis.Utilities
 {
-    void CorrectingPlayerPosture(bool isLanding = true);
+
+    public interface IPlayer : IMonoBehaviour
+    {
+        void CorrectingPlayerPosture(bool isLanding = true);
+    }
 }

@@ -1,11 +1,10 @@
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using Managers;
 using TMPro;
 using UnityEngine;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.Popups
 {
     public class UI_SystemCheck : UI_Popup
     {

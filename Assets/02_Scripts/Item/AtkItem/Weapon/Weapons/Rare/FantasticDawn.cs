@@ -3,8 +3,11 @@ using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class FantasticDawn : Weapon
     {

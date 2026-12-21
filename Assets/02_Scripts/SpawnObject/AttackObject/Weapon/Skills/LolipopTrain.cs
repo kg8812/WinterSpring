@@ -1,7 +1,7 @@
-using chamwhy;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class LolipopTrain : Projectile
     {

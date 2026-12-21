@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class OrbSkill : MagicSkill
     {

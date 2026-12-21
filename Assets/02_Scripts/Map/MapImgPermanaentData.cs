@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     [CreateAssetMenu(menuName = "MapImg", fileName = "New MapImg")]
     public class MapImgPermanaentData: ScriptableObject

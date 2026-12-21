@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
-using Save.Schema;
 using UnityEngine;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     public enum InvenType
     {

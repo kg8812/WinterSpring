@@ -1,12 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.DataType;
-using Default;
-using EventData;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Items.Inventories;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "IneCircle4", menuName = "Scriptable/Skill/Ine/Circle4")]
     public class IneCircle4 : IneCircleMagic

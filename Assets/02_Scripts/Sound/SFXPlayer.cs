@@ -2,59 +2,64 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
-using Default;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Random = UnityEngine.Random;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-public class SFXPlayer : MonoBehaviour,IPoolObject
+namespace Apis.Sounds
 {
-    public AudioSourceUtil.PlayingType playingType;
-    public string audioSettingAddress;
 
-    public string[] audioClipsAddress;
+    public class SFXPlayer : MonoBehaviour,IPoolObject
+    {
+        public AudioSourceUtil.PlayingType playingType;
+        public string audioSettingAddress;
 
-    public float delay;
-    public bool isDestroy;
-    private AudioSourceUtil _audioUtil;
-    public bool isLoop;
-    private Sequence seq;
-    [SerializeField] bool playWhenSpawn = true;
+        public string[] audioClipsAddress;
 
-    [HideInInspector] public IMonoBehaviour user;
+        public float delay;
+        public bool isDestroy;
+        private AudioSourceUtil _audioUtil;
+        public bool isLoop;
+        private Sequence seq;
+        [SerializeField] bool playWhenSpawn = true;
+
+        [HideInInspector] public IMonoBehaviour user;
         
-    public Define.Sound soundType = Define.Sound.SFX;
+        public Define.Sound soundType = Define.Sound.SFX;
     
-    public void Init(IMonoBehaviour user)
-    {
-        this.user = user;
-    }
-    public void Play()
-    {
-        _audioUtil = GameManager.Sound.PlayInPosition(audioClipsAddress,audioSettingAddress,playingType,user?.Position ?? transform.position,isLoop,soundType);
-    }
-    public void OnGet()
-    {
-        if (playWhenSpawn)
+        public void Init(IMonoBehaviour user)
         {
-            seq?.Kill();
-            seq = DOTween.Sequence();
-            seq.SetDelay(delay);
-            seq.AppendCallback(Play);
+            this.user = user;
         }
-    }
+        public void Play()
+        {
+            _audioUtil = GameManager.Sound.PlayInPosition(audioClipsAddress,audioSettingAddress,playingType,user?.Position ?? transform.position,isLoop,soundType);
+        }
+        public void OnGet()
+        {
+            if (playWhenSpawn)
+            {
+                seq?.Kill();
+                seq = DOTween.Sequence();
+                seq.SetDelay(delay);
+                seq.AppendCallback(Play);
+            }
+        }
 
-    public void OnReturn()
-    {
-        if (isDestroy)
+        public void OnReturn()
         {
-            _audioUtil?.Release();
-        }
-        else
-        {
-            _audioUtil?.Stop();
+            if (isDestroy)
+            {
+                _audioUtil?.Release();
+            }
+            else
+            {
+                _audioUtil?.Stop();
+            }
         }
     }
 }

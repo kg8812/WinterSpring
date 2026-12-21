@@ -1,5 +1,6 @@
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_Mentality : Buff_Stat
     {

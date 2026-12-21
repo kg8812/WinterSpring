@@ -1,8 +1,10 @@
-using chamwhy;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items.AttackItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "LilpaActive2", menuName = "Scriptable/Skill/LilpaActive2")]
     public class LilpaActiveSkill2 : PlayerActiveSkill

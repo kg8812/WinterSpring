@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewAttackEvent(Slerp)", menuName = "AttackEvent/Slerp")]
-public class SlerpEvent : AttackEvent
+namespace Apis.Actors.Players
 {
-    public override void Invoke(Player p)
+
+    [CreateAssetMenu(fileName = "NewAttackEvent(Slerp)", menuName = "AttackEvent/Slerp")]
+    public class SlerpEvent : AttackEvent
     {
-        Debug.Log("Slerp");
+        public override void Invoke(Player p)
+        {
+            Debug.Log("Slerp");
+        }
     }
 }

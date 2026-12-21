@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_ActorInfo: UI_Ingame
     {

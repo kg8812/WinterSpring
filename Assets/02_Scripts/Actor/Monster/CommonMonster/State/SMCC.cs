@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
-using Default;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMCC : ICommonMonsterState<CommonMonster2>
     {

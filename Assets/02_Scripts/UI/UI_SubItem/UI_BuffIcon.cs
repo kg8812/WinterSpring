@@ -1,14 +1,17 @@
-using Apis;
-using chamwhy.DataType;
-using Default;
 using System.Collections.Generic;
-using chamwhy.Managers;
-using Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Cameras;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_BuffIcon : UI_Base, ISubject<UI_BuffIcon>
     {

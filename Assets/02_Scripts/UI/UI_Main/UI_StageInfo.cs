@@ -1,9 +1,8 @@
 ﻿using System.Collections;
 using TMPro;
-using UISpaces;
 using UnityEngine;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_StageInfo: UI_Main
     {

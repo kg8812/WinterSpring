@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
 
     public class ItemDropper : MonoBehaviour

@@ -1,12 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Items.AttackItems;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "UseAttackItem", menuName = "ActorCommand/Player/UseAttackItem", order = 1)]
     public class UseAttackItem : PlayerCommand

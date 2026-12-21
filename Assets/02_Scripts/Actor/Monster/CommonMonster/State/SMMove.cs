@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Utilities.Units;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMMove : ICommonMonsterState<CommonMonster2>
     {

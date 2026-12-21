@@ -1,21 +1,19 @@
 using System;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.Managers;
-using UI;
 using UnityEngine;
-using Default;
-using Managers;
-using Save.Schema;
 using TMPro;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
 using UnityEngine.Video;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.UI.Screens
 {
     public class UI_CharacterSelect : UI_Scene
     {

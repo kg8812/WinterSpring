@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using chamwhy;
 using UnityEngine;
+using Apis.Maps;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class MapSaveData: SlotSaveData
     {

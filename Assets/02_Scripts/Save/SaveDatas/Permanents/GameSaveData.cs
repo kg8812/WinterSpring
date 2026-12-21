@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
-using Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     
     public class GameSaveData : ISaveData

@@ -1,44 +1,46 @@
-﻿using chamwhy;
-using chamwhy.CommonMonster2;
-using Default;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
+using Apis.Actors.Monsters;
 
-public class SetMonsterIsPublicEditor : EditorWindow
+namespace Apis.EditorTools
 {
-    [MenuItem("Tools/몬스터 데이터 초기화")]
-    public static void SetMonsterExistSetting()
-    {
-        // Get all GameObjects in the current scene
-        GameObject[] allObjects = Object.FindObjectsOfType<GameObject>();
-        
-        int count = 0;
 
-        foreach (GameObject go in allObjects)
+    public class SetMonsterIsPublicEditor : EditorWindow
+    {
+        [MenuItem("Tools/몬스터 데이터 초기화")]
+        public static void SetMonsterExistSetting()
         {
-            // Get all Monster scripts attached to the GameObject
-            Monster[] monsters = go.GetComponents<Monster>();
-            
-            foreach (Monster monster in monsters)
+            // Get all GameObjects in the current scene
+            GameObject[] allObjects = Object.FindObjectsOfType<GameObject>();
+        
+            int count = 0;
+
+            foreach (GameObject go in allObjects)
             {
-                // Set the isPublic variable to true
-                if (monster.isAlreadyCreated != true)
+                // Get all Monster scripts attached to the GameObject
+                Monster[] monsters = go.GetComponents<Monster>();
+            
+                foreach (Monster monster in monsters)
                 {
-                    monster.isAlreadyCreated = true;
-                    count++;
+                    // Set the isPublic variable to true
+                    if (monster.isAlreadyCreated != true)
+                    {
+                        monster.isAlreadyCreated = true;
+                        count++;
                     
-                    // Mark the object as dirty to enable saving the changes
-                    EditorUtility.SetDirty(monster);
+                        // Mark the object as dirty to enable saving the changes
+                        EditorUtility.SetDirty(monster);
+                    }
                 }
             }
-        }
 
-        // Save the scene
-        EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-        Debug.Log($"Set isPublic to true for {count} Monster scripts.");
+            // Save the scene
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log($"Set isPublic to true for {count} Monster scripts.");
+        }
+    
+    
     }
-    
-    
 }

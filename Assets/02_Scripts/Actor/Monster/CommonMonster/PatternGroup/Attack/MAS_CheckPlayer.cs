@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     
     [CreateAssetMenu(fileName = "New CheckPlayer", menuName = "Scriptable/Monster/Attack/checkPlayer")]

@@ -2,8 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "AttackEventContainer", menuName = "Scriptable/AttackEventContainer")]
-public class AttackEventContainer : ScriptableObject
+namespace Apis.Actors.Players
 {
-    public List<AttackEvent> AttackEvents;
+
+    [CreateAssetMenu(fileName = "AttackEventContainer", menuName = "Scriptable/AttackEventContainer")]
+    public class AttackEventContainer : ScriptableObject
+    {
+        public List<AttackEvent> AttackEvents;
+    }
 }

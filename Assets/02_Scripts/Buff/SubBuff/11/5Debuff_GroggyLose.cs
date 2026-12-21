@@ -1,6 +1,8 @@
-using chamwhy;
+using Apis.Actors.Monsters;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     class Debuff_GroggyLose : SubBuff
     {

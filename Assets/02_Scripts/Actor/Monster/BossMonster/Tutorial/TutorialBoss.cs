@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using Default;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class TutorialBoss : BossMonster
     {

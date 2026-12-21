@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy.DataType;
-using chamwhy.Util;
-using Save.Schema;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Data;
+using Apis.Items;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
     public struct DropItemTypeInGroup : HasChance
     {
@@ -40,7 +44,7 @@ namespace chamwhy
         {
             if (_dropItemsPerGroup.TryGetValue(dropGroupIndex, out List<DropItemTypeInGroup> value))
             {
-                var chanceList = Default.Utils.GetChanceList<DropItemTypeInGroup>(value).Where(x =>
+                var chanceList = global::Apis.Utilities.Utils.GetChanceList<DropItemTypeInGroup>(value).Where(x =>
                     x.dropItemType - 1 is not ((int)DropItemType.Accessory or (int)DropItemType.Weapon) ||
                     DataAccess.Codex.IsOpen(CodexData.CodexType.Item, x.dropItemIndex)).ToList();
                 //var chanceList = GGDok.Utils.GetChanceList<DropItemTypeInGroup>(value);

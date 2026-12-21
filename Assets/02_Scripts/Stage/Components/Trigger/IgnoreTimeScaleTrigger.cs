@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy.Components;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     [RequireComponent(typeof(Trigger))]
     public class IgnoreTimeScaleTrigger: MonoBehaviour

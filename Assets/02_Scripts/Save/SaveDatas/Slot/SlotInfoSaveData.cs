@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using chamwhy;
-using Default;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.Actors.Players;
+using Apis.Maps;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public enum PlayerType
     {

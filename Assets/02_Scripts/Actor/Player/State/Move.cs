@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Move : BaseGroundState, IAnimate
     {
         public override void OnEnter(Player t)

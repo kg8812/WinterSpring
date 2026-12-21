@@ -1,19 +1,24 @@
-using UISpaces;
+using Apis.Stages.Objects;
+using Apis.UI.Screens;
 
-public class Merchant : UIObject1
+namespace Apis.Stages.Components
 {
-    public int shopId;
 
-    private bool isInit;
-    
-    public override void OnInteract()
+    public class Merchant : UIObject1
     {
-        base.OnInteract();
+        public int shopId;
 
-        if (isInit) return;
-        isInit = true;
-        UI_Shop shop = ui as UI_Shop;
+        private bool isInit;
+    
+        public override void OnInteract()
+        {
+            base.OnInteract();
 
-        if (shop != null) shop.Init(shopId);
+            if (isInit) return;
+            isInit = true;
+            UI_Shop shop = ui as UI_Shop;
+
+            if (shop != null) shop.Init(shopId);
+        }
     }
 }

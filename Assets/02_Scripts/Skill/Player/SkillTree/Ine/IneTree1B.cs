@@ -1,10 +1,14 @@
 
 using System;
-using chamwhy;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree1B : SkillTree
     {

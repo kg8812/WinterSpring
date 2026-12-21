@@ -1,51 +1,58 @@
 using System.Collections.Generic;
-using chamwhy;
-using Default;
-using Save.Schema;
-using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Actors.Players.States;
+using Apis.Data;
+using Apis.Save;
+using Apis.UI.Popups;
+using Apis.UI.SubItems;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-public class UI_CutSceneList : UI_Scene
+namespace Apis.UI.Screens
 {
-    enum Buttons
-    {
-        CloseBtn,
-    }
-    
-    public Transform listParent;
-    
-    public override void Init()
-    {
-        base.Init();
-        Bind<Button>(typeof(Buttons));
-        
-        GetButton((int)Buttons.CloseBtn).onClick.AddListener(CloseOwn);
-    }
 
-    private readonly Dictionary<int, UI_CutSceneSub> subs = new();
-
-
-    public override void TryActivated(bool force = false)
+    public class UI_CutSceneList : UI_Scene
     {
-        foreach (var x in DataAccess.Codex.DataInt(CodexData.CodexType.CutScene))
+        enum Buttons
         {
-            if (!CutSceneDatabase.TryGetCutSceneData(x, out var data) || subs.ContainsKey(x)) continue;
-            
-            UI_CutSceneSub sub = GameManager.UI.MakeSubItem("UI_CutSceneSub", listParent)
-                .GetComponent<UI_CutSceneSub>();
-            sub.button.onClick.RemoveAllListeners();
-            sub.button.onClick.AddListener(() =>
-            {
-                UI_CutScenePopup popup =
-                    GameManager.UI.CreateUI("UI_CutScenePopup", UIType.Popup) as UI_CutScenePopup;
-
-                if (popup != null) popup.Init(data.video);
-            });
-            sub.nameText.text = data.nameText;
-            sub.thumbnail.sprite = ResourceUtil.Load<Sprite>(data.thumbnail);
-            subs.Add(x, sub);
+            CloseBtn,
         }
-        base.TryActivated(force);
+    
+        public Transform listParent;
+    
+        public override void Init()
+        {
+            base.Init();
+            Bind<Button>(typeof(Buttons));
+        
+            GetButton((int)Buttons.CloseBtn).onClick.AddListener(CloseOwn);
+        }
+
+        private readonly Dictionary<int, UI_CutSceneSub> subs = new();
+
+
+        public override void TryActivated(bool force = false)
+        {
+            foreach (var x in DataAccess.Codex.DataInt(CodexData.CodexType.CutScene))
+            {
+                if (!CutSceneDatabase.TryGetCutSceneData(x, out var data) || subs.ContainsKey(x)) continue;
+            
+                UI_CutSceneSub sub = GameManager.UI.MakeSubItem("UI_CutSceneSub", listParent)
+                    .GetComponent<UI_CutSceneSub>();
+                sub.button.onClick.RemoveAllListeners();
+                sub.button.onClick.AddListener(() =>
+                {
+                    UI_CutScenePopup popup =
+                        GameManager.UI.CreateUI("UI_CutScenePopup", UIType.Popup) as UI_CutScenePopup;
+
+                    if (popup != null) popup.Init(data.video);
+                });
+                sub.nameText.text = data.nameText;
+                sub.thumbnail.sprite = ResourceUtil.Load<Sprite>(data.thumbnail);
+                subs.Add(x, sub);
+            }
+            base.TryActivated(force);
+        }
     }
 }

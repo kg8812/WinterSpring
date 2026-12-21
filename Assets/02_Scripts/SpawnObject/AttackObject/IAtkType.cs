@@ -1,10 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using DG.Tweening;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public partial class AttackObject
     {

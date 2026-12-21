@@ -1,17 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using UI;
 using UnityEngine;
+using Apis.UI;
 
-public class TA_FadeInAndOut : ITriggerActivate
+namespace Apis.Stages.Components
 {
+
+    public class TA_FadeInAndOut : ITriggerActivate
+    {
     
-    public TA_FadeInAndOut()
-    {
-    }
-    public void Activate()
-    {
-        FadeManager.instance.Fading(null,null,0.3f);
+        public TA_FadeInAndOut()
+        {
+        }
+        public void Activate()
+        {
+            FadeManager.instance.Fading(null,null,0.3f);
+        }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     public interface ITriggerStrategy
     {

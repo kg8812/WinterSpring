@@ -1,31 +1,36 @@
-using chamwhy.DataType;
 using System.Collections.Generic;
 using System.Linq;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-public class AccessoryData : Database
+namespace Apis.Items.Accessories
 {
-    public class Datas
-    {
-        public bool TryGetData(int id, out AccessoryDataType data)
-        {
-            return dataDict.TryGetValue(id, out data);
-        }
 
-    }
-    static Dictionary<int, AccessoryDataType> dataDict;
-
-    static Datas datas;
-    public static Datas DataLoad
+    public class AccessoryData : Database
     {
-        get
+        public class Datas
         {
-            if (GameManager.Data == null) return null;
-            return datas ??= new();
+            public bool TryGetData(int id, out AccessoryDataType data)
+            {
+                return dataDict.TryGetValue(id, out data);
+            }
+
         }
+        static Dictionary<int, AccessoryDataType> dataDict;
+
+        static Datas datas;
+        public static Datas DataLoad
+        {
+            get
+            {
+                if (GameManager.Data == null) return null;
+                return datas ??= new();
+            }
+        }
+        public override void ProcessDataLoad()
+        {
+            dataDict = GameManager.Data.GetDataTable<AccessoryDataType>(DataTableType.Accessory)
+                .ToDictionary(x => int.Parse(x.Key), x => x.Value);
+        }  
     }
-    public override void ProcessDataLoad()
-    {
-        dataDict = GameManager.Data.GetDataTable<AccessoryDataType>(chamwhy.DataTableType.Accessory)
-            .ToDictionary(x => int.Parse(x.Key), x => x.Value);
-    }  
 }

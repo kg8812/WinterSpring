@@ -1,10 +1,13 @@
 using System;
-using Apis;
-using chamwhy;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class RadialFunction : ProjectileExtension
     {

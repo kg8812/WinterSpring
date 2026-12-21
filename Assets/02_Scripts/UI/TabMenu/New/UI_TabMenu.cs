@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy.Managers;
-using chamwhy.UI;
-using Default;
 using TMPro;
-using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public delegate void OnUIOpen();
     public class UI_TabMenu: UI_Scene

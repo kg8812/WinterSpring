@@ -1,11 +1,14 @@
-using Apis;
 using Sirenix.OdinInspector;
 
-public class ThrowRushWeapon : Weapon
+namespace Apis.Items.AttackItems.Weapons
 {
-    [LabelText("투척 설정")] public RushAtk.RushInfo rushInfo;
 
-    private IWeaponAttack iAttack;
+    public class ThrowRushWeapon : Weapon
+    {
+        [LabelText("투척 설정")] public RushAtk.RushInfo rushInfo;
 
-    public override IWeaponAttack IAttack => iAttack ??= new RushAtk(this, rushInfo);
+        private IWeaponAttack iAttack;
+
+        public override IWeaponAttack IAttack => iAttack ??= new RushAtk(this, rushInfo);
+    }
 }

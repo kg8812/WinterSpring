@@ -1,10 +1,15 @@
 using System.Collections.Generic;
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class KingguSword : Weapon
     {

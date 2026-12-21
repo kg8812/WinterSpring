@@ -1,10 +1,12 @@
 ﻿using System.Collections.Generic;
-using Apis;
-using GameStateSpace;
-using Save.Schema;
-using UI;
+using Apis.Actors.Players;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Save;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     public class Nunna: Npc
     {

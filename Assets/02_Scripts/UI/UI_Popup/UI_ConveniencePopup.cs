@@ -1,9 +1,11 @@
-using Default;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.UI.Screens;
+using Apis.UI.SubItems;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Popups
 {
     public class UI_ConveniencePopup : UI_Popup
     {

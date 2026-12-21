@@ -1,10 +1,10 @@
 ﻿using DG.Tweening;
-using Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Cameras;
 
-namespace chamwhy
+namespace Apis.Scenes
 {
     public class KeyInfoUI : MonoBehaviour
     {

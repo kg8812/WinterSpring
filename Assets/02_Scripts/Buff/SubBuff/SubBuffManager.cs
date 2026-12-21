@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
-using chamwhy.DataType;
-using EventData;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 { public class SubBuffManager
     {
         //버프 관리 클래스

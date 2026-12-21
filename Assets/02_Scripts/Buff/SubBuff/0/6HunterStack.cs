@@ -1,8 +1,12 @@
 using DG.Tweening;
-using Default;
 using UnityEngine;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class HunterStack : Debuff_base
     {

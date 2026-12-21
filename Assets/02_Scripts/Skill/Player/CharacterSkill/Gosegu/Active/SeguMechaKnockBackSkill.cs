@@ -1,11 +1,12 @@
-using chamwhy;
-using Default;
-using EventData;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "MechaKnockBackSkill", menuName = "Scriptable/Skill/MechaKnockBackSkill")]
     public class SeguMechaKnockBackSkill : ActiveSkill

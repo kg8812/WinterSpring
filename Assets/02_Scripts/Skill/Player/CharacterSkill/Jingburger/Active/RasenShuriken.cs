@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Actors;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public class RasenShuriken : Projectile
     {

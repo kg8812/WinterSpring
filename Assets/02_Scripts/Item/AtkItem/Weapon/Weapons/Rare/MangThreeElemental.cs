@@ -1,8 +1,16 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     class MangThreeElemental : Orb
     {

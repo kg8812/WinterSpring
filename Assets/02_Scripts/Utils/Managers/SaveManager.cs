@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.Maps;
+using Apis.Save;
+using Apis.Stages;
 
-namespace Managers
+namespace Apis.Utilities.Managers
 {
     public class SaveManager
     {

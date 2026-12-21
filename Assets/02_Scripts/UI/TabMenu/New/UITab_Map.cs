@@ -1,15 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy.DataType;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Apis.Cameras;
+using Apis.Data;
+using Apis.Maps;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_Map: UI_FocusContent
     {

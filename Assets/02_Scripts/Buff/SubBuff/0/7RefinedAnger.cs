@@ -1,6 +1,10 @@
 using UnityEngine;
+using Apis.SpawnObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class RefinedAnger : Debuff_base
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMDelay: ICommonMonsterState<CommonMonster2>
     {

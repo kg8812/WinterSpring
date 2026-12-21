@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using Save.Schema;
 using UnityEngine;
+using Apis.Items.Accessories;
+using Apis.Save;
 
-namespace Apis
+namespace Apis.Items
 {
     public class Factory_Acc : ItemFactory<Accessory>
     {

@@ -1,22 +1,26 @@
-﻿using Apis;
-using chamwhy.UI;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using Apis.Skills;
+using Apis.UI.Elements;
 
-    public class SkillSlot: UIAsset_Toggle
-    {
-        [SerializeField] private Image itemImg;
-        public Skill CurSkill { get; set; }
-        
-        public void UpdateSkill()
+namespace Apis.UI.TabMenu
+{
+
+        public class SkillSlot: UIAsset_Toggle
         {
-            if (CurSkill == null)
+            [SerializeField] private Image itemImg;
+            public Skill CurSkill { get; set; }
+        
+            public void UpdateSkill()
             {
-                itemImg.gameObject.SetActive(false);
-                return;
-            }
+                if (CurSkill == null)
+                {
+                    itemImg.gameObject.SetActive(false);
+                    return;
+                }
             
-            itemImg.gameObject.SetActive(true);
-            itemImg.sprite = CurSkill.SkillImage;
+                itemImg.gameObject.SetActive(true);
+                itemImg.sprite = CurSkill.SkillImage;
+            }
         }
-    }
+}

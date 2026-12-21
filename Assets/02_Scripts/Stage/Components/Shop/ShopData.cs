@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using Save.Schema;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Stages.Components
 {
     public class ShopData : Database
     {

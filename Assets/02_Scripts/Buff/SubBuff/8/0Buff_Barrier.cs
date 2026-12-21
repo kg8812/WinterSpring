@@ -1,5 +1,7 @@
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_Barrier : BarrierBase
     {

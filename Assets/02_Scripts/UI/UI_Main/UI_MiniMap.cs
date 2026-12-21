@@ -1,9 +1,9 @@
 ﻿
-using chamwhy;
-using UI;
 using UnityEngine;
+using Apis.Maps;
+using Apis.UI.TabMenu;
 
-namespace UISpaces
+namespace Apis.UI.Hud
 {
     public class UI_MiniMap: UI_Main
     {

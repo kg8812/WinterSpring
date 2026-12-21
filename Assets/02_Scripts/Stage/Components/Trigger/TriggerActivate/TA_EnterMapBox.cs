@@ -1,4 +1,5 @@
-﻿namespace chamwhy.Components
+﻿using Apis.Maps;
+namespace Apis.Stages.Components
 {
     public class TA_EnterMapBox: ITriggerActivate
     {

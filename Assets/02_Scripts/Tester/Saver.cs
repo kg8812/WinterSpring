@@ -1,7 +1,8 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class Saver: MonoBehaviour
     {

@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy.DataType;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
+using Apis.Data;
+using Apis.Save;
 
-namespace chamwhy.Managers
+namespace Apis.Utilities.Managers
 {
     public class LanguageManager : Database
     {

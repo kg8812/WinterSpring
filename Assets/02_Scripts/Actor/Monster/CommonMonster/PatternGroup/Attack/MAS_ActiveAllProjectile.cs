@@ -1,7 +1,9 @@
 ﻿using System.Collections;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MAS_ActiveAllProjectile", menuName = "Scriptable/Monster/Attack/MAS_ActiveAllProjectile")]
     [System.Serializable]
@@ -16,7 +18,7 @@ namespace chamwhy.CommonMonster2
         public override void Action(CommonMonster2 monster)
         {
             // Debug.Log("all projectile action");
-            realDelayTime = Default.Utils.CalculateDurationWithAtkSpeed(monster, delayTime);
+            realDelayTime = global::Apis.Utilities.Utils.CalculateDurationWithAtkSpeed(monster, delayTime);
             base.Action(monster);
             switch (timeType)
             {

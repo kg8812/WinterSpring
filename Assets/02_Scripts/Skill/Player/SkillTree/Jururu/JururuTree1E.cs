@@ -1,5 +1,5 @@
 ﻿
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class JururuTree1E : SkillTree
     {

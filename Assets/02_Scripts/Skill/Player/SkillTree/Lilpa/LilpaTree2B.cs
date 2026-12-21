@@ -1,8 +1,9 @@
-﻿using chamwhy;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Items.Inventories;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree2B : SkillTree
     {

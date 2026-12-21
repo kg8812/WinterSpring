@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
-using Default;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_JingGauge : UI_Base
     {

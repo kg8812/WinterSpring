@@ -7,29 +7,33 @@ using UnityEngine.Events;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
-public class ParameterizedSignalReciever<T> : MonoBehaviour, INotificationReceiver
+namespace Apis.Directing
 {
-    public SignalAssetEventPair[] signalAssetEventPairs;
 
-    [Serializable]
-    public class SignalAssetEventPair
+    public class ParameterizedSignalReciever<T> : MonoBehaviour, INotificationReceiver
     {
-        public SignalAsset signalAsset;
-        public ParameterizedEvent events;
+        public SignalAssetEventPair[] signalAssetEventPairs;
 
         [Serializable]
-        public class ParameterizedEvent : UnityEvent<T> { }
-    }
-
-
-    public void OnNotify(Playable origin, INotification notification, object context)
-    {
-        if(notification is ParameterizedSignalEmitter<T> emitter)
+        public class SignalAssetEventPair
         {
-            var matches = signalAssetEventPairs.Where(x => ReferenceEquals(x.signalAsset, emitter.asset));
-            foreach(var m in matches)
+            public SignalAsset signalAsset;
+            public ParameterizedEvent events;
+
+            [Serializable]
+            public class ParameterizedEvent : UnityEvent<T> { }
+        }
+
+
+        public void OnNotify(Playable origin, INotification notification, object context)
+        {
+            if(notification is ParameterizedSignalEmitter<T> emitter)
             {
-                m.events.Invoke(emitter.parameter);
+                var matches = signalAssetEventPairs.Where(x => ReferenceEquals(x.signalAsset, emitter.asset));
+                foreach(var m in matches)
+                {
+                    m.events.Invoke(emitter.parameter);
+                }
             }
         }
     }

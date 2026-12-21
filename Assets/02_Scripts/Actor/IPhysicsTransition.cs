@@ -2,7 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IPhysicsTransition
+namespace Apis.Actors
 {
-    public ActorPhysicsTransitionHandler PhysicsTransitionHandler { get;} 
+
+    public interface IPhysicsTransition
+    {
+        public ActorPhysicsTransitionHandler PhysicsTransitionHandler { get;} 
+    }
 }

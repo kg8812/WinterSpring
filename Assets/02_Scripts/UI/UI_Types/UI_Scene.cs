@@ -1,9 +1,10 @@
 using System;
-using chamwhy;
-using Managers;
 using UnityEngine;
+using Apis.Cameras;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Default
+namespace Apis.UI
 {
     
 

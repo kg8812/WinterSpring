@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Utilities.DesignPatterns
 {
     public class ObjectFactory : IObjectFactory
     {

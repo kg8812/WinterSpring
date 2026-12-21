@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Utilities.Units;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_MonsterHpBar : UI_HpBar
     {

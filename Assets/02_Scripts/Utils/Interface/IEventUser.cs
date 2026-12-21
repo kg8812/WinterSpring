@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.Events;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Utilities
 {
     public interface IEventUser : IMonoBehaviour
     {

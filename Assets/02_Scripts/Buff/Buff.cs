@@ -1,11 +1,15 @@
 using System;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using Default;
 using JetBrains.Annotations;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Units;
+using ValueType = Apis.Utilities.ValueType;
 
-namespace Apis
+namespace Apis.Buffs
 {
     public partial class Buff
     {

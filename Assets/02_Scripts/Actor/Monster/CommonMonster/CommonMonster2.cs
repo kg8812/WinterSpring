@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using Apis;
-using chamwhy.DataType;
-using chamwhy.Interface;
-using chamwhy.Managers;
-using NewMonster;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
-using Default;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.UI.Hud;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public partial class CommonMonster2: Monster, IVisible, IActivation
     {

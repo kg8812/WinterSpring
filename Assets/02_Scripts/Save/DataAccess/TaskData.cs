@@ -1,27 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
-using Save.Schema;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class TaskData
+namespace Apis.Save
 {
-    public TaskSaveData Data => GameManager.Save.currentSlotData.TaskSaveData;
 
-    public void ActivateTask(int id)
+    public class TaskData
     {
-        if (id <= 0) return;
-        Data.Tasks.Add(id);
-        GameManager.instance.WhenUnlock.Invoke();
-    }
+        public TaskSaveData Data => GameManager.Save.currentSlotData.TaskSaveData;
 
-    public void DeActivateTask(int id)
-    {
-        Data.Tasks.Remove(id);
-        GameManager.instance.WhenUnlock.Invoke();
-    }
+        public void ActivateTask(int id)
+        {
+            if (id <= 0) return;
+            Data.Tasks.Add(id);
+            GameManager.instance.WhenUnlock.Invoke();
+        }
 
-    public bool IsDone(int id)
-    {
-        return Data.Tasks.Contains(id);
+        public void DeActivateTask(int id)
+        {
+            Data.Tasks.Remove(id);
+            GameManager.instance.WhenUnlock.Invoke();
+        }
+
+        public bool IsDone(int id)
+        {
+            return Data.Tasks.Contains(id);
+        }
     }
 }

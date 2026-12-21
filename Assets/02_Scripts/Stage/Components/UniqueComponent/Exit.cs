@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
+using Apis.Stages.Objects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class Exit : MonoBehaviour, IOnInteract
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace OutsiderSpace
+namespace Apis.Testing
 {
     public class MonsterMaker: MonoBehaviour
     {

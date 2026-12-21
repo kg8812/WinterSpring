@@ -1,21 +1,30 @@
 using System;
-using chamwhy.DataType;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.Managers;
-using Default;
-using EventData;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Actors.Summons;
+using Apis.BehaviourTreeTool;
+using Apis.Data;
+using Apis.Save;
+using Apis.Skills;
+using Apis.Skills.Weapons;
+using Apis.Sounds;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using Skill = Apis.Skills.Skill;
 
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public abstract class Weapon : Item , IAttackItem , IAttackItemStat
     {

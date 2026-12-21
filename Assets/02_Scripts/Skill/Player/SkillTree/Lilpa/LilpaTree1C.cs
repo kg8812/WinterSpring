@@ -1,11 +1,14 @@
 ﻿using System.Collections.Generic;
 using Cinemachine;
-using Default;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.SpawnObjects;
+using Apis.Utilities;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree1C : SkillTree
     {

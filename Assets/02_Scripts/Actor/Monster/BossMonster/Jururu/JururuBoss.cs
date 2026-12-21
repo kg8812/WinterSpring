@@ -2,15 +2,19 @@ using System;
 using Apis.BehaviourTreeTool;
 using DG.Tweening;
 using System.Collections.Generic;
-using Managers;
 using TMPro;
 using UnityEngine;
 using Sirenix.OdinInspector;
 using Unity.Mathematics;
 using UnityEngine.Serialization;
 using static Apis.BehaviourTreeTool.BlackBoard.JururuBoss;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public partial class JururuBoss : BossMonster
     {

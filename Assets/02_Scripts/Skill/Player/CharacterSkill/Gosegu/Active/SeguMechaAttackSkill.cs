@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "SeguMechaAttack", menuName = "Scriptable/Skill/Gosegu/SeguMechaAttack")]
     public class SeguMechaAttackSkill : ActiveSkill

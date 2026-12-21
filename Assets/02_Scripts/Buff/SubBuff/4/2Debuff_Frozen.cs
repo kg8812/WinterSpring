@@ -1,7 +1,8 @@
 using System;
 using DG.Tweening;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Frozen : Debuff_CC
     {

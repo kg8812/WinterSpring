@@ -1,13 +1,15 @@
 using DG.Tweening;
-using Default;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Video;
 using UnityEngine.UI;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Popups
 {
     public class UI_CutScenePopup : UI_Popup
     {

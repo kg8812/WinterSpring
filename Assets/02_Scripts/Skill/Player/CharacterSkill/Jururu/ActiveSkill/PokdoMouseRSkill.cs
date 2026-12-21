@@ -1,9 +1,12 @@
-using Apis.SkillTree;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Skills.Players.SkillTrees;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "PokdoGrabSkill",menuName = "Scriptable/Skill/PokdoGrabSkill")]
     public class PokdoMouseRSkill : ActiveSkill

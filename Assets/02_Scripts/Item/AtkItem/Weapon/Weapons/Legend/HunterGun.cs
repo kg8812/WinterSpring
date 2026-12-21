@@ -1,7 +1,12 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Actors.Summons;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class HunterGun : ProjectileWeapon
     {

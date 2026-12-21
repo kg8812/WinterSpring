@@ -1,11 +1,10 @@
-using Apis;
-using chamwhy;
-using EventData;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     [CreateAssetMenu(fileName = "ProjectileInfo", menuName = "Scriptable/Datas/ProjectileInfo")]
     public class ProjectileInfo : ScriptableObject

@@ -1,6 +1,6 @@
 ﻿using UnityEngine.EventSystems;
 
-namespace chamwhy.UI
+namespace Apis.UI.Elements
 {
     public class UIAsset_InvenSlot: UIEffector
     {

@@ -1,5 +1,7 @@
+using Apis.Actors;
+using Apis.Skills.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     public abstract class DroneCommand : ActorCommand
     {

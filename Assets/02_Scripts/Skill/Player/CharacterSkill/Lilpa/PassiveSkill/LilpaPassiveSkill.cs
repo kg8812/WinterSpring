@@ -2,8 +2,14 @@ using Sirenix.OdinInspector;
 using Spine;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "LilpaPassive", menuName = "Scriptable/Skill/LilpaPassive")]
     public class LilpaPassiveSkill : PlayerPassiveSkill

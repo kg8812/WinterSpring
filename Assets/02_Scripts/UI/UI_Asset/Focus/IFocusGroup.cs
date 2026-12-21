@@ -1,4 +1,4 @@
-﻿namespace chamwhy.UI.Focus
+﻿namespace Apis.UI.Elements
 {
     public interface IFocusGroup
     {

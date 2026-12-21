@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities.DesignPatterns;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public interface IBuffCollectionUpdate : IObserver<List<SubBuff>>
     {

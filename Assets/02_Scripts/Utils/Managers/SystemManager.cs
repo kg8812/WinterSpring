@@ -1,10 +1,8 @@
 ﻿using System;
-using chamwhy;
-using GameStateSpace;
-using UI;
 using UnityEngine.Events;
+using Apis.UI.Popups;
 
-namespace Managers
+namespace Apis.Utilities.Managers
 {
     public static class SystemManager
     {

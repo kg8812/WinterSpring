@@ -1,8 +1,13 @@
-using chamwhy;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class GearProjectile : Projectile
     {

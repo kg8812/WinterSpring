@@ -1,8 +1,12 @@
 ﻿using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class ViichanTree2B : ViichanTree
     {

@@ -1,7 +1,6 @@
-using Save.Schema;
 using UnityEngine.Serialization;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [System.Serializable]
     public class StringDataType

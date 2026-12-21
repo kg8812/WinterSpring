@@ -1,8 +1,7 @@
-using chamwhy;
-using Default;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI
 {
     public class UI_Hover: UI_Base
     {

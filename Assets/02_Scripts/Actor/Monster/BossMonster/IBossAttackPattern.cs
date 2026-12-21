@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players.States;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public interface IBossAttackPattern
     {

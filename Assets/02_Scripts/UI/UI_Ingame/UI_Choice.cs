@@ -1,11 +1,12 @@
 ﻿using System.Collections.Generic;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public struct MenuItem
     {

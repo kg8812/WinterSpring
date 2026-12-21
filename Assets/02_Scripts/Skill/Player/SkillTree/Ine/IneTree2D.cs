@@ -1,10 +1,15 @@
 using System.Collections;
-using chamwhy;
-using NewNewInvenSpace;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree2D : SkillTree
     {

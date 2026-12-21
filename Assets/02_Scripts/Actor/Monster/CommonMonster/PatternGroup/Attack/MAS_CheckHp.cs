@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MAS_CheckHp", menuName = "Scriptable/Monster/Attack/MAS_CheckHp")]
     [System.Serializable]

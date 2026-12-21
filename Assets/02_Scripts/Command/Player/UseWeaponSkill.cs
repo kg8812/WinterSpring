@@ -1,7 +1,7 @@
-using Apis;
 using UnityEngine;
+using Apis.Actors;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "UseMouseRSkill", menuName = "ActorCommand/Player/UseMouseRSkill")]
     public class UseWeaponSkill : ActorCommand

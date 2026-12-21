@@ -1,6 +1,9 @@
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-namespace Command
+namespace Apis.Commands
 {
     public abstract class PlayerCommand : ActorCommand
     {

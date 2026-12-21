@@ -1,50 +1,54 @@
-using chamwhy;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Monsters;
 
-public partial class GameManager
+namespace Apis.Utilities.Managers
 {
-    public float playTime;
-    int soul = 0;
-    int lobbySoul = 0;
+
+    public partial class GameManager
+    {
+        public float playTime;
+        int soul = 0;
+        int lobbySoul = 0;
     
-    public int Soul
-    {
-        get => soul;
-        set
+        public int Soul
         {
-            if (soul != value)
+            get => soul;
+            set
             {
-                int x = value - soul;
-                soul = value;
-                OnSoulChange.Invoke(x);
+                if (soul != value)
+                {
+                    int x = value - soul;
+                    soul = value;
+                    OnSoulChange.Invoke(x);
+                }
             }
         }
-    }
-    public int LobbySoul
-    {
-        get => lobbySoul;
-        set
+        public int LobbySoul
         {
-            if (lobbySoul != value)
+            get => lobbySoul;
+            set
             {
-                int x = value - lobbySoul;
-                lobbySoul = value;
-                OnLobbySoulChange.Invoke(x);
+                if (lobbySoul != value)
+                {
+                    int x = value - lobbySoul;
+                    lobbySoul = value;
+                    OnLobbySoulChange.Invoke(x);
+                }
             }
         }
-    }
 
     
     
-    public UnityEvent<Monster> OnEnemyKill = new();
-    public UnityEvent<int> OnSoulChange = new();
-    public UnityEvent<int> OnLobbySoulChange = new();
-    public UnityEvent OnGameReset = new();
+        public UnityEvent<Monster> OnEnemyKill = new();
+        public UnityEvent<int> OnSoulChange = new();
+        public UnityEvent<int> OnLobbySoulChange = new();
+        public UnityEvent OnGameReset = new();
 
-    public void ResetGame()
-    {
-        soul = 0;
-        OnGameReset.Invoke();
-    } 
+        public void ResetGame()
+        {
+            soul = 0;
+            OnGameReset.Invoke();
+        } 
+    }
 }

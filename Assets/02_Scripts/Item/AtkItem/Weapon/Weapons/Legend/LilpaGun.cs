@@ -1,8 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Skills;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class LilpaGun : ProjectileWeapon
     {

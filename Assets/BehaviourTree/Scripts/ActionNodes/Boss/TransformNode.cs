@@ -1,5 +1,7 @@
 
 using UnityEngine;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Utilities.Managers;
 
 namespace Apis.BehaviourTreeTool
 {

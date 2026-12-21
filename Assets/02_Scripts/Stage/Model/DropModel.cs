@@ -1,4 +1,4 @@
-﻿namespace chamwhy.Model
+﻿namespace Apis.Stages
 {
     public class DropModel
     {

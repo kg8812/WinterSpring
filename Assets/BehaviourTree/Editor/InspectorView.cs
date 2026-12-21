@@ -1,29 +1,33 @@
 using UnityEngine.UIElements;
 using UnityEditor;
 
-public class InspectorView : VisualElement
+namespace Apis.BehaviourTreeTool
 {
-    Editor editor;
 
-    internal void UpdateSelection(NodeView nodeView)
+    public class InspectorView : VisualElement
     {
-        Clear();
+        Editor editor;
 
-        UnityEngine.Object.DestroyImmediate(editor);
-        editor = Editor.CreateEditor(nodeView.node);
-        IMGUIContainer container = new IMGUIContainer(() =>
+        internal void UpdateSelection(NodeView nodeView)
         {
-            if (editor.target)
+            Clear();
+
+            UnityEngine.Object.DestroyImmediate(editor);
+            editor = Editor.CreateEditor(nodeView.node);
+            IMGUIContainer container = new IMGUIContainer(() =>
             {
-                editor.OnInspectorGUI();
-            }
-        });
-        Add(container);
+                if (editor.target)
+                {
+                    editor.OnInspectorGUI();
+                }
+            });
+            Add(container);
 
-    }
+        }
 
-    public new class UxmlFactory : UxmlFactory<InspectorView, UxmlTraits>
-    {
+        public new class UxmlFactory : UxmlFactory<InspectorView, UxmlTraits>
+        {
 
+        }
     }
 }

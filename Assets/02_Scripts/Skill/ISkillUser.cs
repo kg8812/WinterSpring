@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Skills.Weapons;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Skills
 {
     public interface IActiveSkillUser : IMonoBehaviour
     {

@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.Managers;
 using Sirenix.OdinInspector;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class BoneHarpoon : ProjectileWeapon
     {

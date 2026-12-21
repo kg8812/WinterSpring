@@ -1,8 +1,7 @@
 using UnityEngine;
-using chamwhy.DataType;
-using Default;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Screens
 {
     public class UI_SectorOption : UI_Scene
     {

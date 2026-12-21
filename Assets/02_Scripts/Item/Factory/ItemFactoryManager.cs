@@ -1,13 +1,18 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.Managers;
-using NewNewInvenSpace;
-using Save.Schema;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Items.Inventories;
+using Apis.Save;
+using Apis.Skills;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items
 {
     public class ItemFactoryManager
     {
@@ -38,23 +43,23 @@ namespace Apis
             if (isInit) return;
             isInit = true;
             // 팩토리 초기화
-            var accs = Default.ResourceUtil.LoadAll<Accessory>("Prefabs/Items/Accessory");
-            var weapons = Default.ResourceUtil.LoadAll<Weapon>("Prefabs/Items/Weapon");
-            var activeSkills = Default.ResourceUtil.LoadAll<ActiveSkill>("Prefabs/Items/ActiveSkill");
+            var accs = ResourceUtil.LoadAll<Accessory>("Prefabs/Items/Accessory");
+            var weapons = ResourceUtil.LoadAll<Weapon>("Prefabs/Items/Weapon");
+            var activeSkills = ResourceUtil.LoadAll<ActiveSkill>("Prefabs/Items/ActiveSkill");
             var activeSkillItem = new[]
             {
-                Default.ResourceUtil.Load<ActiveSkillItem>("ActiveSkillItem"),
+                ResourceUtil.Load<ActiveSkillItem>("ActiveSkillItem"),
             };
             
-            var golds = Default.ResourceUtil.LoadAll<Gold_Drop>("Prefabs/Items/Gold");
-            var germs = Default.ResourceUtil.LoadAll<Germ>("Prefabs/Items/Germ");
-            var etcs = Default.ResourceUtil.LoadAll<EtcItem>("EtcItems");
+            var golds = ResourceUtil.LoadAll<Gold_Drop>("Prefabs/Items/Gold");
+            var germs = ResourceUtil.LoadAll<Germ>("Prefabs/Items/Germ");
+            var etcs = ResourceUtil.LoadAll<EtcItem>("EtcItems");
             AccPickUp = new Factory_AccPickUp(new[]
-                { Default.ResourceUtil.Load<Acc_PickUp>("Prefabs/Items/Accessory/AccPickUp") });
+                { ResourceUtil.Load<Acc_PickUp>("Prefabs/Items/Accessory/AccPickUp") });
             WeaponPickUp = new Factory_WeaponPickUp(new[]
-                { Default.ResourceUtil.Load<Weapon_PickUp>("Prefabs/Items/Weapon/WeaponPickUp") });
+                { ResourceUtil.Load<Weapon_PickUp>("Prefabs/Items/Weapon/WeaponPickUp") });
             ActiveSkillPickUp = new Factory_ActiveSkillPickUp(new[]
-                { Default.ResourceUtil.Load<ActiveSkill_PickUp>("Prefabs/Items/ActiveSkill/ActiveSkillPickUp") });
+                { ResourceUtil.Load<ActiveSkill_PickUp>("Prefabs/Items/ActiveSkill/ActiveSkillPickUp") });
             foreach (var x in accs)
             {
                 x.Init();

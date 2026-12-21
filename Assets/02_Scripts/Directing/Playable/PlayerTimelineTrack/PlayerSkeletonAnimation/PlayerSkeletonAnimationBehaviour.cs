@@ -5,7 +5,11 @@ using UnityEngine.Timeline;
 using Spine.Unity;
 using Spine.Unity.Playables;
 
-[Serializable]
-public class PlayerSkeletonAnimationBehaviour : SpineAnimationStateBehaviour
+namespace Apis.Directing
 {
+
+    [Serializable]
+    public class PlayerSkeletonAnimationBehaviour : SpineAnimationStateBehaviour
+    {
+    }
 }

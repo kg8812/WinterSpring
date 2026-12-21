@@ -2,26 +2,31 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-public class SetSceneMusicVolumeArea : MonoBehaviour
+namespace Apis.Sounds
 {
 
-    public float volume;
-    public float fadeTime;
-    
-    private void OnTriggerEnter2D(Collider2D other)
+    public class SetSceneMusicVolumeArea : MonoBehaviour
     {
-        if (other.CompareTag("Player"))
-        {
-            GameManager.Sound.SetSceneBGMVolume(volume,fadeTime);
-        }
-    }
 
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
+        public float volume;
+        public float fadeTime;
+    
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            GameManager.Sound.SetSceneBGMVolume(1,fadeTime);
+            if (other.CompareTag("Player"))
+            {
+                GameManager.Sound.SetSceneBGMVolume(volume,fadeTime);
+            }
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                GameManager.Sound.SetSceneBGMVolume(1,fadeTime);
+            }
         }
     }
 }

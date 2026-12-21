@@ -1,8 +1,10 @@
-﻿using chamwhy;
-using Sirenix.Utilities;
+﻿using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Items.AttackItems.Weapons;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.Units;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree2A : SkillTree
     {

@@ -1,11 +1,9 @@
 ﻿using System;
-using chamwhy;
-using chamwhy.StageObj;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Scenes.Tutorial
+namespace Apis.Stages.Objects
 { 
     public class Elevator : MonoBehaviour,TriggeredObj, IOnInteract
     {

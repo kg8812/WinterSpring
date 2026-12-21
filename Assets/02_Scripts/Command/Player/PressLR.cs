@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
-namespace Command
+using Apis.Actors.Players;
+using Apis.Utilities;
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "PressLR", menuName = "ActorCommand/Player/PressLR", order = 1)]
     public class PressLR : PlayerCommand

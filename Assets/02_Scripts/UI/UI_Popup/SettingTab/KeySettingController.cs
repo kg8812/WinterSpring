@@ -1,206 +1,208 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.Managers;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using Managers;
-using Save.Schema;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Save;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class KeySettingController : UISetting_Content
+namespace Apis.UI.Popups
 {
-    private List<UI_KeySetButton> _buttons;
 
-    #region 바인딩
-
-    private enum Btns
+    public class KeySettingController : UISetting_Content
     {
-        Preset1Btn,
-        Preset2Btn
-    }
+        private List<UI_KeySetButton> _buttons;
 
-    private enum ScrollRects
-    {
-        KeyScroll
-    }
+        #region 바인딩
 
-    private enum FocusParents
-    {
-        PresetBtns
-    }
-
-    private enum Texts
-    {
-        description
-    }
-
-    #endregion
-
-    private FocusParent _curFocus;
-    private FocusParent _presetBtnsFocus;
-
-    // 못 쓰는 키 경고: 아래 설명 줄을 잠깐 경고 문구로 바꿨다가 되돌린다
-    private const int RejectedKeyTextId = 10132107; // 사용할 수 없는 키입니다.
-    private const string RejectedKeyFallback = "사용할 수 없는 키입니다."; // 시트에 문구가 없을 때
-    private const float RejectedKeyDuration = 1.5f;
-    private static readonly Color RejectedKeyColor = new(0.9f, 0.3f, 0.3f);
-
-    private TextMeshProUGUI _description;
-    private ConstText _descriptionConst;
-    private int _descriptionId;
-    private Color _descriptionColor;
-    private Tween _rejectedTween;
-    
-    
-    public override void Init()
-    {
-        base.Init();
-        
-        Bind<UIAsset_Button>(typeof(Btns));
-        Bind<ScrollRect>(typeof(ScrollRects));
-        Bind<FocusParent>(typeof(FocusParents));
-        Bind<TextMeshProUGUI>(typeof(Texts));
-
-        _description = Get<TextMeshProUGUI>((int)Texts.description);
-        _descriptionConst = _description.GetComponent<ConstText>();
-        _descriptionId = _descriptionConst != null ? _descriptionConst.textId : 0;
-        _descriptionColor = _description.color;
-        
-        _presetBtnsFocus = Get<FocusParent>((int)FocusParents.PresetBtns);
-        _presetBtnsFocus.InitCheck();
-        
-        if (_buttons == null)
+        private enum Btns
         {
-            _buttons ??= transform.GetComponentsInChildren<UI_KeySetButton>().ToList();
+            Preset1Btn,
+            Preset2Btn
+        }
+
+        private enum ScrollRects
+        {
+            KeyScroll
+        }
+
+        private enum FocusParents
+        {
+            PresetBtns
+        }
+
+        private enum Texts
+        {
+            description
+        }
+
+        #endregion
+
+        private FocusParent _curFocus;
+        private FocusParent _presetBtnsFocus;
+
+        // 못 쓰는 키 경고: 아래 설명 줄을 잠깐 경고 문구로 바꿨다가 되돌린다
+        private const int RejectedKeyTextId = 10132107; // 사용할 수 없는 키입니다.
+        private const string RejectedKeyFallback = "사용할 수 없는 키입니다."; // 시트에 문구가 없을 때
+        private const float RejectedKeyDuration = 1.5f;
+        private static readonly Color RejectedKeyColor = new(0.9f, 0.3f, 0.3f);
+
+        private TextMeshProUGUI _description;
+        private ConstText _descriptionConst;
+        private int _descriptionId;
+        private Color _descriptionColor;
+        private Tween _rejectedTween;
+    
+    
+        public override void Init()
+        {
+            base.Init();
+        
+            Bind<UIAsset_Button>(typeof(Btns));
+            Bind<ScrollRect>(typeof(ScrollRects));
+            Bind<FocusParent>(typeof(FocusParents));
+            Bind<TextMeshProUGUI>(typeof(Texts));
+
+            _description = Get<TextMeshProUGUI>((int)Texts.description);
+            _descriptionConst = _description.GetComponent<ConstText>();
+            _descriptionId = _descriptionConst != null ? _descriptionConst.textId : 0;
+            _descriptionColor = _description.color;
+        
+            _presetBtnsFocus = Get<FocusParent>((int)FocusParents.PresetBtns);
+            _presetBtnsFocus.InitCheck();
+        
+            if (_buttons == null)
+            {
+                _buttons ??= transform.GetComponentsInChildren<UI_KeySetButton>().ToList();
+                foreach (var btn in _buttons)
+                    btn.RejectedKey += ShowRejectedKey;
+            }
+        
+            Get<ScrollRect>((int)ScrollRects.KeyScroll).UpdateFocusParentToScrollView(focusParent);
+        
+            Get<UIAsset_Button>((int)Btns.Preset1Btn).InitCheck();
+            Get<UIAsset_Button>((int)Btns.Preset1Btn).OnClick.AddListener(() =>
+            {
+                // Str - 10118291 : 기본 프리셋(키보드)를 적용시키겠습니까?
+                SystemManager.SystemCheck(LanguageManager.Str(10118291), isOn =>
+                {
+                    if (isOn)
+                    {
+                        DataAccess.Settings.Data.ApplyPreset(1);
+                    }
+                });
+            });
+            Get<UIAsset_Button>((int)Btns.Preset2Btn).InitCheck();
+            Get<UIAsset_Button>((int)Btns.Preset2Btn).OnClick.AddListener(() =>
+            {
+                // Str - 10118292 : 프리셋2(마우스)를 적용시키겠습니까?
+                SystemManager.SystemCheck(LanguageManager.Str(10118292), isOn =>
+                {
+                    if (isOn)
+                    {
+                        DataAccess.Settings.Data.ApplyPreset(2);
+                    }
+                });
+            });
+
+        }
+    
+    
+
+
+        public override void ResetBySaveData()
+        {
             foreach (var btn in _buttons)
-                btn.RejectedKey += ShowRejectedKey;
-        }
-        
-        Get<ScrollRect>((int)ScrollRects.KeyScroll).UpdateFocusParentToScrollView(focusParent);
-        
-        Get<UIAsset_Button>((int)Btns.Preset1Btn).InitCheck();
-        Get<UIAsset_Button>((int)Btns.Preset1Btn).OnClick.AddListener(() =>
-        {
-            // Str - 10118291 : 기본 프리셋(키보드)를 적용시키겠습니까?
-            SystemManager.SystemCheck(LanguageManager.Str(10118291), isOn =>
             {
-                if (isOn)
-                {
-                    DataAccess.Settings.Data.ApplyPreset(1);
-                }
-            });
-        });
-        Get<UIAsset_Button>((int)Btns.Preset2Btn).InitCheck();
-        Get<UIAsset_Button>((int)Btns.Preset2Btn).OnClick.AddListener(() =>
+                btn.SetKeyImage();
+            }
+        }
+    
+        public override void Control()
         {
-            // Str - 10118292 : 프리셋2(마우스)를 적용시키겠습니까?
-            SystemManager.SystemCheck(LanguageManager.Str(10118292), isOn =>
+            _curFocus?.Control();
+        
+            if(InputManager.Pressed(Define.UIKey.Left))
             {
-                if (isOn)
-                {
-                    DataAccess.Settings.Data.ApplyPreset(2);
-                }
-            });
-        });
-
-    }
-    
-    
-
-
-    public override void ResetBySaveData()
-    {
-        foreach (var btn in _buttons)
-        {
-            btn.SetKeyImage();
+                if(_curFocus == focusParent)
+                    MoveToPresetBtns();
+            }else if (InputManager.Pressed(Define.UIKey.Right))
+            {
+                if(_curFocus == _presetBtnsFocus)
+                    MoveToKeyBtns();
+            }
         }
-    }
-    
-    public override void Control()
-    {
-        _curFocus?.Control();
-        
-        if(InputManager.Pressed(Define.UIKey.Left))
+
+        public override void OnOpen()
         {
-            if(_curFocus == focusParent)
-                MoveToPresetBtns();
-        }else if (InputManager.Pressed(Define.UIKey.Right))
-        {
-            if(_curFocus == _presetBtnsFocus)
-                MoveToKeyBtns();
+            HideRejectedKey();
+            MoveToKeyBtns();
         }
-    }
 
-    public override void OnOpen()
-    {
-        HideRejectedKey();
-        MoveToKeyBtns();
-    }
+        public override void OnClose()
+        {
+            base.OnClose();
+            HideRejectedKey();
+        }
 
-    public override void OnClose()
-    {
-        base.OnClose();
-        HideRejectedKey();
-    }
+        #region 못 쓰는 키 경고
 
-    #region 못 쓰는 키 경고
+        private void ShowRejectedKey()
+        {
+            if (_description == null) return;
 
-    private void ShowRejectedKey()
-    {
-        if (_description == null) return;
+            _descriptionConst?.ChangeId(RejectedKeyTextId);
+            if (string.IsNullOrEmpty(_description.text))
+                _description.text = RejectedKeyFallback;
+            _description.color = RejectedKeyColor;
 
-        _descriptionConst?.ChangeId(RejectedKeyTextId);
-        if (string.IsNullOrEmpty(_description.text))
-            _description.text = RejectedKeyFallback;
-        _description.color = RejectedKeyColor;
+            // 연달아 누르면 시간을 처음부터 다시 센다. 메뉴는 시간이 멈춰 있으니 실제 시간 기준
+            _rejectedTween?.Kill();
+            _rejectedTween = DOVirtual.DelayedCall(RejectedKeyDuration, HideRejectedKey, true);
+        }
 
-        // 연달아 누르면 시간을 처음부터 다시 센다. 메뉴는 시간이 멈춰 있으니 실제 시간 기준
-        _rejectedTween?.Kill();
-        _rejectedTween = DOVirtual.DelayedCall(RejectedKeyDuration, HideRejectedKey, true);
-    }
+        private void HideRejectedKey()
+        {
+            _rejectedTween?.Kill();
+            _rejectedTween = null;
+            if (_description == null) return;
 
-    private void HideRejectedKey()
-    {
-        _rejectedTween?.Kill();
-        _rejectedTween = null;
-        if (_description == null) return;
+            if (_descriptionConst != null && _descriptionConst.textId != _descriptionId)
+                _descriptionConst.ChangeId(_descriptionId);
+            _description.color = _descriptionColor;
+        }
 
-        if (_descriptionConst != null && _descriptionConst.textId != _descriptionId)
-            _descriptionConst.ChangeId(_descriptionId);
-        _description.color = _descriptionColor;
-    }
+        #endregion
 
-    #endregion
+        #region Focus이동
 
-    #region Focus이동
-
-    private void MoveToPresetBtns()
-    {
-        focusParent.canNoneFocus = true;
-        focusParent.FocusReset();
+        private void MoveToPresetBtns()
+        {
+            focusParent.canNoneFocus = true;
+            focusParent.FocusReset();
         
-        _presetBtnsFocus.canNoneFocus = false;
-        _presetBtnsFocus.FocusReset();
+            _presetBtnsFocus.canNoneFocus = false;
+            _presetBtnsFocus.FocusReset();
         
-        _curFocus = _presetBtnsFocus;
-    }
+            _curFocus = _presetBtnsFocus;
+        }
     
-    private void MoveToKeyBtns()
-    {
-        _presetBtnsFocus.canNoneFocus = true;
-        _presetBtnsFocus.FocusReset();
+        private void MoveToKeyBtns()
+        {
+            _presetBtnsFocus.canNoneFocus = true;
+            _presetBtnsFocus.FocusReset();
         
-        focusParent.canNoneFocus = false;
-        focusParent.FocusReset();
+            focusParent.canNoneFocus = false;
+            focusParent.FocusReset();
         
-        _curFocus = focusParent;
-    }
+            _curFocus = focusParent;
+        }
 
-    #endregion
+        #endregion
+    }
 }

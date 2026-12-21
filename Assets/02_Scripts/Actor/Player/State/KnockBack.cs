@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using EventData;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState{
+namespace Apis.Actors.Players.States{
     public class KnockBack : BaseHitState, IAnimate
     {
         public override EPlayerState NextState { get => EPlayerState.KnockBackEnd; set => base.NextState = value; }

@@ -1,41 +1,47 @@
 using System;
-using chamwhy;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Maps;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class SectorObject : SerializedMonoBehaviour
+namespace Apis.Stages
 {
-    [ReadOnly] public Guid guid;
-    private Sector _sector;
-    private Sector Sector => _sector ??= transform.root.GetComponentInChildren<Sector>(true);
 
-    public Action OnActive;
-    private void Awake()
+    public class SectorObject : SerializedMonoBehaviour
     {
-        if (Sector != null && Sector.sectorObjects.ContainsKey(this))
+        [ReadOnly] public Guid guid;
+        private Sector _sector;
+        private Sector Sector => _sector ??= transform.root.GetComponentInChildren<Sector>(true);
+
+        public Action OnActive;
+        private void Awake()
         {
-            guid = Sector.sectorObjects[this];
-        }
-        else
-        {
-            guid = Guid.Empty;
-        }
+            if (Sector != null && Sector.sectorObjects.ContainsKey(this))
+            {
+                guid = Sector.sectorObjects[this];
+            }
+            else
+            {
+                guid = Guid.Empty;
+            }
         
-        // 고정 sector object인데, 미리 먹은 경우
-        if (GameManager.Save.currentSlotData.SectorSaveData.objectObtained.Contains(guid.ToString()))
-        {
-            gameObject.SetActive(false);
+            // 고정 sector object인데, 미리 먹은 경우
+            if (GameManager.Save.currentSlotData.SectorSaveData.objectObtained.Contains(guid.ToString()))
+            {
+                gameObject.SetActive(false);
+            }
         }
-    }
 
-    public void Activate()
-    {
-        if (guid != Guid.Empty)
+        public void Activate()
         {
-            Map.instance.ObtainedObject(guid.ToString());
-            GameManager.Save.currentSlotData.SectorSaveData.objectObtained.Add(guid.ToString());
-            OnActive?.Invoke();
+            if (guid != Guid.Empty)
+            {
+                Map.instance.ObtainedObject(guid.ToString());
+                GameManager.Save.currentSlotData.SectorSaveData.objectObtained.Add(guid.ToString());
+                OnActive?.Invoke();
+            }
         }
     }
 }

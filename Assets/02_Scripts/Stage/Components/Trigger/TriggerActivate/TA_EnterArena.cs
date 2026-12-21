@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class TA_EnterArena: ITriggerActivate
     {

@@ -1,7 +1,12 @@
-using chamwhy;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Poison : Debuff_DotDmg
     {

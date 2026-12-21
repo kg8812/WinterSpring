@@ -1,10 +1,11 @@
 using System;
-using chamwhy;
-using GameStateSpace;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Stages.Objects
 {
     public class ItemBox : MonoBehaviour, IOnInteract
     {

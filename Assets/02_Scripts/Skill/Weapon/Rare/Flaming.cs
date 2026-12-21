@@ -1,8 +1,12 @@
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class Flaming : MagicSkill
     {

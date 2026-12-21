@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy.UI.Focus;
-using Default;
-using Save.Schema;
-using UI;
-using UI.UI_SubItem;
 using UnityEngine;
+using Apis.Save;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.Screens
 {
     public class UI_SaveSlot : UI_Scene
     {

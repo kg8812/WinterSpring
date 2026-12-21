@@ -1,14 +1,18 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using Command;
-using Default;
-using NewNewInvenSpace;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players;
+using Apis.Commands;
+using Apis.Items.AttackItems;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "LilpaActive1", menuName = "Scriptable/Skill/LilpaActive1")]
 

@@ -1,6 +1,6 @@
 using Sirenix.OdinInspector;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class Suryongeum : Weapon
     {

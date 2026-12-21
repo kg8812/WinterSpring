@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using chamwhy.DataType;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Scenes
 {
     public class Tmi : MonoBehaviour
     {

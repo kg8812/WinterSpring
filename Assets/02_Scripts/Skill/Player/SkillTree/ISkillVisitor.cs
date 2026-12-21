@@ -1,4 +1,4 @@
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     // 고유트리 방랑자 인터페이스
     public interface ISkillVisitor

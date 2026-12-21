@@ -1,8 +1,8 @@
-﻿using chamwhy;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine.Serialization;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class Jingburger2C : SkillTree
     {

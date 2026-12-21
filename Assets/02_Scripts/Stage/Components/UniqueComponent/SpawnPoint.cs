@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using Apis;
-using Managers;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players;
+using Apis.Cameras;
+using Apis.Data;
+using Apis.UI.Screens;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class SpawnPoint : MonoBehaviour
     {

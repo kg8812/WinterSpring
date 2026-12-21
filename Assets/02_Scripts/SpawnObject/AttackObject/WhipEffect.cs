@@ -1,9 +1,8 @@
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class WhipEffect : Projectile // Tile sprite로 발사되는것처럼 보이는 형식
     {

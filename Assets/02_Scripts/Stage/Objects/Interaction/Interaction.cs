@@ -1,9 +1,11 @@
-using Default;
-using GameStateSpace;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Stages.Objects
 {
     public class Interaction : MonoBehaviour
     {

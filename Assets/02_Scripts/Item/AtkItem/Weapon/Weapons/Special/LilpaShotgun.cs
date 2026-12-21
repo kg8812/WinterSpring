@@ -3,8 +3,13 @@ using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.Utilities;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class LilpaShotgun : ProjectileWeapon
     {

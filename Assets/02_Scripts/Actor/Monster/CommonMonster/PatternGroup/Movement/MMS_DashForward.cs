@@ -1,7 +1,10 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     
     

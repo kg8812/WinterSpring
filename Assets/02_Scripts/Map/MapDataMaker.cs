@@ -1,6 +1,5 @@
 ﻿using System.IO;
 using System.Linq;
-using chamwhy.Model;
 using Sirenix.OdinInspector;
 
 #if UNITY_EDITOR
@@ -12,8 +11,10 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
+using Apis.Stages;
+using Apis.Utilities;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public class MapDataMaker : MonoBehaviour
     {

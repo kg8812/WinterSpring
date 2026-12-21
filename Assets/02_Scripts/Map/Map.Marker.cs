@@ -1,8 +1,11 @@
 ﻿using System.Collections.Generic;
-using _02_Scripts.UI.UI_SubItem;
 using UnityEngine;
+using Apis.Save;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public partial class Map
     {

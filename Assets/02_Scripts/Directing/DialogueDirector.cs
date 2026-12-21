@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.DataType;
-using GameStateSpace;
-using Managers;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Data;
+using Apis.Stages.Components;
+using Apis.UI.Hud;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Directing
+namespace Apis.Directing
 {
     public struct ScriptData
     {

@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Climb : EventState, IInterruptable, IAnimate
     {
         public override EPlayerState NextState { get => EPlayerState.Stop; set{} }

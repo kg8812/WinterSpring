@@ -1,8 +1,10 @@
-using Apis.SkillTree;
-using Save.Schema;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.Skills.Players.SkillTrees;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public abstract class PlayerPassiveSkill : PassiveSkill,IPlayerSkill
     {

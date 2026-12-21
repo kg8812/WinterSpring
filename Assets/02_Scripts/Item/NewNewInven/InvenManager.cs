@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using Apis;
-using NewNewInvenSpace;
 using UnityEngine;
-using InvenType = NewNewInvenSpace.InvenType;
+using InvenType = Apis.Items.Inventories.InvenType;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Items.Inventories
 {
     public class InvenManager : SingletonPersistent<InvenManager>
     {

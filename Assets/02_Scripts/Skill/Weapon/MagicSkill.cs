@@ -1,9 +1,17 @@
 using System.Collections.Generic;
-using UI;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Items;
+using Apis.Items.AttackItems.Weapons;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public abstract class MagicSkill : ActiveSkill
     {

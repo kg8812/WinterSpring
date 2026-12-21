@@ -1,7 +1,9 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using Apis.Maps;
+using Apis.Utilities;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New LandToGround", menuName = "Scriptable/Monster/Attack/LandToGround")]
     [System.Serializable]
@@ -15,7 +17,7 @@ namespace chamwhy.CommonMonster2
         private float realLandDuration;
         public override void Action(CommonMonster2 monster)
         {
-            realLandDuration = Default.Utils.CalculateDurationWithAtkSpeed(monster, landDuration);
+            realLandDuration = global::Apis.Utilities.Utils.CalculateDurationWithAtkSpeed(monster, landDuration);
             base.Action(monster);
             startPos = monster.transform.position;
             RaycastHit2D hit = Physics2D.Raycast(startPos, Vector2.down, 5, LayerMasks.Map | LayerMasks.Platform);

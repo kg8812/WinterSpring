@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy.Util;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors.Players.States;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [Serializable] [ShowInInspector]
     public class PatternGroup : HasChance
@@ -184,7 +187,7 @@ namespace chamwhy.CommonMonster2
             }
 
             if (_availablePg.Count == 0) return -1;
-            _availablePg = Default.Utils.GetChanceList<PatternGroup>(_availablePg);
+            _availablePg = global::Apis.Utilities.Utils.GetChanceList<PatternGroup>(_availablePg);
             int randId = Random.Range(0, _availablePg.Count);
 
             return _availablePg[randId].id;

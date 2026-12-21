@@ -1,38 +1,43 @@
 using System.Linq;
-using Apis;
-using Save.Schema;
 using Sirenix.Utilities;
+using Apis.Items;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities.Managers;
 
-public class LobbyWpObj : ItemSelections
+namespace Apis.Stages.Objects
 {
-    public override void OnInteract()
-    {
-        base.OnInteract();
-        var list = Drop();
 
-        foreach (var x in list)
+    public class LobbyWpObj : ItemSelections
+    {
+        public override void OnInteract()
         {
-            if (x is Weapon_PickUp pickup)
+            base.OnInteract();
+            var list = Drop();
+
+            foreach (var x in list)
             {
-                pickup.OnCollect.AddListener(y =>
+                if (x is Weapon_PickUp pickup)
                 {
-                    list.Where(a => a != y).ForEach(b => GameManager.Item.WeaponPickUp.Return(b as Weapon_PickUp));
-                });
+                    pickup.OnCollect.AddListener(y =>
+                    {
+                        list.Where(a => a != y).ForEach(b => GameManager.Item.WeaponPickUp.Return(b as Weapon_PickUp));
+                    });
+                }
             }
         }
-    }
-    void CheckUnlock()
-    {
-        // _isInteractable = DataAccess.LobbyData.IsOpen(301);
-        // if (InteractCheckEvent)
-        // {
-        //     GameManager.instance.WhenUnlock.RemoveListener(CheckUnlock);
-        // }
-    }
-    private void Start()
-    {
-        CheckUnlock();
-        GameManager.instance.WhenUnlock.RemoveListener(CheckUnlock);
-        GameManager.instance.WhenUnlock.AddListener(CheckUnlock);
+        void CheckUnlock()
+        {
+            // _isInteractable = DataAccess.LobbyData.IsOpen(301);
+            // if (InteractCheckEvent)
+            // {
+            //     GameManager.instance.WhenUnlock.RemoveListener(CheckUnlock);
+            // }
+        }
+        private void Start()
+        {
+            CheckUnlock();
+            GameManager.instance.WhenUnlock.RemoveListener(CheckUnlock);
+            GameManager.instance.WhenUnlock.AddListener(CheckUnlock);
+        }
     }
 }

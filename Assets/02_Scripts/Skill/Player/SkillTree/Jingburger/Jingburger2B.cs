@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using Apis.Actors.Players;
+using Apis.Utilities;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class Jingburger2B : SkillTree
     {

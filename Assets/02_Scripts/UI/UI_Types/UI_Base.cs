@@ -2,15 +2,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Default
+namespace Apis.UI
 { 
     public class UI_Base : SerializedMonoBehaviour
     {

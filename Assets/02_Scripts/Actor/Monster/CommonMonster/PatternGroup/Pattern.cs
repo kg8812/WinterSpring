@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New Pattern", menuName = "Scriptable/Monster/Pattern")][Serializable]
     public class Pattern: ScriptableObject

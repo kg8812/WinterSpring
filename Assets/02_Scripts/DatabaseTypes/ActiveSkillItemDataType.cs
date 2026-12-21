@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [Serializable]
     public class ActiveSkillItemDataType

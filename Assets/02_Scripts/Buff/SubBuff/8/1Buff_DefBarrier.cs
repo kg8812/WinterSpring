@@ -1,4 +1,6 @@
-namespace Apis
+using Apis.Utilities;
+using Apis.Utilities.Units;
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_DefBarrier : SubBuff
     {

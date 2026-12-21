@@ -1,4 +1,5 @@
-namespace Apis
+using Apis.Items.AttackItems.Weapons;
+namespace Apis.Skills.Weapons
 {
     public class FantasticDawnSkill : MagicSkill
     {

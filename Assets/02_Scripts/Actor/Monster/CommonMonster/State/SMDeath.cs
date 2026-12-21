@@ -1,7 +1,9 @@
 using UnityEngine;
 using System;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMDeath : ICommonMonsterState<CommonMonster2>
     {

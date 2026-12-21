@@ -1,58 +1,61 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using chamwhy;
-using EventData;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players.States;
 
-public class MonsterMoveComponent : UnitMoveComponent
+namespace Apis.Utilities.Units
 {
-    private Monster monster;
-    
-    public override void Init(IMovable mover, Collider2D col)
-    {
-        base.Init(mover, col);
-        
-        monster = mover as Monster;
-    }
 
-    private Coroutine KnockBackCoroutine;
-    
-    public override void KnockBack(Vector2 src, KnockBackData knockBackData, UnityAction OnBegin,
-        UnityAction OnEnd)
+    public class MonsterMoveComponent : UnitMoveComponent
     {
-        if (monster.canKnockBacked)
+        private Monster monster;
+    
+        public override void Init(IMovable mover, Collider2D col)
         {
-            if(KnockBackCoroutine != null) StopCoroutine(KnockBackCoroutine);
-            OnBegin?.Invoke();
-            ActorMovement.KnockBack2(src, knockBackData);
-            // 몬스터의 경우 Time이 아닌 vel.x, y가 최소가 근접할때까지 반복
-            KnockBackCoroutine = StartCoroutine(CheckKnockBackEnd(OnEnd));
+            base.Init(mover, col);
+        
+            monster = mover as Monster;
         }
-    }
+
+        private Coroutine KnockBackCoroutine;
     
-    private IEnumerator CheckKnockBackEnd(UnityAction onEnd, float minXY = 0.01f)
-    {
-        while (true)
+        public override void KnockBack(Vector2 src, KnockBackData knockBackData, UnityAction OnBegin,
+            UnityAction OnEnd)
         {
-            yield return null;
-            // magnitude가 맞긴하지만 어차피 적은거 판정이라 최적화 면에서 x, y 따로 계산
-            if (Mathf.Abs(monster.Rb.linearVelocity.x) <= minXY && Mathf.Abs(monster.Rb.linearVelocity.y) <= minXY)
+            if (monster.canKnockBacked)
             {
-                onEnd?.Invoke();
-                break;
+                if(KnockBackCoroutine != null) StopCoroutine(KnockBackCoroutine);
+                OnBegin?.Invoke();
+                ActorMovement.KnockBack2(src, knockBackData);
+                // 몬스터의 경우 Time이 아닌 vel.x, y가 최소가 근접할때까지 반복
+                KnockBackCoroutine = StartCoroutine(CheckKnockBackEnd(OnEnd));
             }
         }
-    }
+    
+        private IEnumerator CheckKnockBackEnd(UnityAction onEnd, float minXY = 0.01f)
+        {
+            while (true)
+            {
+                yield return null;
+                // magnitude가 맞긴하지만 어차피 적은거 판정이라 최적화 면에서 x, y 따로 계산
+                if (Mathf.Abs(monster.Rb.linearVelocity.x) <= minXY && Mathf.Abs(monster.Rb.linearVelocity.y) <= minXY)
+                {
+                    onEnd?.Invoke();
+                    break;
+                }
+            }
+        }
 
-    public override void MoveCCOn()
-    {
-        base.MoveCCOn();
-    }
+        public override void MoveCCOn()
+        {
+            base.MoveCCOn();
+        }
 
-    public override void MoveCCOff()
-    {
-        base.MoveCCOff();
+        public override void MoveCCOff()
+        {
+            base.MoveCCOff();
+        }
     }
 }

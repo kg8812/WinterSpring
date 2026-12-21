@@ -1,9 +1,9 @@
 ﻿using System;
-using chamwhy.Managers;
 using TMPro;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI
 {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class ConstText: MonoBehaviour

@@ -1,9 +1,13 @@
 ﻿using System;
-using chamwhy;
 using Sirenix.OdinInspector;
 using Random = UnityEngine.Random;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class GoseguTree3A : SkillTree
     {

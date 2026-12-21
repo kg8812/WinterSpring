@@ -1,10 +1,11 @@
-namespace Apis
+using Apis.Utilities;
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_AllStat : Buff_Base
     {
         public Buff_AllStat(Buff buff) : base(buff)
         {
-            foreach (var actorStatType in Default.Utils.StatTypes)
+            foreach (var actorStatType in global::Apis.Utilities.Utils.StatTypes)
             {
                 switch (buff.ValueType)
                 {

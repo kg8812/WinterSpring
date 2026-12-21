@@ -1,7 +1,9 @@
-﻿using Apis;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
 
-namespace chamwhy
+namespace Apis.SpawnObjects
 {
     public class MonsterFactory: IObjectFactory
     {

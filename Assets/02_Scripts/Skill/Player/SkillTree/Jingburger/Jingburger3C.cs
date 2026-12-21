@@ -1,7 +1,12 @@
-﻿using chamwhy.DataType;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
+using Apis.Actors.Players;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class Jingburger3C : SkillTree
     {

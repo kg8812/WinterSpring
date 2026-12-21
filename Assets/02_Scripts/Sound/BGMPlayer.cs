@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BGMPlayer : MonoBehaviour
+namespace Apis.Sounds
 {
-    public List<string> Sounds = new();
 
-    private void OnEnable()
+    public class BGMPlayer : MonoBehaviour
     {
+        public List<string> Sounds = new();
+
+        private void OnEnable()
+        {
         
+        }
     }
 }

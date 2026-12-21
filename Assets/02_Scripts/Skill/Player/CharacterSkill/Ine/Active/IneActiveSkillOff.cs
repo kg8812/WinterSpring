@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items.AttackItems;
+using Apis.UI.Hud;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "IneActiveOff", menuName = "Scriptable/Skill/Ine/ActiveOff")]
 

@@ -1,13 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Actors.Summons;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "GoseguPassive", menuName = "Scriptable/Skill/GoseguPassive")]
     public class GoseguPassive : PlayerPassiveSkill

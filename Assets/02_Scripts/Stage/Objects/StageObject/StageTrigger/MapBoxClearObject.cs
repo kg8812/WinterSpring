@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     [RequireComponent(typeof(SectorObject))]
     public class MapBoxClearObject: MonoBehaviour

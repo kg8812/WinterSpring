@@ -1,6 +1,7 @@
 ﻿using Sirenix.OdinInspector;
+using Apis.Actors.Players;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class JururuTree2D : SkillTree
     {

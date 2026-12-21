@@ -1,4 +1,4 @@
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree1D : SkillTree
     {

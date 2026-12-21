@@ -1,13 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using Default;
 using DG.Tweening;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players.States;
+using Apis.Actors.Summons;
+using Apis.Buffs.SubBuffs;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public partial class GoseguDrone
     {

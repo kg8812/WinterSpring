@@ -1,10 +1,11 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-using Managers;
 using UnityEngine.Events;
+using Apis.Cameras;
+using Apis.Utilities.DesignPatterns;
 
-namespace UI
+namespace Apis.UI
 {
     public class LetterBoxer : Singleton<LetterBoxer>
     {

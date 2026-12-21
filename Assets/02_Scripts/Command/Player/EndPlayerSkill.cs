@@ -1,17 +1,22 @@
-using Command;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Skills;
 
-[CreateAssetMenu(fileName = "EndActiveSkill", menuName = "ActorCommand/Player/EndActiveSkill")]
-
-public class EndPlayerSkill : PlayerCommand
+namespace Apis.Commands
 {
-    protected override void Invoke(Player go)
-    {
-        go?.ActiveSkill?.DeActive();
-    }
 
-    public override bool InvokeCondition(Player go)
+    [CreateAssetMenu(fileName = "EndActiveSkill", menuName = "ActorCommand/Player/EndActiveSkill")]
+
+    public class EndPlayerSkill : PlayerCommand
     {
-        return true;
+        protected override void Invoke(Player go)
+        {
+            go?.ActiveSkill?.DeActive();
+        }
+
+        public override bool InvokeCondition(Player go)
+        {
+            return true;
+        }
     }
 }

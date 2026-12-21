@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-namespace chamwhy.UI
+namespace Apis.UI.Elements
 {
     public enum PropertyNames
     {

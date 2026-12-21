@@ -1,8 +1,10 @@
-﻿using chamwhy;
-using Default;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class CreatePlateExtension: ProjectileExtension
     {

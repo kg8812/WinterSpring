@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public partial class Monster
     {

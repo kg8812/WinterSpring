@@ -1,8 +1,8 @@
-﻿using chamwhy.Managers;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using Apis.Utilities.DesignPatterns;
 
-namespace Managers
+namespace Apis.Utilities.Managers
 {
     public class LightManager: SingletonPersistent<LightManager>
     {

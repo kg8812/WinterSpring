@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class UITester: MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {

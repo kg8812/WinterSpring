@@ -1,7 +1,6 @@
-﻿using chamwhy.UI;
-using Save.Schema;
+﻿using Apis.UI.Elements;
 
-namespace chamwhy
+namespace Apis.UI.Popups
 {
     public class GraphicSettingController : UISetting_Content
     {

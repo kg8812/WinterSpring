@@ -1,9 +1,10 @@
-﻿using Apis;
-using chamwhy;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
+using Apis.Actors.Monsters;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class MonsterCreateTester: MonoBehaviour
     {

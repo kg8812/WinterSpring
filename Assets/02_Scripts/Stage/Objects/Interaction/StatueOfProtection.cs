@@ -1,74 +1,83 @@
 using System;
-using Apis;
-using chamwhy.DataType;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.Actors.Players;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using ValueType = Apis.Utilities.ValueType;
 
-public class StatueOfProtection : MonoBehaviour, IOnInteract
+namespace Apis.Stages.Objects
 {
-    public Func<bool> InteractCheckEvent { get; set; }
 
-    [LabelText("버프 지속시간")] public float duration;
-    [LabelText("공격력 증가량")] public float atk;
-    [LabelText("방어력 증가량")] public float def;
-    [LabelText("결속력 증가량")] public float cd;
+    public class StatueOfProtection : MonoBehaviour, IOnInteract
+    {
+        public Func<bool> InteractCheckEvent { get; set; }
 
-    private Buff atkBuff;
-    private Buff defBuff;
-    private Buff cdBuff;
+        [LabelText("버프 지속시간")] public float duration;
+        [LabelText("공격력 증가량")] public float atk;
+        [LabelText("방어력 증가량")] public float def;
+        [LabelText("결속력 증가량")] public float cd;
 
-    private Buff[] buffs = new Buff [3];
-    private bool isUsed;
+        private Buff atkBuff;
+        private Buff defBuff;
+        private Buff cdBuff;
+
+        private Buff[] buffs = new Buff [3];
+        private bool isUsed;
     
-    bool Check()
-    {
-        return DataAccess.LobbyData.IsOpen(501) && !isUsed;
-    }
-    private void Start()
-    {
-        InteractCheckEvent += Check;
-        isUsed = false;
-    }
-
-    public void OnInteract()
-    {
-        if (atkBuff == null)
+        bool Check()
         {
-            BuffDataType data = new BuffDataType(SubBuffType.Buff_Atk)
-            {
-                buffPower = new[]{atk}, buffCategory = 1, buffDuration = duration,
-                buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
-                buffIconPath = "BuffIcon_atkUp"
-            };
-            atkBuff = new(data, GameManager.instance.Player);
+            return DataAccess.LobbyData.IsOpen(501) && !isUsed;
         }
-        if (defBuff == null)
+        private void Start()
         {
-            BuffDataType data = new BuffDataType(SubBuffType.Buff_Def)
-            {
-                buffPower = new[]{def}, buffCategory = 1, buffDuration = duration,
-                buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
-                buffIconPath = "BuffIcon_defUp"
-            };
-            defBuff = new(data, GameManager.instance.Player);
-        }
-        if (cdBuff == null)
-        {
-            BuffDataType data = new BuffDataType(SubBuffType.Buff_CD)
-            {
-                buffPower = new[]{cd}, buffCategory = 1, buffDuration = duration,
-                buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
-            };
-            cdBuff = new(data, GameManager.instance.Player);
+            InteractCheckEvent += Check;
+            isUsed = false;
         }
 
-        buffs[0] = atkBuff;
-        buffs[1] = defBuff;
-        buffs[2] = cdBuff;
-        buffs[Random.Range(0,buffs.Length)]?.AddSubBuff(GameManager.instance.Player,null);
+        public void OnInteract()
+        {
+            if (atkBuff == null)
+            {
+                BuffDataType data = new BuffDataType(SubBuffType.Buff_Atk)
+                {
+                    buffPower = new[]{atk}, buffCategory = 1, buffDuration = duration,
+                    buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
+                    buffIconPath = "BuffIcon_atkUp"
+                };
+                atkBuff = new(data, GameManager.instance.Player);
+            }
+            if (defBuff == null)
+            {
+                BuffDataType data = new BuffDataType(SubBuffType.Buff_Def)
+                {
+                    buffPower = new[]{def}, buffCategory = 1, buffDuration = duration,
+                    buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
+                    buffIconPath = "BuffIcon_defUp"
+                };
+                defBuff = new(data, GameManager.instance.Player);
+            }
+            if (cdBuff == null)
+            {
+                BuffDataType data = new BuffDataType(SubBuffType.Buff_CD)
+                {
+                    buffPower = new[]{cd}, buffCategory = 1, buffDuration = duration,
+                    buffDispellType = 1, applyType = 0, buffMaxStack = 1, valueType = ValueType.Ratio, showIcon = true,
+                };
+                cdBuff = new(data, GameManager.instance.Player);
+            }
 
-        isUsed = true;
+            buffs[0] = atkBuff;
+            buffs[1] = defBuff;
+            buffs[2] = cdBuff;
+            buffs[Random.Range(0,buffs.Length)]?.AddSubBuff(GameManager.instance.Player,null);
+
+            isUsed = true;
+        }
     }
 }

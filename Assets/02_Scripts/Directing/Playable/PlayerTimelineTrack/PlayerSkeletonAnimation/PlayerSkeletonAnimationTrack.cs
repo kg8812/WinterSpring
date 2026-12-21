@@ -4,6 +4,10 @@ using UnityEngine.Timeline;
 using Spine.Unity;
 using Spine.Unity.Playables;
 
-public class PlayerSkeletonAnimationTrack : SpineAnimationStateTrack
+namespace Apis.Directing
 {
+
+    public class PlayerSkeletonAnimationTrack : SpineAnimationStateTrack
+    {
+    }
 }

@@ -1,4 +1,6 @@
-namespace Apis
+using Apis.Actors;
+using Apis.Utilities.Units;
+namespace Apis.Buffs
 {
     public partial class Buff
     {

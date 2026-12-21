@@ -3,16 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Default;
-using UI;
-using Managers;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
+using Apis.Actors.Players;
+using Apis.Cameras;
+using Apis.Stages;
+using Apis.UI;
+using Apis.Utilities.AssetLoading;
 
-namespace chamwhy.Managers
+namespace Apis.Utilities.Managers
 { 
     public enum SceneType
     {

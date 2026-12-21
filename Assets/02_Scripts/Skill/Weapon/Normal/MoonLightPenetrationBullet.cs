@@ -1,7 +1,9 @@
-using chamwhy;
 using Sirenix.OdinInspector;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class MoonLightPenetrationBullet : MagicSkill
     {

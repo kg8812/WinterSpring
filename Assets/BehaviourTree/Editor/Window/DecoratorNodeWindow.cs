@@ -2,57 +2,62 @@ using System;
 using UnityEditor;
 using UnityEngine;
 using System.IO;
+using Apis.Utilities;
 
-public class DecoratorNodeWindow : EditorWindow
+namespace Apis.BehaviourTreeTool
 {
-    string className = "";
-    string classOriginalName = "";
-    string scriptName = "NewScript";
 
-    public void Init(string className)
+    public class DecoratorNodeWindow : EditorWindow
     {
-        this.className = className;
-        classOriginalName = className;
-        if (className.Contains("DecoratorNode"))
+        string className = "";
+        string classOriginalName = "";
+        string scriptName = "NewScript";
+
+        public void Init(string className)
         {
-            int idx = className.IndexOf("DecoratorNode", StringComparison.Ordinal);
-            this.className = className[..idx];
+            this.className = className;
+            classOriginalName = className;
+            if (className.Contains("DecoratorNode"))
+            {
+                int idx = className.IndexOf("DecoratorNode", StringComparison.Ordinal);
+                this.className = className[..idx];
+            }
         }
-    }
-    private void OnGUI()
-    {
-        minSize = new Vector2(300, 200);
-
-
-        GUILayout.Label("Enter a script name:");
-        scriptName = EditorGUILayout.TextField("Script Name", scriptName);
-
-        GUILayout.Space(20);
-
-        string path = "Assets/BehaviourTree/Scripts/DecoratorNodes/" + className;
-
-
-        if (GUILayout.Button("Create New Script"))
+        private void OnGUI()
         {
-            Debug.Log(className);
-            if (!string.IsNullOrEmpty(scriptName))
-            {
-                string templatePath = "Assets/BehaviourTree/Templates/DecoratorNodeTemplate.txt";
-                string scriptPath = path + "/" + scriptName + ".cs";
+            minSize = new Vector2(300, 200);
 
-                string template = File.ReadAllText(templatePath);
-                template = template.Replace("#Name#", scriptName);
-                template = template.Replace("#Name2#", classOriginalName);
-                File.WriteAllText(scriptPath, template);
-                AssetDatabase.Refresh();
-                AssetDatabase.SaveAssets();
-            }
-            else
-            {
-                Debug.LogWarning("Name is empty.");
-            }
 
-            Close();
+            GUILayout.Label("Enter a script name:");
+            scriptName = EditorGUILayout.TextField("Script Name", scriptName);
+
+            GUILayout.Space(20);
+
+            string path = "Assets/BehaviourTree/Scripts/DecoratorNodes/" + className;
+
+
+            if (GUILayout.Button("Create New Script"))
+            {
+                Debug.Log(className);
+                if (!string.IsNullOrEmpty(scriptName))
+                {
+                    string templatePath = "Assets/BehaviourTree/Templates/DecoratorNodeTemplate.txt";
+                    string scriptPath = path + "/" + scriptName + ".cs";
+
+                    string template = File.ReadAllText(templatePath);
+                    template = template.Replace("#Name#", scriptName);
+                    template = template.Replace("#Name2#", classOriginalName);
+                    File.WriteAllText(scriptPath, template);
+                    AssetDatabase.Refresh();
+                    AssetDatabase.SaveAssets();
+                }
+                else
+                {
+                    Debug.LogWarning("Name is empty.");
+                }
+
+                Close();
+            }
         }
     }
 }

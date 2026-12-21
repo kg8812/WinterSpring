@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
+using Apis.Items.AttackItems.Weapons;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 
 {
     public class BoneHarpoonSkill : MagicSkill

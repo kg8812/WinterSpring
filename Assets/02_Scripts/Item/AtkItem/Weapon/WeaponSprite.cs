@@ -4,7 +4,8 @@ using UnityEngine;
 
 #if UNITY_EDITOR
 #endif
-namespace Apis
+using Apis.BehaviourTreeTool;
+namespace Apis.Items.AttackItems.Weapons
 {
     public class WeaponSprite : MonoBehaviour
     {

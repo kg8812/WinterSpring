@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using Save.Schema;
 using UnityEngine;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [System.Serializable]
     public class LevelDataType

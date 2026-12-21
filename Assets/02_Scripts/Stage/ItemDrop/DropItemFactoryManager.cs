@@ -1,7 +1,12 @@
 using System.Collections.Generic;
-using chamwhy.Managers;
+using Apis.Items;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Skills;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
     public class DropItemFactoryManager : SingletonPersistent<DropItemFactoryManager>
     {

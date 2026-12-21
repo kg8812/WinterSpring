@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Default;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Utilities.Units
 {
     [FoldoutGroup("기획쪽 수정 변수들")]
     [TabGroup("기획쪽 수정 변수들/group1", "기본 스탯")]

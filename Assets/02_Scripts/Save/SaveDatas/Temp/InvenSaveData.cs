@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
-using Apis;
-using chamwhy;
-using NewNewInvenSpace;
 using UnityEngine;
+using Apis.Items;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Items.Inventories;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     [Serializable]
     public class InvenSaveData : ISaveData

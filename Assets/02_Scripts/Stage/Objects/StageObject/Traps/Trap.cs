@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public abstract class Trap: MonoBehaviour
     {

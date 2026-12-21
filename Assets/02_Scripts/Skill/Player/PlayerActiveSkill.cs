@@ -1,10 +1,15 @@
-using Apis.SkillTree;
-using Save.Schema;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.Skills.Players.SkillTrees;
+using Apis.UI.Hud;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public abstract class PlayerActiveSkill : ActiveSkill , IPlayerSkill
     {

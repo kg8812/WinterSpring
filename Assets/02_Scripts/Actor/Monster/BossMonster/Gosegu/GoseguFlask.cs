@@ -1,7 +1,11 @@
 using DG.Tweening;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class GoseguFlask : BossAttackCollider
     {

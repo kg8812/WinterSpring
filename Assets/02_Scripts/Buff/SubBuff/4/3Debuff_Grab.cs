@@ -1,7 +1,9 @@
 using DG.Tweening;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Grab : Debuff_CC
     {

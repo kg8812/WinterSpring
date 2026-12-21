@@ -1,16 +1,17 @@
 using System;
 using System.Collections.Generic;
-using Apis;
-using Default;
-using Save.Schema;
 using TMPro;
-using UISpaces;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.Skills;
+using Apis.UI.SubItems;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_MainHud : UI_Main
     {

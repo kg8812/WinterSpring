@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-namespace Default
+namespace Apis.UI
 {
     public class UI_EventHandler : MonoBehaviour,IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IDropHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
     {

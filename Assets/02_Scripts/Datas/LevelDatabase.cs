@@ -1,11 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using Save.Schema;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     public class LevelDatabase : Database
     {

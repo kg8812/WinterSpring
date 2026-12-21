@@ -1,17 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using Directing;
-using Managers;
-using Save.Schema;
-using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.UI.TabMenu;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.UI.Screens
 {
     public class UI_Shelter : UI_TabMenu
     {

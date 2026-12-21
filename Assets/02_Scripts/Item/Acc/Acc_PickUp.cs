@@ -1,14 +1,13 @@
-using chamwhy;
-using chamwhy.Managers;
-using NewNewInvenSpace;
-using Save.Schema;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Items.Inventories;
+using Apis.Stages.ItemDrops;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
-    public class Acc_PickUp : chamwhy.DropItem
+    public class Acc_PickUp : DropItem
     {
         // 악세사리 픽업 (획득용) 스크립트
 
@@ -40,7 +39,7 @@ namespace Apis
             InvenManager.instance.Acc.Add(item, InvenType.Storage);
             OnCollect.Invoke(this);
             GameManager.Item.AccPickUp.Return(this);
-            GameManager.UI.CreateUI("UI_ItemPopup", chamwhy.UIType.Main).GetComponent<UI_ItemPopUp>().Init(item);
+            GameManager.UI.CreateUI("UI_ItemPopup", UIType.Main).GetComponent<UI_ItemPopUp>().Init(item);
         }       
 
         public void CreateNew(Accessory item)

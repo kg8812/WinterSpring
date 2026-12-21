@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New AttackObjectCreation", menuName = "Scriptable/Monster/Attack/attackObjectCreation")]
     [System.Serializable]
@@ -22,7 +25,7 @@ namespace chamwhy.CommonMonster2
         
         public override void Action(CommonMonster2 monster)
         {
-            realCreationDelay = Default.Utils.CalculateDurationWithAtkSpeed(monster, creationDelay);
+            realCreationDelay = global::Apis.Utilities.Utils.CalculateDurationWithAtkSpeed(monster, creationDelay);
             // Debug.Log("Action");
             base.Action(monster);
             _monster = monster;

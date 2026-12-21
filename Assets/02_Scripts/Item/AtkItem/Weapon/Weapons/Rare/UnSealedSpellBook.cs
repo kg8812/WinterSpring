@@ -1,10 +1,12 @@
 using System.Collections.Generic;
-using chamwhy;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class UnSealedSpellBook : MagicWeapon
     {

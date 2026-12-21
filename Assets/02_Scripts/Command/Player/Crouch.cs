@@ -1,5 +1,6 @@
 using UnityEngine;
-namespace Command
+using Apis.Actors.Players;
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Crouch", menuName = "ActorCommand/Player/Crouch", order = 1)]    
     public class Crouch : PlayerCommand

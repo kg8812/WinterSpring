@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Attack : EventState, IAnimate
     {
         public override EPlayerState NextState { get => _player.onAir ? EPlayerState.AirAttackWaiting : EPlayerState.AttackWaiting; set {} }
@@ -33,7 +35,7 @@ namespace PlayerState {
 
             _player.StateEvent.AddEvent(EventType.OnEventState, Cancel);
 
-            _player.Controller.SetCommandState(Command.ECommandType.Attack);
+            _player.Controller.SetCommandState(ECommandType.Attack);
 
         }
 
@@ -54,7 +56,7 @@ namespace PlayerState {
 
             _player.OnAttack = false;
 
-            _player.Controller.SetCommandState(Command.ECommandType.None);
+            _player.Controller.SetCommandState(ECommandType.None);
         }
         public override bool EscapeCondition()
         {

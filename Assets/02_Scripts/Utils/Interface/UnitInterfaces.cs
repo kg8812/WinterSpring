@@ -1,18 +1,23 @@
 using System;
 using System.Collections;
-using chamwhy;
 using DG.Tweening;
-using EventData;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Buffs;
+using Apis.Utilities.Units;
 
-public enum EActorDirection
+namespace Apis.Utilities
 {
-    Left = -1,
-    Right = 1,
+    public enum EActorDirection
+    {
+        Left = -1,
+        Right = 1,
+    }
 }
 
-namespace Apis
+namespace Apis.Utilities
 {
     public interface IAttackable : IMonoBehaviour
     {

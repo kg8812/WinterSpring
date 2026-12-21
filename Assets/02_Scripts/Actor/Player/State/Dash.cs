@@ -3,8 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Dash : EventState, IInterruptable, IAnimate
     {
         public override EPlayerState NextState { get => EPlayerState.Stop; set{ } }
@@ -47,7 +51,7 @@ namespace PlayerState {
             _player.StateEvent.AddEvent(EventType.OnLanding, (e) => _player.AirDashed = 0);
             _player.StateEvent.AddEvent(EventType.OnEventState, (e) => { if(_player.CurrentState != EPlayerState.DashLanding) _player.CoolDown.StopCd(EPlayerCd.Dash); });
 
-            _player.Controller.SetCommandState(Command.ECommandType.Dash);
+            _player.Controller.SetCommandState(ECommandType.Dash);
         }
 
         public override void OnExit()
@@ -64,7 +68,7 @@ namespace PlayerState {
             _player.CoolDown.StopCd(EPlayerCd.DashToAttack);
             _player.CoolDown.StopCd(EPlayerCd.DashToJump);
 
-            _player.Controller.SetCommandState(Command.ECommandType.None);
+            _player.Controller.SetCommandState(ECommandType.None);
         }
 
         public override bool EscapeCondition()
@@ -110,7 +114,7 @@ namespace PlayerState {
             exitTweener = _player.DashLanding(_player.DashLandingTime, _player.DashDelayDistance, _player.DashDelaySpeedGraph);
             exitTweener.onComplete += () => exitFlag = true;
 
-            _player.Controller.SetCommandState(Command.ECommandType.Dash);
+            _player.Controller.SetCommandState(ECommandType.Dash);
         }
 
         public override bool EscapeCondition()
@@ -124,7 +128,7 @@ namespace PlayerState {
 
             exitTweener?.Kill();
 
-            _player.Controller.SetCommandState(Command.ECommandType.None);
+            _player.Controller.SetCommandState(ECommandType.None);
         }
 
         public void OnEnterAnimate()

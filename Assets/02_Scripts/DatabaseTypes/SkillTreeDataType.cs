@@ -1,8 +1,9 @@
 using System;
-using Apis.SkillTree;
-using Save.Schema;
+using Apis.Save;
+using Apis.Skills.Players.SkillTrees;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [Serializable]
     public class SkillTreeDataType

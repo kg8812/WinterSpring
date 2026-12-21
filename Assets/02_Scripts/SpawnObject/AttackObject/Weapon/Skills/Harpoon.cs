@@ -1,7 +1,12 @@
-using chamwhy;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class Harpoon : Boomerang
     {

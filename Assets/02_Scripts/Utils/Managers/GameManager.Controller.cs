@@ -1,16 +1,19 @@
-public partial class GameManager
+namespace Apis.Utilities.Managers
 {
-    public static IController DefaultController;
-    public static IController PlayerController;
-    private static IController uiController;
-
-    public static IController UiController
+    public partial class GameManager
     {
-        get => uiController;
-        set
+        public static IController DefaultController;
+        public static IController PlayerController;
+        private static IController uiController;
+
+        public static IController UiController
         {
-            uiController = value;
-            // Debug.LogError($"컨트롤러 바뀜 {value}");
+            get => uiController;
+            set
+            {
+                uiController = value;
+                // Debug.LogError($"컨트롤러 바뀜 {value}");
+            }
         }
     }
 }

@@ -1,9 +1,8 @@
-using Default;
-using chamwhy.UI;
-using Managers;
 using TMPro;
+using Apis.UI.Elements;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Popups
 {
     public class UI_SystemAlert : UI_Popup
     {

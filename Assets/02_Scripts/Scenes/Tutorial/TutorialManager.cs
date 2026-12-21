@@ -1,7 +1,8 @@
-﻿using Save.Schema;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Scenes.Tutorial
+namespace Apis.Scenes
 {
     public class TutorialManager: MonoBehaviour
     {

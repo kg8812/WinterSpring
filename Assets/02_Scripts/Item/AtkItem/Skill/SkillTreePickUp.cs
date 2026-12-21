@@ -1,36 +1,38 @@
 using System;
 using System.Collections.Generic;
-using Apis.SkillTree;
-using chamwhy;
-using chamwhy.Managers;
-using Default;
-using Managers;
-using Save.Schema;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Save;
+using Apis.Skills.Players.SkillTrees;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
 
-public class SkillTreePickUp : DropItem
+namespace Apis.Items.AttackItems
 {
-    [InfoBox("1 - 15 사이로 입력. 해당 순서의 스킬트리가 캐릭터 전부 오픈됨")]
-    public List<int> skillTreeIndex;
 
-    private void Awake()
+    public class SkillTreePickUp : DropItem
     {
-        isInteractable = true;
-    }
+        [InfoBox("1 - 15 사이로 입력. 해당 순서의 스킬트리가 캐릭터 전부 오픈됨")]
+        public List<int> skillTreeIndex;
 
-    public override void InvokeInteraction()
-    {
-        var enums = Enum.GetValues(typeof(PlayerType));
-        skillTreeIndex?.ForEach(x =>
+        private void Awake()
         {
-            foreach (PlayerType playerType in enums)
+            isInteractable = true;
+        }
+
+        public override void InvokeInteraction()
+        {
+            var enums = Enum.GetValues(typeof(PlayerType));
+            skillTreeIndex?.ForEach(x =>
             {
-                SkillTreeDatas.activatedIndex.Add(
-                    ((int)playerType + 1) * 100 + x);
-            }
-        });
-        SystemManager.SystemAlert("스킬트리 활성화",null);
-        Destroy(gameObject);
+                foreach (PlayerType playerType in enums)
+                {
+                    SkillTreeDatas.activatedIndex.Add(
+                        ((int)playerType + 1) * 100 + x);
+                }
+            });
+            SystemManager.SystemAlert("스킬트리 활성화",null);
+            Destroy(gameObject);
+        }
     }
 }

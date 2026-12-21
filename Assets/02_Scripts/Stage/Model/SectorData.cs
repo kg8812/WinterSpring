@@ -1,11 +1,12 @@
-﻿using chamwhy.DataType;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using chamwhy.Util;
 using UnityEngine;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
 
-namespace chamwhy.Model
+namespace Apis.Stages
 {
     public class FloorCleanUpData
     {

@@ -1,11 +1,16 @@
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
-using Managers;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Cameras;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     [CreateAssetMenu(fileName = "MeteorSkill", menuName = "Scriptable/Skill/Weapon/MeteorSkill")]
     public class MeteorSkill : MagicSkill

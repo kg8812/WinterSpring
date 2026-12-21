@@ -1,6 +1,10 @@
 using UnityEngine;
+using Apis.Actors;
+using Apis.Items.AttackItems;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     #region 공격방식 인터페이스
     public interface IAttackStrategy

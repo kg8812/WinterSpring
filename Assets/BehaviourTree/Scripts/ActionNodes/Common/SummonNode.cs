@@ -1,8 +1,15 @@
 using System.Collections.Generic;
-using chamwhy;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Monsters;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
 namespace Apis.BehaviourTreeTool
 {

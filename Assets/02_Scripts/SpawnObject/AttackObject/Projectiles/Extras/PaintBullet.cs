@@ -1,27 +1,35 @@
-using Apis;
-using chamwhy;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-public class PaintBullet : Projectile
+namespace Apis.SpawnObjects.AttackObjects
 {
-    [HideInInspector] public float size;
 
-    public override void Destroy()
+    public class PaintBullet : Projectile
     {
-        AttackObject exp = GameManager.Factory.Get<AttackObject>(FactoryManager.FactoryType.AttackObject,
-            "paintExplosion", transform.position);
+        [HideInInspector] public float size;
 
-        exp.transform.localScale = Vector3.one * size;
-        exp.Init(_attacker,new AtkBase(_attacker,DmgRatio),1);
-        exp.AddEventUntilInitOrDestroy(AddDebuff);
-        base.Destroy();
-    }
-
-    void AddDebuff(EventParameters parameters)
-    {
-        if (parameters?.target is Actor t)
+        public override void Destroy()
         {
-            t.AddSubBuff(_eventUser,SubBuffType.Debuff_Poison);
+            AttackObject exp = GameManager.Factory.Get<AttackObject>(FactoryManager.FactoryType.AttackObject,
+                "paintExplosion", transform.position);
+
+            exp.transform.localScale = Vector3.one * size;
+            exp.Init(_attacker,new AtkBase(_attacker,DmgRatio),1);
+            exp.AddEventUntilInitOrDestroy(AddDebuff);
+            base.Destroy();
+        }
+
+        void AddDebuff(EventParameters parameters)
+        {
+            if (parameters?.target is Actor t)
+            {
+                t.AddSubBuff(_eventUser,SubBuffType.Debuff_Poison);
+            }
         }
     }
 }

@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "ChainAction",menuName = "ActorCommand/Player/ChainAction")]
     public class UseChainAction : PlayerCommand

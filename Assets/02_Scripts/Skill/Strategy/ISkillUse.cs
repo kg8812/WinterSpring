@@ -1,4 +1,6 @@
-namespace Apis
+using Apis.Skills.Players;
+using Apis.Utilities.Managers;
+namespace Apis.Skills
 {
     public interface ISkillUse
     {

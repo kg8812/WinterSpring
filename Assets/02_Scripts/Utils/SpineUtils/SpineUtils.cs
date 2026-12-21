@@ -1,8 +1,7 @@
-using Default;
 using Spine.Unity;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Utilities
 {
     public static class SpineUtils
     {

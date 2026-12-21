@@ -1,4 +1,4 @@
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     class NyongpaSword : ThrowRushWeapon
     {

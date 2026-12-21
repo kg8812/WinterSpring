@@ -1,6 +1,10 @@
 ﻿using UnityEngine;
+using Apis.Items;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy.Destroyable
+namespace Apis.Stages.Objects
 {
     public class CreateGermDestroyable: DestroyableObject
     {

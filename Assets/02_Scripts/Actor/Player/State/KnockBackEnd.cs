@@ -1,48 +1,53 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-public class KnockBackEnd : EventState, IAnimate, IInterruptable
+namespace Apis.Actors.Players.States
 {
-    public override EPlayerState NextState { get => EPlayerState.Idle; set{} }
-    public float InterruptTime { get => _player.KnockbackEndCancelTime; set{} }
 
-    public EPlayerState[] InteruptableStates => new EPlayerState[] { EPlayerState.Attack, EPlayerState.Skill, EPlayerState.Jump, EPlayerState.Dash, EPlayerState.Crouch, EPlayerState.Move, EPlayerState.AirMove };
-
-    public override bool EscapeCondition()
+    public class KnockBackEnd : EventState, IAnimate, IInterruptable
     {
-        return escapeFlag;
-    }
-    private bool escapeFlag = false;
-    public override void OnEnter(Player t)
-    {
-        base.OnEnter(t);
-        if(_player.onAir) escapeFlag = true;
+        public override EPlayerState NextState { get => EPlayerState.Idle; set{} }
+        public float InterruptTime { get => _player.KnockbackEndCancelTime; set{} }
 
-        _player.StateEvent.AddEvent(EventType.OnIdleMotion, (e) => escapeFlag = true );
-    }
+        public EPlayerState[] InteruptableStates => new EPlayerState[] { EPlayerState.Attack, EPlayerState.Skill, EPlayerState.Jump, EPlayerState.Dash, EPlayerState.Crouch, EPlayerState.Move, EPlayerState.AirMove };
 
-    public override void FixedUpdate()
-    {
-        base.FixedUpdate();
-        _player.MoveComponent.ForceActorMovement.Friction(5);
-    }
+        public override bool EscapeCondition()
+        {
+            return escapeFlag;
+        }
+        private bool escapeFlag = false;
+        public override void OnEnter(Player t)
+        {
+            base.OnEnter(t);
+            if(_player.onAir) escapeFlag = true;
 
-    public override void OnExit()
-    {
-        base.OnExit();
-        // Debug.Log("Exit");
-        _player.StateEvent.ExecuteEventOnce(EventType.OnKnockbackComplete, null);
-    }
+            _player.StateEvent.AddEvent(EventType.OnIdleMotion, (e) => escapeFlag = true );
+        }
 
-    public void OnEnterAnimate()
-    {
-        _player.AnimController.ResetTrigger(EAnimationTrigger.KnockbackEnd);
-        _player.AnimController.SetTrigger(EAnimationTrigger.KnockbackEnd);
-    }
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            _player.MoveComponent.ForceActorMovement.Friction(5);
+        }
 
-    public void OnExitAnimate()
-    {
+        public override void OnExit()
+        {
+            base.OnExit();
+            // Debug.Log("Exit");
+            _player.StateEvent.ExecuteEventOnce(EventType.OnKnockbackComplete, null);
+        }
+
+        public void OnEnterAnimate()
+        {
+            _player.AnimController.ResetTrigger(EAnimationTrigger.KnockbackEnd);
+            _player.AnimController.SetTrigger(EAnimationTrigger.KnockbackEnd);
+        }
+
+        public void OnExitAnimate()
+        {
+        }
     }
 }

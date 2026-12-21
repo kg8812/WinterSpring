@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class DotDmgUpdate : IBuffUpdate
     {

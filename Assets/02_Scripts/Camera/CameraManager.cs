@@ -2,11 +2,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using Cinemachine;
-using Directing;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace Managers
+namespace Apis.Cameras
 {
     public class CameraManager : SingletonPersistent<CameraManager>
     {

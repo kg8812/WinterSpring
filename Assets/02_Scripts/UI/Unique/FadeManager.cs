@@ -1,13 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
-using GameStateSpace;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players;
+using Apis.Stages.Components;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI
 {
 
     public class FadeManager : SingletonPersistent<FadeManager>

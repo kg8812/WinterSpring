@@ -2,8 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Items;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     [CreateAssetMenu(fileName = "ViichanSwordSkill", menuName = "Scriptable/Skill/Weapon/ViichanSwordSkill")]
 

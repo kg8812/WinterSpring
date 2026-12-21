@@ -1,17 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-public class FrozenFragmentDestroyable : FragmentDestroyable
+namespace Apis.Stages.Objects
 {
-    private AttackTypeCheck _destroyCheck;
 
-    protected override IDestroyCheck DestroyCheck => _destroyCheck ??= new AttackTypeCheck(Define.AttackType.FrozenDrillAttack);
-
-    protected override void DestroyObj(EventParameters parameters)
+    public class FrozenFragmentDestroyable : FragmentDestroyable
     {
-        base.DestroyObj(parameters);
+        private AttackTypeCheck _destroyCheck;
+
+        protected override IDestroyCheck DestroyCheck => _destroyCheck ??= new AttackTypeCheck(Define.AttackType.FrozenDrillAttack);
+
+        protected override void DestroyObj(EventParameters parameters)
+        {
+            base.DestroyObj(parameters);
         
         
+        }
     }
 }

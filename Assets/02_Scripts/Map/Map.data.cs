@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using chamwhy.Model;
-using Default;
-using Save.Schema;
 using UnityEngine;
+using Apis.Save;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public partial class Map
     {

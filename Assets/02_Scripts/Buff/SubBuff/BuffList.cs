@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using Apis.Actors;
+using Apis.Utilities.DesignPatterns;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class BuffList : ISubject<BuffList>,IObserver<SubBuffList>
     {

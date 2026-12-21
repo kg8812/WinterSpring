@@ -1,5 +1,8 @@
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_BonusDmg : Debuff_base
     {

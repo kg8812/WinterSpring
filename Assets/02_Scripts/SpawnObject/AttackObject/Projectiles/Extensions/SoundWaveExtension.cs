@@ -1,10 +1,9 @@
 using System;
-using chamwhy;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class SoundWaveExtension : ProjectileExtension
     {

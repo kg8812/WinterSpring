@@ -1,3 +1,4 @@
+using Apis.Actors.Monsters.Bosses;
 namespace Apis.BehaviourTreeTool
 {
     public class JururuSetPattern : BossActionNode

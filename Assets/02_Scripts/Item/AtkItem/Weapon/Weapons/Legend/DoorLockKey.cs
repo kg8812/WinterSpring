@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Skills;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 
 {
     public class DoorLockKey : Weapon

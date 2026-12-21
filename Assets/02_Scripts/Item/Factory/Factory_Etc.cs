@@ -1,57 +1,60 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
 using UnityEngine;
 
-public class Factory_Etc : ItemFactory<EtcItem>
+namespace Apis.Items
 {
-    readonly Dictionary<int, EtcItem> dict;
-    public Dictionary<int, EtcItem> Dict => dict;
-    public Factory_Etc(EtcItem[] objs) : base(objs)
+
+    public class Factory_Etc : ItemFactory<EtcItem>
     {
-        dict = new Dictionary<int, EtcItem>();
-        foreach (var x in objs)
+        readonly Dictionary<int, EtcItem> dict;
+        public Dictionary<int, EtcItem> Dict => dict;
+        public Factory_Etc(EtcItem[] objs) : base(objs)
         {
-            if (!dict.ContainsKey(x.ItemId))
+            dict = new Dictionary<int, EtcItem>();
+            foreach (var x in objs)
             {
-                dict.Add(x.ItemId, x);
+                if (!dict.ContainsKey(x.ItemId))
+                {
+                    dict.Add(x.ItemId, x);
+                }
             }
         }
-    }
 
-    public override EtcItem CreateNew(int itemId)
-    {
-        // itemName = itemName.Replace(" ", "");
-        if (Dict.TryGetValue(itemId, out var item))
+        public override EtcItem CreateNew(int itemId)
         {
-            EtcItem etcItem = pool.Get(item.name);
+            // itemName = itemName.Replace(" ", "");
+            if (Dict.TryGetValue(itemId, out var item))
+            {
+                EtcItem etcItem = pool.Get(item.name);
+                etcItem.Init();
+                return etcItem;
+            }
+            return null;
+        }
+
+        public override EtcItem CreateRandom()
+        {
+            var list = Dict.Values.ToList();
+            int rand = Random.Range(0, list.Count);
+            EtcItem etcItem = pool.Get(list[rand].name);
             etcItem.Init();
             return etcItem;
         }
-        return null;
-    }
 
-    public override EtcItem CreateRandom()
-    {
-        var list = Dict.Values.ToList();
-        int rand = Random.Range(0, list.Count);
-        EtcItem etcItem = pool.Get(list[rand].name);
-        etcItem.Init();
-        return etcItem;
-    }
-
-    public override List<EtcItem> CreateAll()
-    {
-        List<EtcItem> list = new();
-
-        foreach (var name in Dict.Keys)
+        public override List<EtcItem> CreateAll()
         {
-            EtcItem etc = pool.Get(Dict[name].name);
-            etc.Init();
-            list.Add(etc);
-        }
+            List<EtcItem> list = new();
 
-        return list;
+            foreach (var name in Dict.Keys)
+            {
+                EtcItem etc = pool.Get(Dict[name].name);
+                etc.Init();
+                list.Add(etc);
+            }
+
+            return list;
+        }
     }
 }

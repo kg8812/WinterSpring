@@ -2,8 +2,9 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Monsters;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [System.Serializable]
     [FoldoutGroup("기획쪽 수정 변수들")]

@@ -1,8 +1,13 @@
-using chamwhy;
-using Default;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Items;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "IneCircle4Beam", menuName = "Scriptable/Skill/Ine/IneCircle4Beam")]
     public class IneCircle4Beam : PlayerActiveSkill

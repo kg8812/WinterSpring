@@ -1,11 +1,11 @@
 ﻿using System.Linq;
-using chamwhy.Components;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Apis.Stages.Components;
 
-namespace chamwhy
+namespace Apis.EditorTools
 {
     public class MapBoxTriggerEditor: EditorWindow
     {

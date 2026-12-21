@@ -1,7 +1,11 @@
 
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Execution : Debuff_base
     {

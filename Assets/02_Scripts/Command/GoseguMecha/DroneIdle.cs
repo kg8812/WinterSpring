@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Skills.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Idle", menuName = "ActorCommand/Drone/Idle", order = 1)]
     public class DroneIdle : DroneCommand

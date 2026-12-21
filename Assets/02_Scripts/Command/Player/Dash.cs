@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Actors.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Dash", menuName = "ActorCommand/Player/Dash", order = 1)]
     public class Dash : PlayerCommand

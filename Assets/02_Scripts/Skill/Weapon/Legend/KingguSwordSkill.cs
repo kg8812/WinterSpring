@@ -1,6 +1,6 @@
 using Sirenix.OdinInspector;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class KingguSwordSkill : MagicSkill
     {

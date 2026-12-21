@@ -1,4 +1,6 @@
-﻿namespace chamwhy
+﻿using Apis.Actors.Players;
+using Apis.Utilities.Managers;
+namespace Apis.Stages.ItemDrops
 {
     public class HpGerm: Germ
     {

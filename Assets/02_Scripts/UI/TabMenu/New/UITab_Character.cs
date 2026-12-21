@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.UI.Elements;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_Character: UI_FocusContent
     {

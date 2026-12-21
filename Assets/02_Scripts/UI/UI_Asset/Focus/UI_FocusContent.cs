@@ -1,6 +1,6 @@
-﻿using Default;
+﻿using Apis.Utilities.Managers;
 
-namespace chamwhy.UI.Focus
+namespace Apis.UI.Elements
 { 
     public class UI_FocusContent: UI_Base, IController
     {

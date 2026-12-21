@@ -1,7 +1,11 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using PaintBullet = Apis.Skills.Weapons.PaintBullet;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class PaintBullet : MoonLightPenetrationBullet
     {
@@ -22,8 +26,8 @@ namespace Apis
         }
         protected override void Action1()
         {
-            global::PaintBullet proj =
-                GameManager.Factory.Get<global::PaintBullet>(FactoryManager.FactoryType.AttackObject, "paintBullet", user.Position);
+            global::Apis.SpawnObjects.AttackObjects.PaintBullet proj =
+                GameManager.Factory.Get<global::Apis.SpawnObjects.AttackObjects.PaintBullet>(FactoryManager.FactoryType.AttackObject, "paintBullet", user.Position);
             proj.Init(attacker,new AtkBase(attacker,Atk));
             proj.Init(projectileInfo);
 

@@ -2,67 +2,72 @@ using System;
 using UnityEditor;
 using UnityEngine;
 using System.IO;
+using Apis.Utilities;
 
-public class DecoratorTypeWindow : EditorWindow
+namespace Apis.BehaviourTreeTool
 {
-    string typeName = "NewType";
 
-    private void OnGUI()
+    public class DecoratorTypeWindow : EditorWindow
     {
-        minSize = new Vector2(300, 200);
+        string typeName = "NewType";
 
-
-        GUILayout.Label("Enter a Type name:");
-        typeName = EditorGUILayout.TextField("Type Name", typeName);
-
-        GUILayout.Space(20);
-
-        string path = "Assets/BehaviourTree/Scripts/DecoratorNodes";
-
-
-        if (GUILayout.Button("Create DecoratorNode Type"))
+        private void OnGUI()
         {
-            if (!string.IsNullOrEmpty(typeName))
+            minSize = new Vector2(300, 200);
+
+
+            GUILayout.Label("Enter a Type name:");
+            typeName = EditorGUILayout.TextField("Type Name", typeName);
+
+            GUILayout.Space(20);
+
+            string path = "Assets/BehaviourTree/Scripts/DecoratorNodes";
+
+
+            if (GUILayout.Button("Create DecoratorNode Type"))
             {
-                string tempType = typeName;
-                string scriptName = typeName;
-                if (typeName.Contains("DecoratorNode"))
+                if (!string.IsNullOrEmpty(typeName))
                 {
-                    int idx = typeName.IndexOf("DecoratorNode", StringComparison.Ordinal);
-                    tempType = typeName[..idx];
+                    string tempType = typeName;
+                    string scriptName = typeName;
+                    if (typeName.Contains("DecoratorNode"))
+                    {
+                        int idx = typeName.IndexOf("DecoratorNode", StringComparison.Ordinal);
+                        tempType = typeName[..idx];
+                    }
+                    else
+                    {
+                        scriptName = typeName + "DecoratorNode";
+                    }
+                    string folderPath = path + "/" + tempType;
+
+                    if (!AssetDatabase.IsValidFolder(folderPath))
+                    {
+                        AssetDatabase.CreateFolder(path, tempType);
+                    }
+                    else
+                    {
+                        Debug.LogError("이미 존재합니다");
+                        return;
+                    }
+                    string templatePath = "Assets/BehaviourTree/Templates/DecoratorNodeTypeTemplate.txt";
+                    string scriptPath = folderPath + "/" + scriptName + ".cs";
+
+                    string template = File.ReadAllText(templatePath);
+                    template = template.Replace("#Name#", scriptName);
+
+                    File.WriteAllText(scriptPath, template);
+                    AssetDatabase.Refresh();
+                    AssetDatabase.SaveAssets();
                 }
                 else
                 {
-                    scriptName = typeName + "DecoratorNode";
+                    Debug.LogWarning("Name is empty.");
                 }
-                string folderPath = path + "/" + tempType;
 
-                if (!AssetDatabase.IsValidFolder(folderPath))
-                {
-                    AssetDatabase.CreateFolder(path, tempType);
-                }
-                else
-                {
-                    Debug.LogError("이미 존재합니다");
-                    return;
-                }
-                string templatePath = "Assets/BehaviourTree/Templates/DecoratorNodeTypeTemplate.txt";
-                string scriptPath = folderPath + "/" + scriptName + ".cs";
+                Close();
 
-                string template = File.ReadAllText(templatePath);
-                template = template.Replace("#Name#", scriptName);
-
-                File.WriteAllText(scriptPath, template);
-                AssetDatabase.Refresh();
-                AssetDatabase.SaveAssets();
             }
-            else
-            {
-                Debug.LogWarning("Name is empty.");
-            }
-
-            Close();
-
         }
     }
 }

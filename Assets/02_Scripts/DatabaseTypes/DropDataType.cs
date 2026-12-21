@@ -1,6 +1,6 @@
-using chamwhy.Util;
+using Apis.Utilities;
 
-namespace chamwhy.DataType
+namespace Apis.Data
 {
     [System.Serializable]
     public class DropDataType

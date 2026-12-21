@@ -1,9 +1,9 @@
-using chamwhy;
 using UnityEngine;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class BeamEffect : Projectile
     {

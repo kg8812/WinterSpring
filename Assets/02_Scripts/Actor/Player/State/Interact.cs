@@ -1,11 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using EventData;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Apis.Stages.Components;
+using Apis.Utilities;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Interact : EventState, IAnimate
     {
         public override EPlayerState NextState { get => EPlayerState.Stop; set {} }

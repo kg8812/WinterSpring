@@ -1,10 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using Managers;
-using Save.Schema;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class GameData
     {

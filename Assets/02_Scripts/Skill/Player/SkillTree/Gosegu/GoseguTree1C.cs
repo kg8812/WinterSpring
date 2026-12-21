@@ -1,6 +1,6 @@
 ﻿using Sirenix.OdinInspector;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class GoseguTree1C : SkillTree
     {

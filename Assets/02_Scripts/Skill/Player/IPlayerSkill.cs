@@ -1,7 +1,11 @@
-using Apis.SkillTree;
+using Apis.Skills.Players.SkillTrees;
 
-public interface IPlayerSkill
+namespace Apis.Skills.Players
 {
-    // 고유트리용 방랑자 Acceptor
-    public void Accept(ISkillVisitor visitor,int level);
+
+    public interface IPlayerSkill
+    {
+        // 고유트리용 방랑자 Acceptor
+        public void Accept(ISkillVisitor visitor,int level);
+    }
 }

@@ -1,14 +1,23 @@
 using System.Collections.Generic;
 using Apis.BehaviourTreeTool;
-using Command;
 using DG.Tweening;
-using Default;
-using PlayerState;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Commands;
+using Apis.Items;
+using Apis.Skills.Players;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Skills
 {
     public interface ISkillActive // 스킬 사용 인터페이스
     {

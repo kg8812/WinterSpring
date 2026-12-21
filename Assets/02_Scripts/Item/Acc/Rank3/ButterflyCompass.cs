@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class ButterflyCompass : Accessory
     {

@@ -1,36 +1,39 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using Default;
 using Spine.Unity;
 using UnityEngine;
+using Apis.Utilities;
 
-public class BossAttackBehaviour : StateMachineBehaviour
+namespace Apis.Actors.Monsters.Bosses
 {
-    public int patternNumber;
 
-    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public class BossAttackBehaviour : StateMachineBehaviour
     {
-        base.OnStateEnter(animator, stateInfo, layerIndex);
-        BossMonster boss = Utils.GetComponentInParentAndChild<BossMonster>(animator.gameObject);
-        if (boss != null)
+        public int patternNumber;
+
+        public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            boss.currentAtkPattern = patternNumber;
+            base.OnStateEnter(animator, stateInfo, layerIndex);
+            BossMonster boss = Utils.GetComponentInParentAndChild<BossMonster>(animator.gameObject);
+            if (boss != null)
+            {
+                boss.currentAtkPattern = patternNumber;
+            }
         }
-    }
 
-    public override void OnStateMachineExit(Animator animator, int stateMachinePathHash)
-    {
-        base.OnStateMachineExit(animator, stateMachinePathHash);
-        animator.SetInteger("Attack",0);
-        animator.SetInteger("AttackType",0);
-        BossMonster boss = Utils.GetComponentInParentAndChild<BossMonster>(animator.gameObject);
-        if (boss != null)
+        public override void OnStateMachineExit(Animator animator, int stateMachinePathHash)
         {
-            boss.treeRunner.Alert("AttackEnd");
-            boss.RootMotion.enabled = false;
-            boss.EndAttack(patternNumber);
-            boss.currentAtkPattern = 0;
+            base.OnStateMachineExit(animator, stateMachinePathHash);
+            animator.SetInteger("Attack",0);
+            animator.SetInteger("AttackType",0);
+            BossMonster boss = Utils.GetComponentInParentAndChild<BossMonster>(animator.gameObject);
+            if (boss != null)
+            {
+                boss.treeRunner.Alert("AttackEnd");
+                boss.RootMotion.enabled = false;
+                boss.EndAttack(patternNumber);
+                boss.currentAtkPattern = 0;
+            }
         }
     }
 }

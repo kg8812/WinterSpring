@@ -1,205 +1,208 @@
-using Apis;
 using UnityEngine;
-using chamwhy;
-using chamwhy.Components;
-using chamwhy.Managers;
-using Default;
-using Managers;
+using Apis.Items;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Stages.Components;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.DesignPatterns;
 
-public partial class GameManager : Singleton<GameManager>
+namespace Apis.Utilities.Managers
 {
-    private static DatabaseManager _data;
 
-    public static DatabaseManager Data
+    public partial class GameManager : Singleton<GameManager>
     {
-        get
+        private static DatabaseManager _data;
+
+        public static DatabaseManager Data
         {
-            if (_data == null)
+            get
             {
-                _data = new DatabaseManager();
-                _data.Init();
+                if (_data == null)
+                {
+                    _data = new DatabaseManager();
+                    _data.Init();
+                }
+
+                return _data;
             }
-
-            return _data;
         }
-    }
 
-    private static DropManager _drop;
+        private static DropManager _drop;
 
-    public static DropManager Drop
-    {
-        get
+        public static DropManager Drop
         {
-            if (_drop == null)
+            get
             {
-                _drop = new DropManager();
-                _drop.Init();
+                if (_drop == null)
+                {
+                    _drop = new DropManager();
+                    _drop.Init();
+                }
+
+                return _drop;
             }
-
-            return _drop;
         }
-    }
 
-    private static SceneLoadManager _scene;
+        private static SceneLoadManager _scene;
 
-    public static SceneLoadManager Scene
-    {
-        get
+        public static SceneLoadManager Scene
         {
-            if (_scene == null)
+            get
             {
-                _scene = new SceneLoadManager();
-                _scene.Init();
+                if (_scene == null)
+                {
+                    _scene = new SceneLoadManager();
+                    _scene.Init();
+                }
+
+                return _scene;
             }
-
-            return _scene;
         }
-    }
 
-    private static UIManager _ui;
+        private static UIManager _ui;
 
-    public static UIManager UI
-    {
-        get
+        public static UIManager UI
         {
-            if (_ui == null)
+            get
             {
-                _ui = new UIManager();
-                _ui.Init();
+                if (_ui == null)
+                {
+                    _ui = new UIManager();
+                    _ui.Init();
+                }
+
+                return _ui;
             }
-
-            return _ui;
         }
-    }
 
-    private static SoundManager _sound;
+        private static SoundManager _sound;
 
-    public static SoundManager Sound
-    {
-        get
+        public static SoundManager Sound
         {
-            if (_sound == null)
+            get
             {
-                _sound = new SoundManager();
-                _sound.Init();
+                if (_sound == null)
+                {
+                    _sound = new SoundManager();
+                    _sound.Init();
+                }
+
+                return _sound;
             }
-
-            return _sound;
         }
-    }
 
 
-    private static TriggerManager _trigger;
+        private static TriggerManager _trigger;
 
-    public static TriggerManager Trigger
-    {
-        get
+        public static TriggerManager Trigger
         {
-            if (_trigger == null)
+            get
             {
-                _trigger = new TriggerManager();
-                _trigger.Init();
+                if (_trigger == null)
+                {
+                    _trigger = new TriggerManager();
+                    _trigger.Init();
+                }
+
+                return _trigger;
             }
-
-            return _trigger;
         }
-    }
 
 
-    private static SectorManager _sector;
+        private static SectorManager _sector;
 
-    public static SectorManager SectorMag
-    {
-        get
+        public static SectorManager SectorMag
         {
-            if (_sector == null)
+            get
             {
-                _sector = new SectorManager();
-                // _sector.Init();
+                if (_sector == null)
+                {
+                    _sector = new SectorManager();
+                    // _sector.Init();
+                }
+
+                return _sector;
             }
-
-            return _sector;
         }
-    }
 
-    static SaveManager _save;
+        static SaveManager _save;
 
-    public static SaveManager Save
-    {
-        get
+        public static SaveManager Save
         {
-            _save ??= new SaveManager();
-            return _save;
+            get
+            {
+                _save ??= new SaveManager();
+                return _save;
+            }
         }
-    }
 
     
-    private static SlotManager _slot;
+        private static SlotManager _slot;
 
-    public static SlotManager Slot
-    {
-        get
+        public static SlotManager Slot
         {
-            if (_slot == null)
+            get
             {
-                _slot = new SlotManager();
-                // _slot.Init();
+                if (_slot == null)
+                {
+                    _slot = new SlotManager();
+                    // _slot.Init();
+                }
+                return _slot;
             }
-            return _slot;
         }
-    }
 
-    private static FactoryManager _factory;
+        private static FactoryManager _factory;
 
-    public static FactoryManager Factory
-    {
-        get
+        public static FactoryManager Factory
         {
-            _factory ??= new FactoryManager();
-
-            return _factory;
-
-        }
-    }
-
-    private static DirectingManager _directing;
-
-    public static DirectingManager Directing
-    {
-        get
-        {
-            if (_directing == null)
+            get
             {
-                _directing = new DirectingManager();
-                _directing.Init();
-            }
+                _factory ??= new FactoryManager();
 
-            return _directing;
+                return _factory;
+
+            }
         }
-    }
 
-    private static ItemFactoryManager _item;
+        private static DirectingManager _directing;
 
-    public static ItemFactoryManager Item => _item ??= new ItemFactoryManager();
-
-    private static TagManager _tag;
-    public static TagManager Tag => _tag ??= new TagManager();
-
-    private static AttackObject _atkObj;
-
-    public static AttackObject AtkObj
-    {
-        get
+        public static DirectingManager Directing
         {
-            if (_atkObj == null || !_atkObj.gameObject.activeSelf)
+            get
             {
-                _atkObj = Factory.Get<AttackObject>(FactoryManager.FactoryType.AttackObject, "SquareAttackObject");
-                _atkObj.transform.SetParent(instance.transform);
-                _atkObj.Collider.enabled = false;
-                _atkObj.transform.localPosition = Vector3.zero;
-            }
+                if (_directing == null)
+                {
+                    _directing = new DirectingManager();
+                    _directing.Init();
+                }
 
-            return _atkObj;
+                return _directing;
+            }
+        }
+
+        private static ItemFactoryManager _item;
+
+        public static ItemFactoryManager Item => _item ??= new ItemFactoryManager();
+
+        private static TagManager _tag;
+        public static TagManager Tag => _tag ??= new TagManager();
+
+        private static AttackObject _atkObj;
+
+        public static AttackObject AtkObj
+        {
+            get
+            {
+                if (_atkObj == null || !_atkObj.gameObject.activeSelf)
+                {
+                    _atkObj = Factory.Get<AttackObject>(FactoryManager.FactoryType.AttackObject, "SquareAttackObject");
+                    _atkObj.transform.SetParent(instance.transform);
+                    _atkObj.Collider.enabled = false;
+                    _atkObj.transform.localPosition = Vector3.zero;
+                }
+
+                return _atkObj;
+            }
         }
     }
 }

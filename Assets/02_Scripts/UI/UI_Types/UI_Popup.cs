@@ -1,7 +1,8 @@
-using chamwhy;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Default
+namespace Apis.UI
 {
 
     public class UI_Popup : UI_Base, IController

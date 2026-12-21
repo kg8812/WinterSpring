@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GameStateSpace
+namespace Apis.Utilities.Managers
 {
     public class DefaultState : GameState
     {

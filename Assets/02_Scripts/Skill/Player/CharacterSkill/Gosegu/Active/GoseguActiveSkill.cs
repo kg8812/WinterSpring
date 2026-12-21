@@ -1,14 +1,20 @@
 using System;
 using System.Collections;
-using chamwhy;
-using GameStateSpace;
-using NewNewInvenSpace;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "GoseguActive", menuName = "Scriptable/Skill/GoseguActive")]
     public class GoseguActiveSkill : PlayerActiveSkill , IPresetOwner

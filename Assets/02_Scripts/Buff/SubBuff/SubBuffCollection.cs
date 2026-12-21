@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public abstract class SubBuffCollection : ISubject<List<SubBuff>>
     {

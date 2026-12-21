@@ -1,5 +1,6 @@
 using UnityEngine;
-namespace Command
+using Apis.Actors.Players;
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "PressDown", menuName = "ActorCommand/Player/PressDown", order = 1)]    
     public class PressDown : PlayerCommand

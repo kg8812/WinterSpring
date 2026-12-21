@@ -1,9 +1,11 @@
 using System.Collections;
-using chamwhy.Managers;
-using Default;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
     public class Gold_Drop : DropItem
     {

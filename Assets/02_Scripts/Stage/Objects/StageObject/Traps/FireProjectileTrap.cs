@@ -1,10 +1,15 @@
 ﻿using System;
 using System.Collections;
-using Apis;
 using DG.Tweening;
 using UnityEngine;
+using Apis.Actors.Players.States;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public class FireProjectileTrap: Trap, IAttackable
     {

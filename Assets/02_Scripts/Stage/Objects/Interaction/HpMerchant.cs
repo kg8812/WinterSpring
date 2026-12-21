@@ -1,27 +1,32 @@
 using System;
-using Apis;
-using chamwhy;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
 
-[RequireComponent(typeof(ItemDropper))]
-[RequireComponent(typeof(Interaction))]
-public class HpMerchant : MonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
-    public Func<bool> InteractCheckEvent { get; set; }
 
-    ItemDropper _dropper;
-    public int hpCost;
-
-    private void Awake()
+    [RequireComponent(typeof(ItemDropper))]
+    [RequireComponent(typeof(Interaction))]
+    public class HpMerchant : MonoBehaviour,IOnInteract
     {
-        _dropper = GetComponent<ItemDropper>();
-    }
+        public Func<bool> InteractCheckEvent { get; set; }
 
-    public void OnInteract()
-    {
-        if (GameManager.instance.Player.CurHp <= hpCost) return;
+        ItemDropper _dropper;
+        public int hpCost;
 
-        GameManager.instance.Player.CurHp -= hpCost;
-        _dropper.Drop();
+        private void Awake()
+        {
+            _dropper = GetComponent<ItemDropper>();
+        }
+
+        public void OnInteract()
+        {
+            if (GameManager.instance.Player.CurHp <= hpCost) return;
+
+            GameManager.instance.Player.CurHp -= hpCost;
+            _dropper.Drop();
+        }
     }
 }

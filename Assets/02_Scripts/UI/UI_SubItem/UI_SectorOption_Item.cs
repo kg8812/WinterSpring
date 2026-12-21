@@ -1,11 +1,11 @@
-using chamwhy.DataType;
-using chamwhy.Managers;
-using Default;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Data;
+using Apis.UI.Screens;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_SectorOption_Item: UI_Base
     {

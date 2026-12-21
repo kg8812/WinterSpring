@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
-using chamwhy;
-using UI;
-using Directing;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors.Players.States;
+using Apis.Data;
+using Apis.Directing;
+using Apis.Save;
+using Apis.UI.Popups;
 
-namespace Managers
+namespace Apis.Utilities.Managers
 {
     public class DirectingManager
     {

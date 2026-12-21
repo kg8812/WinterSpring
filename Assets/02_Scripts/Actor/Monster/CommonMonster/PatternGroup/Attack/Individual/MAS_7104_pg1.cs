@@ -1,7 +1,8 @@
-﻿using Apis;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MAS_7104_pg1", menuName = "Scriptable/Monster/Attack/MAS_7104_pg1")]
     [System.Serializable]

@@ -1,9 +1,10 @@
 
-using chamwhy;
-using chamwhy.Managers;
 using UnityEngine;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class CandyStick : Weapon
     {

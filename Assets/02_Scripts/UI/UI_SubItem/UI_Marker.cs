@@ -1,9 +1,8 @@
-﻿using chamwhy;
-using Default;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using Apis.Maps;
 
-namespace _02_Scripts.UI.UI_SubItem
+namespace Apis.UI.SubItems
 {
     public class UI_Marker: UI_Base
     {

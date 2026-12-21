@@ -1,27 +1,31 @@
 using System.Collections;
 using System.Collections.Generic;
-using Default;
 using UnityEngine;
+using Apis.UI.TabMenu;
 
-public class UI_EquipmentStarter : UI_Scene
+namespace Apis.UI.Screens
 {
-    public UITab_Equipment equipment;
 
-    protected override void Activated()
+    public class UI_EquipmentStarter : UI_Scene
     {
-        base.Activated();
-        equipment.OnOpen();
-    }
+        public UITab_Equipment equipment;
 
-    protected override void Deactivated()
-    {
-        base.Deactivated();
-        equipment.OnClose();
-    }
+        protected override void Activated()
+        {
+            base.Activated();
+            equipment.OnOpen();
+        }
 
-    public override void Init()
-    {
-        base.Init();
-        equipment.Init();
+        protected override void Deactivated()
+        {
+            base.Deactivated();
+            equipment.OnClose();
+        }
+
+        public override void Init()
+        {
+            base.Init();
+            equipment.Init();
+        }
     }
 }

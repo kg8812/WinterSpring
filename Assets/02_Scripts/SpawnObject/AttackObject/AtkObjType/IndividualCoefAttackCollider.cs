@@ -1,7 +1,7 @@
-﻿using Apis;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Actors;
 
-namespace chamwhy
+namespace Apis.SpawnObjects.AttackObjects
 {
     /**
      * 개별적으로 공격 계수 설정이 가능한 어택 오브젝트.

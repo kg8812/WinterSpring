@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Actors.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Jump", menuName = "ActorCommand/Player/Jump", order = 1)]
     public class Jump : PlayerCommand

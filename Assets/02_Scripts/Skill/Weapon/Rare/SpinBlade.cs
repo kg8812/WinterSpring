@@ -1,9 +1,15 @@
-using chamwhy;
 using Sirenix.OdinInspector;
 using Spine.Unity;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs.SubBuffs;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     class SpinBlade : MagicSkill
     {

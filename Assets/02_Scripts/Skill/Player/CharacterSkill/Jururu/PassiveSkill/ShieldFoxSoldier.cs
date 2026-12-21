@@ -1,77 +1,81 @@
 using Sirenix.OdinInspector;
 
-public class ShieldFoxSoldier : FoxSoldier
+namespace Apis.Skills.Players
 {
-    private ShieldAttack atkStrategy;
-    private AtkInHorizontal atkCondition;
-    private AtkFirstTargetInRadius atkInRadius;
 
-    protected override IAtkStrategy AtkStrategy => atkStrategy ??= new ShieldAttack(this);
-
-    protected override IAtkCondition AtkCondition
+    public class ShieldFoxSoldier : FoxSoldier
     {
-        get
-        {
-            switch (currentPattern)
-            {
-                case PatternType.Normal:
-                    return atkCondition ??= new AtkInHorizontal(this);
-                case PatternType.Following:
-                    return atkInRadius ??= new AtkFirstTargetInRadius(this);
-            }
+        private ShieldAttack atkStrategy;
+        private AtkInHorizontal atkCondition;
+        private AtkFirstTargetInRadius atkInRadius;
 
-            return null;
+        protected override IAtkStrategy AtkStrategy => atkStrategy ??= new ShieldAttack(this);
+
+        protected override IAtkCondition AtkCondition
+        {
+            get
+            {
+                switch (currentPattern)
+                {
+                    case PatternType.Normal:
+                        return atkCondition ??= new AtkInHorizontal(this);
+                    case PatternType.Following:
+                        return atkInRadius ??= new AtkFirstTargetInRadius(this);
+                }
+
+                return null;
+            }
         }
-    }
-    private StayStill stayStill;
-    private FollowMaster followMaster;
+        private StayStill stayStill;
+        private FollowMaster followMaster;
 
-    private OrdinaryAttack ordinaryAttack;
-    private RushAttack rushAttack;
+        private OrdinaryAttack ordinaryAttack;
+        private RushAttack rushAttack;
 
-    private AtkOnce atkOnce;
-    private AtkUntilDie atkUntilDie;
+        private AtkOnce atkOnce;
+        private AtkUntilDie atkUntilDie;
     
-    protected override IIdlePattern idlePattern
-    {
-        get
+        protected override IIdlePattern idlePattern
         {
-            switch (currentPattern)
+            get
             {
-                case PatternType.Normal:
-                    return stayStill ??= new();
-                case PatternType.Following:
-                    return followMaster ??= new(this);
-            }
-        return stayStill;
-    }
-    }
-
-    protected override IAttackMethod atkMethod {
-        get
-        {
-            switch (currentPattern)
-            {
-                case PatternType.Normal:
-                    return ordinaryAttack ??= new(this);
-                case PatternType.Following:
-                    return rushAttack ??= new(this);
-            }
-            return ordinaryAttack;
+                switch (currentPattern)
+                {
+                    case PatternType.Normal:
+                        return stayStill ??= new();
+                    case PatternType.Following:
+                        return followMaster ??= new(this);
+                }
+            return stayStill;
         }
-    }
-    
-    protected override IAtkPattern atkPattern{
-        get
-        {
-            switch (currentPattern)
+        }
+
+        protected override IAttackMethod atkMethod {
+            get
             {
-                case PatternType.Normal:
-                    return atkOnce ??= new(this);
-                case PatternType.Following:
-                    return atkUntilDie ??= new(this);
+                switch (currentPattern)
+                {
+                    case PatternType.Normal:
+                        return ordinaryAttack ??= new(this);
+                    case PatternType.Following:
+                        return rushAttack ??= new(this);
+                }
+                return ordinaryAttack;
             }
-            return atkOnce;
+        }
+    
+        protected override IAtkPattern atkPattern{
+            get
+            {
+                switch (currentPattern)
+                {
+                    case PatternType.Normal:
+                        return atkOnce ??= new(this);
+                    case PatternType.Following:
+                        return atkUntilDie ??= new(this);
+                }
+                return atkOnce;
+            }
         }
     }
 }

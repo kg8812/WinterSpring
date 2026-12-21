@@ -1,15 +1,13 @@
-using Apis;
-using chamwhy;
-using chamwhy.Managers;
 using DG.Tweening;
-using Default;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.Screens
 {
     public class UI_GameOver : UI_Scene
     {

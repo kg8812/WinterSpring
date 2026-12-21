@@ -1,8 +1,9 @@
 ﻿using System.Collections;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class ViichanTree2E : ViichanTree
     {

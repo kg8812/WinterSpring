@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using Default;
 using UnityEngine;
+using Apis.Items.AttackItems;
+using Apis.Skills;
 
-namespace Apis
+namespace Apis.Items
 {
     public class Factory_ActiveSkillItem : ItemFactory<ActiveSkillItem>
     {

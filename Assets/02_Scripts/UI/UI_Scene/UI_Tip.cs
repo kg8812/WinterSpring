@@ -1,12 +1,10 @@
-﻿using _02_Scripts.UI.UI_SubItem;
-using chamwhy.DataType;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using Save.Schema;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Data;
+using Apis.Save;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
 
-namespace chamwhy
+namespace Apis.UI.Screens
 {
     public class UI_Tip : UI_Scene
     {

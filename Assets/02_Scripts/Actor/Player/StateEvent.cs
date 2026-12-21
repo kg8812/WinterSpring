@@ -1,80 +1,85 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
-using Default;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-public class StateEvent : IEventManager
+namespace Apis.Actors.Players
 {
-    public IDictionary<EventType, UnityEvent<EventParameters>> EventDict
-    {
-        get; private set;
-    } = new Dictionary<EventType, UnityEvent<EventParameters>>();
 
-    public StateEvent()
+    public class StateEvent : IEventManager
     {
-        foreach (EventType type in Utils.EventTypes)
+        public IDictionary<EventType, UnityEvent<EventParameters>> EventDict
         {
-            EventDict.TryAdd(type, new UnityEvent<EventParameters>());
-        }
-    }
+            get; private set;
+        } = new Dictionary<EventType, UnityEvent<EventParameters>>();
 
-    public void AddEvent(EventType type, UnityAction<EventParameters> action)
-    {
-        RemoveEvent(type, action);
-        if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+        public StateEvent()
         {
-            userEvent.AddListener(action);
+            foreach (EventType type in Utils.EventTypes)
+            {
+                EventDict.TryAdd(type, new UnityEvent<EventParameters>());
+            }
         }
-        else
-        {
-            userEvent = new UnityEvent<EventParameters>();
-            EventDict.Add(type, userEvent);
-            userEvent.AddListener(action);
-        }
-    }
 
-    public void ExecuteEvent(EventType type, EventParameters parameters)
-    {
-        if (EventDict.ContainsKey(type))
+        public void AddEvent(EventType type, UnityAction<EventParameters> action)
         {
-            EventDict[type].Invoke(parameters);
+            RemoveEvent(type, action);
+            if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+            {
+                userEvent.AddListener(action);
+            }
+            else
+            {
+                userEvent = new UnityEvent<EventParameters>();
+                EventDict.Add(type, userEvent);
+                userEvent.AddListener(action);
+            }
         }
-    }
 
-    public void ExecuteEventOnce(EventType type, EventParameters parameters)
-    {
-        if (EventDict.ContainsKey(type))
+        public void ExecuteEvent(EventType type, EventParameters parameters)
         {
-            EventDict[type].Invoke(parameters);
-            EventDict[type].RemoveAllListeners();
+            if (EventDict.ContainsKey(type))
+            {
+                EventDict[type].Invoke(parameters);
+            }
         }
-    }
 
-    public UnityEvent<EventParameters> GetEvent(EventType type)
-    {
-        if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+        public void ExecuteEventOnce(EventType type, EventParameters parameters)
         {
-            return userEvent;
+            if (EventDict.ContainsKey(type))
+            {
+                EventDict[type].Invoke(parameters);
+                EventDict[type].RemoveAllListeners();
+            }
         }
-        return null;
-    }
 
-    public void RemoveEvent(EventType type, UnityAction<EventParameters> action)
-    {
-        if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+        public UnityEvent<EventParameters> GetEvent(EventType type)
         {
-            userEvent.RemoveListener(action);
+            if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+            {
+                return userEvent;
+            }
+            return null;
         }
-    }
 
-    public void RemoveAllEvents(EventType type)
-    {
-        if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+        public void RemoveEvent(EventType type, UnityAction<EventParameters> action)
         {
-            userEvent.RemoveAllListeners();
+            if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+            {
+                userEvent.RemoveListener(action);
+            }
+        }
+
+        public void RemoveAllEvents(EventType type)
+        {
+            if (EventDict.TryGetValue(type, out UnityEvent<EventParameters> userEvent))
+            {
+                userEvent.RemoveAllListeners();
+            }
         }
     }
 }

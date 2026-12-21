@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Utilities;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMPatrol : ICommonMonsterState<CommonMonster2>
     {

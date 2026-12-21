@@ -1,9 +1,8 @@
 ﻿using System;
-using chamwhy.Managers;
-using Default;
-using Save.Schema;
+using Apis.Save;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Utilities
 {
     public class StrUtil
     {

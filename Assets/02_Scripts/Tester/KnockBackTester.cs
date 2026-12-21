@@ -1,8 +1,11 @@
-﻿using EventData;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy.Tester
+namespace Apis.Testing
 {
     public class KnockBackTester: MonoBehaviour
     {

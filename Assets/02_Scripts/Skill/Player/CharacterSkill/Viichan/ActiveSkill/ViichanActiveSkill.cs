@@ -6,8 +6,14 @@ using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
 using Sequence = DG.Tweening.Sequence;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using ValueType = Apis.Utilities.ValueType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "ViichanActive", menuName = "Scriptable/Skill/ViichanActive")]
     public class ViichanActiveSkill : PlayerActiveSkill

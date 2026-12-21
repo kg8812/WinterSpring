@@ -1,7 +1,6 @@
-using chamwhy;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.SpawnObjects.AttackObjects
 {
     public class CircleAroundProjectile : AttackObject
     {

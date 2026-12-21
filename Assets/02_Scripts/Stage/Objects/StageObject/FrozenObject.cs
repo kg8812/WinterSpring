@@ -1,69 +1,74 @@
 using System;
-using Default;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-public class FrozenObject : DestroyableObject ,IOnInteract
+namespace Apis.Stages.Objects
 {
-    [SerializeField] private Renderer _render;
-     MaterialPropertyBlock _propBlock;
-    MaterialPropertyBlock propBlock => _propBlock ??= new();
-    
-    public static readonly UnityEvent<GameObject> InteractEvent = new();
-    public static bool isEnabled;
-    
-    private bool isDestroyed;
 
-    public static Func<bool> InteractionCheck;
-
-    public Func<bool> InteractCheckEvent { get; set; }
-
-    private AttackTypeCheck _attackTypeCheck;
-    protected override IDestroyCheck DestroyCheck => _attackTypeCheck ??= new(Define.AttackType.FrozenDrillAttack);
-
-    bool Check()
+    public class FrozenObject : DestroyableObject ,IOnInteract
     {
-        return (InteractionCheck?.Invoke() ?? true) && !isDestroyed && isEnabled;
-    }
+        [SerializeField] private Renderer _render;
+         MaterialPropertyBlock _propBlock;
+        MaterialPropertyBlock propBlock => _propBlock ??= new();
     
-    protected override void Awake()
-    {
-        base.Awake();
-        isDestroyed = false;
-        isEnabled = false;
-        _render.GetPropertyBlock(propBlock);
-        propBlock.SetInt("_IsIcy",1);
-        _render.SetPropertyBlock(propBlock);
-        InteractCheckEvent += Check;
-        var interacts = transform.GetComponentsInParentAndChild<IOnInteract>();
-        interacts.ForEach(x =>
+        public static readonly UnityEvent<GameObject> InteractEvent = new();
+        public static bool isEnabled;
+    
+        private bool isDestroyed;
+
+        public static Func<bool> InteractionCheck;
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        private AttackTypeCheck _attackTypeCheck;
+        protected override IDestroyCheck DestroyCheck => _attackTypeCheck ??= new(Define.AttackType.FrozenDrillAttack);
+
+        bool Check()
         {
-            if (x is not FrozenObject)
+            return (InteractionCheck?.Invoke() ?? true) && !isDestroyed && isEnabled;
+        }
+    
+        protected override void Awake()
+        {
+            base.Awake();
+            isDestroyed = false;
+            isEnabled = false;
+            _render.GetPropertyBlock(propBlock);
+            propBlock.SetInt("_IsIcy",1);
+            _render.SetPropertyBlock(propBlock);
+            InteractCheckEvent += Check;
+            var interacts = transform.GetComponentsInParentAndChild<IOnInteract>();
+            interacts.ForEach(x =>
             {
-                x.InteractCheckEvent += CheckDestroyed;
-            }
-        });
-    }
+                if (x is not FrozenObject)
+                {
+                    x.InteractCheckEvent += CheckDestroyed;
+                }
+            });
+        }
 
-    protected override void DestroyObj(EventParameters parameters)
-    {
-        base.DestroyObj(parameters);
-        isDestroyed = true;
-        _render.GetPropertyBlock(propBlock);
-        propBlock.SetInt("_IsIcy",0);
-        _render.SetPropertyBlock(propBlock);
-    }
+        protected override void DestroyObj(EventParameters parameters)
+        {
+            base.DestroyObj(parameters);
+            isDestroyed = true;
+            _render.GetPropertyBlock(propBlock);
+            propBlock.SetInt("_IsIcy",0);
+            _render.SetPropertyBlock(propBlock);
+        }
 
-    bool CheckDestroyed()
-    {
-        return isDestroyed;
-    }
+        bool CheckDestroyed()
+        {
+            return isDestroyed;
+        }
 
-    public void OnInteract()
-    {
-        isDestroyed = true;
-        InteractEvent.Invoke(gameObject);
-        DestroyObj(null);
+        public void OnInteract()
+        {
+            isDestroyed = true;
+            InteractEvent.Invoke(gameObject);
+            DestroyObj(null);
+        }
     }
 }

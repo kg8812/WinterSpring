@@ -1,9 +1,9 @@
-﻿using chamwhy.StageObj;
-using DG.Tweening;
+﻿using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public class ArenaDoor : Door
     {

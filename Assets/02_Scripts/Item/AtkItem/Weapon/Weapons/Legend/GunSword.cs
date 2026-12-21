@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.BehaviourTreeTool;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class GunSword : ProjectileWeapon
     {

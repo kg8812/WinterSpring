@@ -1,33 +1,37 @@
 using System;
-using chamwhy;
-using Default;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.UI;
+using Apis.Utilities.Managers;
 
-public class UIObject1 : MonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
-    protected UI_Base ui;
-    [SerializeField] string uiName;
-    [SerializeField] UIType uiType;
 
-    public bool isOnceUse = false;
-
-    private bool isUsed;
-
-    bool Check()
+    public class UIObject1 : MonoBehaviour,IOnInteract
     {
-        return !isOnceUse || (isOnceUse && !isUsed);
-    }
-    private void Start()
-    {
-        InteractCheckEvent += Check;
-    }
+        protected UI_Base ui;
+        [SerializeField] string uiName;
+        [SerializeField] UIType uiType;
 
-    public Func<bool> InteractCheckEvent { get; set; }
+        public bool isOnceUse = false;
 
-    public virtual void OnInteract()
-    {
-        ui = GameManager.UI.CreateUI(uiName, uiType);
-        isUsed = true;
+        private bool isUsed;
+
+        bool Check()
+        {
+            return !isOnceUse || (isOnceUse && !isUsed);
+        }
+        private void Start()
+        {
+            InteractCheckEvent += Check;
+        }
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        public virtual void OnInteract()
+        {
+            ui = GameManager.UI.CreateUI(uiName, uiType);
+            isUsed = true;
+        }
     }
 }

@@ -1,7 +1,12 @@
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public abstract class SubBuff
     {

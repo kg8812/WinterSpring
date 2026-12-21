@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace chamwhy.StageObj
+namespace Apis.Stages.Objects
 {
     public interface TriggeredObj
     {

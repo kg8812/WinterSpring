@@ -1,6 +1,7 @@
 using UnityEngine;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_Burn : Debuff_DotDmg
     {

@@ -1,6 +1,11 @@
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Utilities;
+using Dash = Apis.Commands.Dash;
+using Run = Apis.Commands.Run;
 
-namespace Command{
+namespace Apis.Commands{
     [CreateAssetMenu(fileName = "Run", menuName = "ActorCommand/Player/Run")]
     public class Run : PlayerCommand
     {

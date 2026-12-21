@@ -1,8 +1,8 @@
-using Apis;
-using chamwhy;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Items.AttackItems;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "EndWeaponSkill", menuName = "ActorCommand/Player/EndWeaponSkill")]
     public class EndWeaponSkill : ActorCommand

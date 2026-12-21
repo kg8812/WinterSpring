@@ -1,6 +1,8 @@
 using UnityEngine;
+using Apis.Skills.Players;
+using Apis.Utilities.Units;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Stop", menuName = "ActorCommand/Drone/Stop", order = 1)]
 

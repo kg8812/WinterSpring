@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Apis
+namespace Apis.UI
 {
     [RequireComponent(typeof(GridLayoutGroup))]
 

@@ -1,56 +1,62 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Directing;
+using Apis.Utilities.Units;
 
-public partial class Player : Actor
+namespace Apis.Actors.Players
 {
-    public IDictionary<EPlayerState, StateInfo> StateInfoDict
-    {
-        get; private set;
-    } = new Dictionary<EPlayerState, StateInfo>();
 
-    public void AddInfo(EPlayerState state, StateInfo info)
+    public partial class Player : Actor
     {
-        if(StateInfoDict.ContainsKey(state))
+        public IDictionary<EPlayerState, StateInfo> StateInfoDict
         {
-            StateInfoDict[state] = info;
-            return;
+            get; private set;
+        } = new Dictionary<EPlayerState, StateInfo>();
+
+        public void AddInfo(EPlayerState state, StateInfo info)
+        {
+            if(StateInfoDict.ContainsKey(state))
+            {
+                StateInfoDict[state] = info;
+                return;
+            }
+            StateInfoDict.Add(state, info);
         }
-        StateInfoDict.Add(state, info);
+
+        public void RemoveInfo(EPlayerState state)
+        {
+            if(!StateInfoDict.ContainsKey(state)) return;
+
+            StateInfoDict.Remove(state);
+        }
+
+        public StateInfo GetInfo(EPlayerState state)
+        {
+            if(!StateInfoDict.ContainsKey(state)) return null;
+
+            return StateInfoDict[state];
+        }
     }
 
-    public void RemoveInfo(EPlayerState state)
+    public class StateInfo
     {
-        if(!StateInfoDict.ContainsKey(state)) return;
+        public int CutSceneID;
+        public EventParameters eventParameters;
+        public StateInfo()
+        {
 
-        StateInfoDict.Remove(state);
+        }
     }
 
-    public StateInfo GetInfo(EPlayerState state)
+    public class CutsceneInfo : StateInfo
     {
-        if(!StateInfoDict.ContainsKey(state)) return null;
-
-        return StateInfoDict[state];
+        public PlayerTimelineDummy Dummy;
     }
-}
 
-public class StateInfo
-{
-    public int CutSceneID;
-    public EventParameters eventParameters;
-    public StateInfo()
+    public class ClimbInfo : StateInfo
     {
-
+        public Vector2 endPos;
+        public EClimbType type;
+        public Collider2D hit;
     }
-}
-
-public class CutsceneInfo : StateInfo
-{
-    public PlayerTimelineDummy Dummy;
-}
-
-public class ClimbInfo : StateInfo
-{
-    public Vector2 endPos;
-    public EClimbType type;
-    public Collider2D hit;
 }

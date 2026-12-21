@@ -1,7 +1,10 @@
-using Apis;
 using UnityEngine;
+using Apis.Items.AttackItems;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class AirAttackWaiting : BaseAttackWaiting, IInterruptable
     {
         // TODO: Attack Combo 초기값 이슈

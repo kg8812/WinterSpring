@@ -4,8 +4,10 @@ using System.Linq;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class TriggerManager
     {

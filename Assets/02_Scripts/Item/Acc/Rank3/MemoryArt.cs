@@ -2,8 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Skills;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class MemoryArt : Accessory
     {

@@ -1,43 +1,47 @@
 using System.Collections;
 using System.Collections.Generic;
-using Save.Schema;
 using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Save;
 
-public class TaskActivation : MonoBehaviour
+namespace Apis.Stages.Components
 {
-    public int index;
-    public UnityEvent OnTaskActivate;
-    void Activate()
-    {
-        DataAccess.TaskData.ActivateTask(index);
-    }
 
-    public void DeActivate()
+    public class TaskActivation : MonoBehaviour
     {
-        DataAccess.TaskData.DeActivateTask(index);
-    }
-
-    public void DoTask()
-    {
-        if (DataAccess.TaskData.IsDone(index))
+        public int index;
+        public UnityEvent OnTaskActivate;
+        void Activate()
         {
-            return;
+            DataAccess.TaskData.ActivateTask(index);
         }
-        
-        Activate();
-        Task();
-        OnTaskActivate?.Invoke();
-    }
 
-    protected virtual void Task()
-    {
-        
-    }
+        public void DeActivate()
+        {
+            DataAccess.TaskData.DeActivateTask(index);
+        }
 
-    public bool CheckInteractable()
-    {
-        return !DataAccess.TaskData.IsDone(index);
+        public void DoTask()
+        {
+            if (DataAccess.TaskData.IsDone(index))
+            {
+                return;
+            }
+        
+            Activate();
+            Task();
+            OnTaskActivate?.Invoke();
+        }
+
+        protected virtual void Task()
+        {
+        
+        }
+
+        public bool CheckInteractable()
+        {
+            return !DataAccess.TaskData.IsDone(index);
+        }
     }
 }

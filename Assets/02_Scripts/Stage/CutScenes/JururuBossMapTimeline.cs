@@ -3,23 +3,27 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
-public class JururuBossMapTimeline : MonoBehaviour
+namespace Apis.Stages
 {
-    PlayableDirector director;
-    TimelineAsset timeLine;
-    private void Awake()
+
+    public class JururuBossMapTimeline : MonoBehaviour
     {
-        director = GetComponent<PlayableDirector>();
-        timeLine = director.playableAsset as TimelineAsset;
+        PlayableDirector director;
+        TimelineAsset timeLine;
+        private void Awake()
+        {
+            director = GetComponent<PlayableDirector>();
+            timeLine = director.playableAsset as TimelineAsset;
 
-        var track = timeLine.GetOutputTrack(0);
-        float start = (float)track.start;
-        float duration = (float)track.duration;
+            var track = timeLine.GetOutputTrack(0);
+            float start = (float)track.start;
+            float duration = (float)track.duration;
 
-        Sequence seq = DOTween.Sequence();
-        seq.AppendCallback(() => director.initialTime = start);
-        seq.AppendCallback(() => director.Play());
-        seq.AppendInterval(duration);
-        seq.AppendCallback(() => director.Stop());
+            Sequence seq = DOTween.Sequence();
+            seq.AppendCallback(() => director.initialTime = start);
+            seq.AppendCallback(() => director.Play());
+            seq.AppendInterval(duration);
+            seq.AppendCallback(() => director.Stop());
+        }
     }
 }

@@ -1,6 +1,6 @@
-using chamwhy.DataType;
+using Apis.Data;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public abstract class Debuff_DotDmg : Debuff_base
     {

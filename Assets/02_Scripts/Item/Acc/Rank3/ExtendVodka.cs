@@ -1,10 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class ExtendVodka : Accessory
     {

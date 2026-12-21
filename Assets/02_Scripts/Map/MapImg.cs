@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public class MapImg: MonoBehaviour
     {

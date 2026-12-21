@@ -1,10 +1,11 @@
 ﻿using System.Collections;
-using chamwhy.Managers;
-using Save.Schema;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using Apis.UI;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Scenes
 {
     public class IntroManager: MonoBehaviour
     {

@@ -1,6 +1,8 @@
 ﻿using Sirenix.OdinInspector;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class ViichanTree3A : ViichanTree
     {

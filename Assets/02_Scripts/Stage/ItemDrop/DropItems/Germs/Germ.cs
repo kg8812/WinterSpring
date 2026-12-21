@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections;
-using chamwhy.Managers;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Items;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.ItemDrops
 {
     public class Germ: DropItem
     {

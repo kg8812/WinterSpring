@@ -1,10 +1,8 @@
 ﻿using System.Collections.Generic;
-using Apis;
-using chamwhy.UI.Focus;
-using NewNewInvenSpace;
 using UnityEngine;
+using Apis.Items.Inventories;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_AtkItems: UITab_Inventory
     {

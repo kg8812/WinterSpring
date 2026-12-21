@@ -1,9 +1,11 @@
-﻿using chamwhy.UI.Focus;
-using NewNewInvenSpace;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using Apis.Items.Inventories;
+using Apis.UI.Elements;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UI_InventoryContent: UI_FocusContent, IFocusGroup , IUI_Navigatable
     {

@@ -1,21 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
-using PlayerState;
 using UnityEngine;
+using Apis.Utilities;
 
-public class Test : EventState
+namespace Apis.Actors.Players.States
 {
-    public override EPlayerState NextState { get => EPlayerState.Stop; set {} }
 
-    public override bool EscapeCondition()
+    public class Test : EventState
     {
-        return false;
-    }
+        public override EPlayerState NextState { get => EPlayerState.Stop; set {} }
 
-    public override void OnEnter(Player t)
-    {
-        base.OnEnter(t);
+        public override bool EscapeCondition()
+        {
+            return false;
+        }
 
-        _player.ForceDash(10, EDirection.Up & EDirection.Right);
+        public override void OnEnter(Player t)
+        {
+            base.OnEnter(t);
+
+            _player.ForceDash(10, EDirection.Up & EDirection.Right);
+        }
     }
 }

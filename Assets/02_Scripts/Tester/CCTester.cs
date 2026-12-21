@@ -1,7 +1,8 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
 
-namespace chamwhy.Tester
+namespace Apis.Testing
 {
     public class CCTester: MonoBehaviour
     {

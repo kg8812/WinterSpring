@@ -1,15 +1,18 @@
 using DG.Tweening;
-using Default;
 using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
 using System;
 using System.Collections.Generic;
-using chamwhy;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class GoseguBoss : BossMonster
     {

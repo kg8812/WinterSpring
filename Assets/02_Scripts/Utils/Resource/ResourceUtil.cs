@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
-using Apis;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Apis.Utilities.DesignPatterns;
 
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     애셋 로드 진입점.

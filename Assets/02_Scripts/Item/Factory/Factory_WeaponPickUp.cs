@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items
 {
     public class Factory_WeaponPickUp : ItemFactory<Weapon_PickUp>
     {

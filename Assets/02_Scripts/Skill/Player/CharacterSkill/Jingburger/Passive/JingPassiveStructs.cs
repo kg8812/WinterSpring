@@ -1,7 +1,7 @@
 using System;
 using Sirenix.OdinInspector;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public partial class JingburgerPassiveSkill 
     {

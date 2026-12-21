@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Actors.Players.States;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "PokdoAttack", menuName = "Scriptable/Skill/Jururu/PokdoAttack")]
     public class PokdoAttackSkill : ActiveSkill

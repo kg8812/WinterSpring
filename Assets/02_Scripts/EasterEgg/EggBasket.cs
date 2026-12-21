@@ -1,4 +1,5 @@
-﻿namespace EasterEggBasket
+﻿using Apis.Utilities.DesignPatterns;
+namespace Apis.EasterEggs
 {
     public class EggBasket: SingletonPersistent<EggBasket>
     {

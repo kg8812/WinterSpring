@@ -1,5 +1,7 @@
+using Apis.Skills;
+using Apis.Skills.Weapons;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class BigLollipop : HitImmuneWeapon
     {

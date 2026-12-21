@@ -3,7 +3,7 @@ using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public class FogOfWar: MonoBehaviour
     {

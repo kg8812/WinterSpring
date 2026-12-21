@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class IneTree3D : SkillTree
     {

@@ -1,8 +1,13 @@
 ﻿using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Stages;
+using Apis.Stages.Components;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public struct MarkerSaveData
     {

@@ -1,9 +1,9 @@
 ﻿using Cinemachine;
-using Managers;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Utilities.DesignPatterns;
 
-namespace Directing
+namespace Apis.Cameras
 {
     [RequireComponent(typeof(CinemachineTargetGroup))]
     public class TargetGroupCamera: Singleton<TargetGroupCamera>

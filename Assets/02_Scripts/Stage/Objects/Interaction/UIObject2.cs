@@ -1,15 +1,19 @@
 using System;
-using chamwhy;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-public class UIObject2 : MonoBehaviour,IOnInteract
+namespace Apis.Stages.Objects
 {
-    [SerializeField] string uiCanvasName;
 
-    public Func<bool> InteractCheckEvent { get; set; }
-
-    public void OnInteract()
+    public class UIObject2 : MonoBehaviour,IOnInteract
     {
-        GameManager.UI.CreateUI(uiCanvasName, UIType.Scene);
+        [SerializeField] string uiCanvasName;
+
+        public Func<bool> InteractCheckEvent { get; set; }
+
+        public void OnInteract()
+        {
+            GameManager.UI.CreateUI(uiCanvasName, UIType.Scene);
+        }
     }
 }

@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using Sirenix.Utilities;
 using UnityEngine;
 
-public partial class Actor
+namespace Apis.Actors
 {
+
+    public partial class Actor
+    {
+    }
 }

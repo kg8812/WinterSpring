@@ -1,8 +1,16 @@
-using chamwhy.DataType;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 
 {
     public class ThornWhip : MagicSkill

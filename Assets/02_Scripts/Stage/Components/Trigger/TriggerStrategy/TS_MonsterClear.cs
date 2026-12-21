@@ -1,9 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Default;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Utilities;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class TS_MonsterClear: ITriggerStrategy
     {

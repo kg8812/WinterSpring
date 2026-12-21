@@ -1,70 +1,75 @@
-public partial class FoxSoldier
+using Apis.Actors.Monsters.Bosses;
+using Apis.Utilities.DesignPatterns;
+namespace Apis.Skills.Players
 {
-    public class IdleState : IState<FoxSoldier>
+    public partial class FoxSoldier
     {
-        private FoxSoldier soldier;
+        public class IdleState : IState<FoxSoldier>
+        {
+            private FoxSoldier soldier;
         
-        public void OnEnter(FoxSoldier t)
-        {
-            soldier = t;
-            soldier.idlePattern.OnEnter();
+            public void OnEnter(FoxSoldier t)
+            {
+                soldier = t;
+                soldier.idlePattern.OnEnter();
+            }
+
+            public void Update()
+            {
+                soldier.idlePattern.Update();
+            }
+
+            public void FixedUpdate()
+            {
+            }
+
+            public void OnExit()
+            {
+                soldier.idlePattern.OnExit();
+            }
         }
 
-        public void Update()
+        public class AttackState : IState<FoxSoldier>
         {
-            soldier.idlePattern.Update();
+            private FoxSoldier soldier;
+            public void OnEnter(FoxSoldier t)
+            {
+                soldier = t;
+                soldier.isAttackable = false;
+            }
+
+            public void Update()
+            {
+                soldier?.atkPattern?.Update();
+            }
+
+            public void FixedUpdate()
+            {
+            }
+
+            public void OnExit()
+            {
+                soldier.EffectSpawner.Remove(soldier.GetEffectAddress(EffectType.MagicianReady));
+            }
         }
 
-        public void FixedUpdate()
+        public class DeadState : IState<FoxSoldier>
         {
-        }
+            public void OnEnter(FoxSoldier t)
+            {
+            }
 
-        public void OnExit()
-        {
-            soldier.idlePattern.OnExit();
-        }
-    }
+            public void Update()
+            {
+            }
 
-    public class AttackState : IState<FoxSoldier>
-    {
-        private FoxSoldier soldier;
-        public void OnEnter(FoxSoldier t)
-        {
-            soldier = t;
-            soldier.isAttackable = false;
-        }
+            public void FixedUpdate()
+            {
+            }
 
-        public void Update()
-        {
-            soldier?.atkPattern?.Update();
-        }
-
-        public void FixedUpdate()
-        {
-        }
-
-        public void OnExit()
-        {
-            soldier.EffectSpawner.Remove(soldier.GetEffectAddress(EffectType.MagicianReady));
-        }
-    }
-
-    public class DeadState : IState<FoxSoldier>
-    {
-        public void OnEnter(FoxSoldier t)
-        {
-        }
-
-        public void Update()
-        {
-        }
-
-        public void FixedUpdate()
-        {
-        }
-
-        public void OnExit()
-        {
+            public void OnExit()
+            {
+            }
         }
     }
 }

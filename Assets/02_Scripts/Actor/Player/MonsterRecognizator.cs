@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
+using Apis.Actors.Monsters;
 
-namespace chamwhy
+namespace Apis.Actors.Players
 {
     public class MonsterRecognizator: MonoBehaviour
     {
@@ -8,7 +9,7 @@ namespace chamwhy
         {
             if (other.gameObject.CompareTag("Enemy") && other.isTrigger)
             {
-                if (other.TryGetComponent(out CommonMonster2.CommonMonster2 monster))
+                if (other.TryGetComponent(out CommonMonster2 monster))
                 {
                     // Debug.Log("monster recognized");
                     monster.IsInRecognitionCircle = true;
@@ -20,7 +21,7 @@ namespace chamwhy
         {
             if (other.gameObject.CompareTag("Enemy") && other.isTrigger)   
             {
-                if (other.TryGetComponent(out CommonMonster2.CommonMonster2 monster))
+                if (other.TryGetComponent(out CommonMonster2 monster))
                 {
                     // Debug.Log("monster recognized noooooooo");
                     monster.IsInRecognitionCircle = false;

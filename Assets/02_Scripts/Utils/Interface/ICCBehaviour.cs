@@ -2,10 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface ICCBehaviour
+namespace Apis.Utilities
 {
-    public void StartStun();
-    public void EndStun();
-    public void StartFreeze();
-    public void EndFreeze();
+
+    public interface ICCBehaviour
+    {
+        public void StartStun();
+        public void EndStun();
+        public void StartFreeze();
+        public void EndFreeze();
+    }
 }

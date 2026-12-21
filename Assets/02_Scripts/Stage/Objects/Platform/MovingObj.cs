@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Apis;
 using Apis.BehaviourTreeTool;
-using Default;
 using Sirenix.Utilities;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public class MovingObj: MonoBehaviour ,IPoolObject
     {

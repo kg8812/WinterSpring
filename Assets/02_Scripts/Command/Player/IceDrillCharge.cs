@@ -1,6 +1,8 @@
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
 
-namespace Command{
+namespace Apis.Commands{
     [CreateAssetMenu(fileName = "IceDrillCharge", menuName = "ActorCommand/Player/IceDrillCharge")]
     public class IceDrillCharge : PlayerCommand
     {

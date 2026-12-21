@@ -1,6 +1,11 @@
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_RasenganResidue : Debuff_DotDmg
     {

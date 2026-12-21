@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Managers;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players.States;
+using Apis.Items;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class CodexData
     {

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     [CreateAssetMenu(fileName = "LilpaGunSkill", menuName = "Scriptable/Skill/Weapon/LilpaGunSkill")]
     public class LilpaGunSkill : MagicSkill

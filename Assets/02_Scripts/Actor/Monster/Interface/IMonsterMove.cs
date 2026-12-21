@@ -1,4 +1,7 @@
-public interface IMonsterMove
+namespace Apis.Actors.Monsters
 {
-    void Move();
+    public interface IMonsterMove
+    {
+        void Move();
+    }
 }

@@ -2,19 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Apis;
-using chamwhy.UI;
-using Default;
-using GameStateSpace;
-using Managers;
-using UI;
-using UISpaces;
 using UnityEngine;
-using GUtil = Default.Utils;
+using GUtil = Apis.Utilities.Utils;
 using Object = UnityEngine.Object;
+using Apis.Cameras;
+using Apis.UI;
+using Apis.Utilities.AssetLoading;
 
 
-namespace chamwhy
+namespace Apis.Utilities.Managers
 {
     public enum UIType
     {

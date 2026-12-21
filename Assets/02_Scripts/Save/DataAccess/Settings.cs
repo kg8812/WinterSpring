@@ -1,26 +1,29 @@
 using System.Collections.Generic;
-using Managers;
-using Save.Schema;
+using Apis.Utilities.Managers;
 
-public enum LanguageType
+namespace Apis.Save
 {
-    Korean,
-    English
-}
 
-public class Settings
-{
-    public SettingData Data
+    public enum LanguageType
     {
-        get
-        {
-            var data = GameManager.Save.GetData(PersistentDataKeys.DataTypes.Setting) as SettingData;
-            return data;
-        }
+        Korean,
+        English
     }
 
-    public void Save()
+    public class Settings
     {
-        GameManager.Save.SaveData(SaveManager.SaveType.Persistent,PersistentDataKeys.GetKey(PersistentDataKeys.DataTypes.Setting));
+        public SettingData Data
+        {
+            get
+            {
+                var data = GameManager.Save.GetData(PersistentDataKeys.DataTypes.Setting) as SettingData;
+                return data;
+            }
+        }
+
+        public void Save()
+        {
+            GameManager.Save.SaveData(SaveManager.SaveType.Persistent,PersistentDataKeys.GetKey(PersistentDataKeys.DataTypes.Setting));
+        }
     }
 }

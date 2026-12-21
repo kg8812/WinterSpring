@@ -3,6 +3,7 @@ using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEditor;
+using Apis.Actors;
 
 namespace Apis.BehaviourTreeTool
 {

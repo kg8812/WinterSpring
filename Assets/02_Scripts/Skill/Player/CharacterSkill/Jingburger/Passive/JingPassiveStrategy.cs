@@ -1,11 +1,18 @@
 using System.Collections.Generic;
-using Apis.SkillTree;
-using Command;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Actors.Players.States;
+using Apis.Skills.Players.SkillTrees;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public partial class JingburgerPassiveSkill
     {

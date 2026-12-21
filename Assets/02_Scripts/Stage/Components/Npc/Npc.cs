@@ -1,9 +1,11 @@
 ﻿using System;
-using Directing;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Directing;
+using Apis.Stages.Objects;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     public enum EndActionType
     {

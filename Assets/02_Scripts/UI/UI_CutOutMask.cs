@@ -2,15 +2,19 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-public class UI_CutOutMask : Image
+namespace Apis.UI
 {
-    public override Material materialForRendering
+
+    public class UI_CutOutMask : Image
     {
-        get
+        public override Material materialForRendering
         {
-            Material material = new(base.materialForRendering);
-            material.SetInt("_StencilComp", (int)CompareFunction.NotEqual);
-            return material;
+            get
+            {
+                Material material = new(base.materialForRendering);
+                material.SetInt("_StencilComp", (int)CompareFunction.NotEqual);
+                return material;
+            }
         }
     }
 }

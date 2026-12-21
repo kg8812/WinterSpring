@@ -1,14 +1,14 @@
 ﻿using System;
-using Apis;
-using chamwhy.UI;
-using NewNewInvenSpace;
-using UI;
 using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using Apis.Items;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.UI.Elements;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class ItemSlot: UIAsset_Toggle
     {

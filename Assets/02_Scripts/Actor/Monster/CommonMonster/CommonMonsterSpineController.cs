@@ -1,7 +1,8 @@
-using chamwhy.CommonMonster2;
 using UnityEngine;
+using Apis.Actors.Monsters.Bosses;
+using Apis.Actors.Players.States;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class CommonMonsterSpineController: SkeletonAttach
     {

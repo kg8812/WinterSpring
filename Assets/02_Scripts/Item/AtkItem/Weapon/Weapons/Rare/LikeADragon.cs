@@ -1,7 +1,7 @@
 using System;
 using Sirenix.OdinInspector;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class LikeADragon : Weapon
     { 

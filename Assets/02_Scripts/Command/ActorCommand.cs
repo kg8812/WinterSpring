@@ -1,7 +1,8 @@
-using Command;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
 
-namespace Command
+namespace Apis.Commands
 {
     public abstract class ActorCommand : ScriptableObject, IBufferCommand
     {

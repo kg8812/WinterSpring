@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     로딩 단계에서 미리 올려둘 애셋 목록.

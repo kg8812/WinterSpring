@@ -1,6 +1,9 @@
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Idle = Apis.Commands.Idle;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Idle", menuName = "ActorCommand/Player/Idle", order = 1)]
     public class Idle : PlayerCommand

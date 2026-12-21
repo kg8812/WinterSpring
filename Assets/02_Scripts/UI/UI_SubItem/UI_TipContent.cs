@@ -1,16 +1,16 @@
 ﻿using System.Collections;
-using chamwhy;
 using Cysharp.Threading.Tasks;
-using chamwhy.DataType;
-using chamwhy.Managers;
-using Default;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
 using UnityEngine.UI;
+using Apis.Data;
+using Apis.Save;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.UI.UI_SubItem
+namespace Apis.UI.SubItems
 {
     public class UI_TipContent: UI_Base
     {

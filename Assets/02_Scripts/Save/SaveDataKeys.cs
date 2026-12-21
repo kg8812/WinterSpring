@@ -1,6 +1,8 @@
-using Managers;
+using Apis.Maps;
+using Apis.Stages;
+using Apis.Utilities.Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public static class PersistentDataKeys
     {

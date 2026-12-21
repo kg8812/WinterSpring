@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections;
-using GameStateSpace;
 using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public partial class CommonMonster2
     {

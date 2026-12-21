@@ -1,7 +1,8 @@
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-using Managers;
 
-namespace Save.Schema
+namespace Apis.Save
 {
     public class LobbyData
     {

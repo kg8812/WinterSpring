@@ -1,6 +1,6 @@
-﻿using Managers;
+﻿using Apis.Cameras;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public class TA_DirectingSubCam: ITriggerActivate
     {

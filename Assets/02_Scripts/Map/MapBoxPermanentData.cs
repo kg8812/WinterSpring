@@ -3,7 +3,7 @@ using UnityEngine;
 using Sirenix.OdinInspector;
 using UnityEngine.Serialization;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     /// <summary>
     /// Map을 이루는 Box들에 대하여 저장하는 스크립터블 오브젝트입니다.

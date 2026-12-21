@@ -1,9 +1,9 @@
 using DG.Tweening;
-using Default;
 using TMPro;
 using UnityEngine;
+using Apis.Utilities.AssetLoading;
 
-namespace Apis
+namespace Apis.Utilities.Managers
 {
     public class DmgTextManager
     {

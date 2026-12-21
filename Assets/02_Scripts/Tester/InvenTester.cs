@@ -1,10 +1,8 @@
-﻿using Apis;
-using chamwhy;
-using NewNewInvenSpace;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Items.Inventories;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class InvenTester: MonoBehaviour
     {

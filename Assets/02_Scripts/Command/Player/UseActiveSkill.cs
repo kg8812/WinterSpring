@@ -1,7 +1,10 @@
-using Command;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Skills;
+using Apis.Utilities.Managers;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "UseActiveSkill", menuName = "ActorCommand/Common/ActiveSkill")]
 

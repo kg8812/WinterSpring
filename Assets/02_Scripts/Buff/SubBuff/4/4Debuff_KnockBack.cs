@@ -1,6 +1,7 @@
 using DG.Tweening;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_KnockBack : Debuff_CC
     {

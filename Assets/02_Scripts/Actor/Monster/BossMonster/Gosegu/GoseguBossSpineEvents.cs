@@ -1,7 +1,7 @@
-using Default;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class GoseguBossSpineEvents : MonoBehaviour
     {

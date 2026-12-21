@@ -1,8 +1,9 @@
-using Default;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI.SubItems
 {
     public class UI_PotionIcon: UI_Base
     {

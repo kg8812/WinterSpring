@@ -1,22 +1,28 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Default;
 using TMPro;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class UI_StatSection : MonoBehaviour
+namespace Apis.UI.TabMenu
 {
-    public ActorStatType statType;
-    public TextMeshProUGUI title;
-    public TextMeshProUGUI baseStat;
-    public TextMeshProUGUI bonusStat;
-    
-    private void OnEnable()
+
+    public class UI_StatSection : MonoBehaviour
     {
-        Player player = GameManager.instance.Player;
+        public ActorStatType statType;
+        public TextMeshProUGUI title;
+        public TextMeshProUGUI baseStat;
+        public TextMeshProUGUI bonusStat;
+    
+        private void OnEnable()
+        {
+            Player player = GameManager.instance.Player;
         
-        string titleText = Utils.GetStatText(statType);
-        title.text = titleText;
+            string titleText = Utils.GetStatText(statType);
+            title.text = titleText;
+        }
     }
 }

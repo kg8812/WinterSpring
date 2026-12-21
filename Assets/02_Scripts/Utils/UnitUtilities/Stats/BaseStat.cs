@@ -2,7 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Utilities.Units
 {
     [Serializable]
     [HideLabel]

@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public partial class Player
+namespace Apis.Actors.Players
 {
-    static void UnEquipSkills(Player player)
+
+    public partial class Player
     {
-        player.ChangeActiveSkill(null);
-        player.ChangePassiveSkill(null);
+        static void UnEquipSkills(Player player)
+        {
+            player.ChangeActiveSkill(null);
+            player.ChangePassiveSkill(null);
+        }
     }
 }

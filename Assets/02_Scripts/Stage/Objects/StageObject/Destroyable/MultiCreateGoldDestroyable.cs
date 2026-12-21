@@ -1,8 +1,10 @@
-﻿using chamwhy;
-using chamwhy.Destroyable;
-using UnityEngine.Serialization;
+﻿using UnityEngine.Serialization;
+using Apis.Items;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace _02_Scripts.Stage.Objects.StageObject.Destroyable
+namespace Apis.Stages.Objects
 {
     public class MultiCreateGoldDestroyable: DestroyableObject
     {

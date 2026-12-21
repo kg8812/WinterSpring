@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
-using Apis;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     [CreateAssetMenu(fileName = "MangBlueElementalSkill", menuName = "Scriptable/Skill/Weapon/MangBlueElementalSkill")]
     public class MangBlueElementSkill : MagicSkill

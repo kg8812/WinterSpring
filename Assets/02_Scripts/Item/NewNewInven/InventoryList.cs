@@ -1,9 +1,7 @@
 ﻿using System;
-using Apis;
-using chamwhy;
 using UnityEngine;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     public class InventoryList
     {

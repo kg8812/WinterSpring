@@ -1,12 +1,12 @@
-using chamwhy;
-using chamwhy.Managers;
-using NewNewInvenSpace;
-using Save.Schema;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Items.Inventories;
+using Apis.Stages;
+using Apis.Stages.ItemDrops;
+using Apis.UI.Hud;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class Weapon_PickUp : DropItem
     {

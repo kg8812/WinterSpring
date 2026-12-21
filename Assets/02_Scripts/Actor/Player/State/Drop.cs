@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.CommonMonster2;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public class Drop : EventState, IAnimate
     {
         public override EPlayerState NextState { get => EPlayerState.AirIdle; set{} }

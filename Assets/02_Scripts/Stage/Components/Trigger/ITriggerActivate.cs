@@ -1,4 +1,4 @@
-﻿namespace chamwhy
+﻿namespace Apis.Stages.Components
 {
     public interface ITriggerActivate
     {

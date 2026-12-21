@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Timeline;
 
-public class ParameterizedSignalEmitter<T> : SignalEmitter
+namespace Apis.Directing
 {
-    public T parameter;
-}
 
-public class IntegerSignalEmitter : ParameterizedSignalEmitter<int> { }
+    public class ParameterizedSignalEmitter<T> : SignalEmitter
+    {
+        public T parameter;
+    }
+
+    public class IntegerSignalEmitter : ParameterizedSignalEmitter<int> { }
+}

@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public class SMNone: ICommonMonsterState<CommonMonster2>
     {

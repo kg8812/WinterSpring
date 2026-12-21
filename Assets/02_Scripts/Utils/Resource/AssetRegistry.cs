@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Default
+namespace Apis.Utilities.AssetLoading
 {
     /// <summary>
     ///     애셋의 수명 단위. 개별 애셋을 추적하는 대신 수명이 같은 것끼리 묶어 일괄 해제한다.

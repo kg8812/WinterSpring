@@ -1,15 +1,14 @@
 ﻿using System;
-using Apis;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
-using Managers;
-using NewNewInvenSpace;
-using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Items;
+using Apis.Items.Inventories;
+using Apis.UI.Elements;
+using Apis.UI.SubItems;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.UI.TabMenu
 {
     public class UITab_Inventory: UI_InventoryContent 
     {

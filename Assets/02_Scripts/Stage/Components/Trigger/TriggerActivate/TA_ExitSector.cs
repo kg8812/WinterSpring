@@ -1,47 +1,52 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
 using Sirenix.Utilities;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-public class TA_ExitSector : ITriggerActivate
-{ 
-    private int sectorId;
+namespace Apis.Stages.Components
+{
 
-    public TA_ExitSector(int sectorId)
-    {
-        this.sectorId = sectorId;
-    }
-    public void Activate()
-    {
-        GameManager.SectorMag.enteredSectors.Remove(sectorId);
-        GameManager.SectorMag.ExitSectorTrigger(sectorId);
+    public class TA_ExitSector : ITriggerActivate
+    { 
+        private int sectorId;
 
-        if (GameManager.SectorMag.loadedSectors.TryGetValue(sectorId, out Sector sector))
+        public TA_ExitSector(int sectorId)
         {
-            sector.Exit();
+            this.sectorId = sectorId;
         }
-        GameManager.SectorMag.enteredSectors.ForEach(x =>
+        public void Activate()
         {
-            if (GameManager.SectorMag.loadedSectors.TryGetValue(x, out sector))
+            GameManager.SectorMag.enteredSectors.Remove(sectorId);
+            GameManager.SectorMag.ExitSectorTrigger(sectorId);
+
+            if (GameManager.SectorMag.loadedSectors.TryGetValue(sectorId, out Sector sector))
             {
-                sector.Enter();
+                sector.Exit();
             }
-        });
-
-        if (GameManager.SectorMag.EnteredSectorTriggers.Count == 0) return;
-        
-        HashSet<int> requiredSectors = GameManager.SectorMag.GetRequiredSectorsBasedOnEnteredTriggers();
-
-        // 4. 언로드할 섹터 목록 결정: 현재 로드된 것 중 새 필요 목록에 없는 것
-        List<int> currentlyLoaded = GameManager.SectorMag.loadedSectors.Keys.ToList();
-        List<int> unLoadList = currentlyLoaded.Except(requiredSectors).ToList();
-
-        foreach (var index in unLoadList)
-        {
-            // requiredSectors에 없는지 다시 확인
-            if (!requiredSectors.Contains(index))
+            GameManager.SectorMag.enteredSectors.ForEach(x =>
             {
-                GameManager.SectorMag.UnloadSector(index, null);
+                if (GameManager.SectorMag.loadedSectors.TryGetValue(x, out sector))
+                {
+                    sector.Enter();
+                }
+            });
+
+            if (GameManager.SectorMag.EnteredSectorTriggers.Count == 0) return;
+        
+            HashSet<int> requiredSectors = GameManager.SectorMag.GetRequiredSectorsBasedOnEnteredTriggers();
+
+            // 4. 언로드할 섹터 목록 결정: 현재 로드된 것 중 새 필요 목록에 없는 것
+            List<int> currentlyLoaded = GameManager.SectorMag.loadedSectors.Keys.ToList();
+            List<int> unLoadList = currentlyLoaded.Except(requiredSectors).ToList();
+
+            foreach (var index in unLoadList)
+            {
+                // requiredSectors에 없는지 다시 확인
+                if (!requiredSectors.Contains(index))
+                {
+                    GameManager.SectorMag.UnloadSector(index, null);
+                }
             }
         }
     }

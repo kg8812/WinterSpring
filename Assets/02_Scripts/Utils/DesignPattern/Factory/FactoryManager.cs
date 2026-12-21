@@ -1,9 +1,11 @@
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
 using UnityEngine;
+using Apis.Actors.Monsters;
+using Apis.SpawnObjects;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace Apis
+namespace Apis.Utilities.DesignPatterns
 {
     public class FactoryManager
     {

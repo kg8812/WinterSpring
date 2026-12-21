@@ -4,10 +4,16 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.UI.Hud;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using ValueType = Apis.Utilities.ValueType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "BeastShieldSkill", menuName = "Scriptable/Skill/BeastShield")]
     public class BeastShieldSkill : ActiveSkill

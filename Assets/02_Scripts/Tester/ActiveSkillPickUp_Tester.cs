@@ -1,8 +1,10 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Items;
+using Apis.Utilities.Managers;
 
-namespace _02_Scripts.Tester
+namespace Apis.Testing
 {
     public class ActiveSkillPickUp_Tester: MonoBehaviour
     {

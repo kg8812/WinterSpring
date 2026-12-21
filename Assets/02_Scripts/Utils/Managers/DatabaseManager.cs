@@ -2,15 +2,24 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 using Newtonsoft.Json;
-using chamwhy.DataType;
 using System;
 using System.Reflection;
 using System.Linq;
-using Save.Schema;
 using TMPro;
 using UnityEngine.Events;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players.States;
+using Apis.Buffs;
+using Apis.Data;
+using Apis.Items.Accessories;
+using Apis.Items.AttackItems;
+using Apis.Items.AttackItems.Weapons;
+using Apis.Maps;
+using Apis.Scenes;
+using Apis.Skills.Players.SkillTrees;
+using Apis.Stages;
 
-namespace chamwhy
+namespace Apis.Utilities.Managers
 {
     // string table 제외 (string table은 모든 곳에서 너무 많이 씀)
     public enum DataTableType
@@ -34,12 +43,15 @@ namespace chamwhy
     }
 }
 
-public class DataBaseInit
+namespace Apis.Utilities.Managers
 {
+    public class DataBaseInit
+    {
 
+    }
 }
 
-namespace chamwhy.Managers
+namespace Apis.Utilities.Managers
 {
     public class DatabaseManager
     {
@@ -80,7 +92,7 @@ namespace chamwhy.Managers
             
             foreach (DataTableType dtt in Enum.GetValues(typeof(DataTableType)))
             {
-                Type dataType = Type.GetType($"chamwhy.DataType.{Enum.GetName(typeof(DataTableType), dtt)}DataType");
+                Type dataType = Type.GetType($"{typeof(AccessoryDataType).Namespace}.{Enum.GetName(typeof(DataTableType), dtt)}DataType");
                 string tableName = $"{Enum.GetName(typeof(DataTableType), dtt)}Table";              
                 MethodInfo method = this.GetType().GetMethod("GetDataTableInJson").MakeGenericMethod(dataType);
                 object[] parameters = { tableName };

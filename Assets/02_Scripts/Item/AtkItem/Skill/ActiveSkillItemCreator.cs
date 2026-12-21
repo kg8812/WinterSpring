@@ -1,20 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
-using Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Apis.Cameras;
+using Apis.Utilities.Managers;
 
-public class ActiveSkillItemCreator : MonoBehaviour
+namespace Apis.Items.AttackItems
 {
-    public int skillId;
-    
-    void Update()
+
+    public class ActiveSkillItemCreator : MonoBehaviour
     {
-        if (InputManager.Pressed(Keyboard.current?.kKey))
+        public int skillId;
+    
+        void Update()
         {
-            var pickUp = GameManager.Item.ActiveSkillPickUp.CreateNew(skillId);
-            var pos = CameraManager.instance.MainCam.ScreenToWorldPoint(InputManager.PointerPosition);
-            pickUp.transform.position = new Vector3(pos.x, pos.y, 0);
+            if (InputManager.Pressed(Keyboard.current?.kKey))
+            {
+                var pickUp = GameManager.Item.ActiveSkillPickUp.CreateNew(skillId);
+                var pos = CameraManager.instance.MainCam.ScreenToWorldPoint(InputManager.PointerPosition);
+                pickUp.transform.position = new Vector3(pos.x, pos.y, 0);
+            }
         }
     }
 }

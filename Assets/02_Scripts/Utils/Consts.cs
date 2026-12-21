@@ -1,4 +1,4 @@
-﻿namespace Defaut
+﻿namespace Apis.Utilities
 {
     public class Consts
     {

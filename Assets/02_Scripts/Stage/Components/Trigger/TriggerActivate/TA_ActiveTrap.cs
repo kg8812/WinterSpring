@@ -1,7 +1,7 @@
-﻿using Managers;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Stages.Objects;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     
     public class TA_ActiveTrap: ITriggerActivate

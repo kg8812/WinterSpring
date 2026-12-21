@@ -1,11 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
 using DG.Tweening;
-using Managers;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Cameras;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "IneCircle3", menuName = "Scriptable/Skill/Ine/Circle3")]
     public class IneCircle3 : IneCircleMagic

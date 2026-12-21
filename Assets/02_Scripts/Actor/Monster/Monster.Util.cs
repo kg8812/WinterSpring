@@ -1,7 +1,10 @@
-﻿using chamwhy.Managers;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public partial class Monster
     {

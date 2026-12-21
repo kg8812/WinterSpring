@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Skills
 {
     public abstract class PassiveSkill : Skill
     {

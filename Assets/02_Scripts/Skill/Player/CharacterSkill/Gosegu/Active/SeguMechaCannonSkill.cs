@@ -1,10 +1,14 @@
-using chamwhy;
-using Default;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "MechaCannonSkill", menuName = "Scriptable/Skill/MechaCannonSkill")]
     public class SeguMechaCannonSkill : ActiveSkill

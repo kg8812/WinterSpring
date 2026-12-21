@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Items.AttackItems;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     public class AtkItemInventoryList : InventoryList
     {

@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
-using Managers;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Cameras;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "MoveCam",menuName = "ActorCommand/Player/MoveCam")]
     public class MoveCamera : PlayerCommand

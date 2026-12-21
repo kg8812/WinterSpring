@@ -1,37 +1,44 @@
-using Apis;
-using chamwhy;
-using Default;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-
-public class ParticleTrailFollower : MonoBehaviour
+namespace Apis.SpawnObjects
 {
-    public string trailAddress;
+
+
+    public class ParticleTrailFollower : MonoBehaviour
+    {
+        public string trailAddress;
     
-    private ParticleSystem trail;
-    private Projectile projectile;
+        private ParticleSystem trail;
+        private Projectile projectile;
 
-    private void Awake()
-    {
-        projectile = Utils.GetComponentInParentAndChild<Projectile>(gameObject);
-        projectile.AddEvent(EventType.OnInit, SpawnTrail);
-        projectile.AddEvent(EventType.OnDestroy,RemoveTrail);
-    }
+        private void Awake()
+        {
+            projectile = Utils.GetComponentInParentAndChild<Projectile>(gameObject);
+            projectile.AddEvent(EventType.OnInit, SpawnTrail);
+            projectile.AddEvent(EventType.OnDestroy,RemoveTrail);
+        }
 
-    private void Update()
-    {
-        trail.transform.position = transform.position;
-    }
+        private void Update()
+        {
+            trail.transform.position = transform.position;
+        }
 
-    void SpawnTrail(EventParameters parameters)
-    {
-        trail = GameManager.Factory.Get<ParticleSystem>(FactoryManager.FactoryType.Effect, trailAddress, transform.position);
-        trail.transform.localScale = projectile.transform.localScale;
-    }
+        void SpawnTrail(EventParameters parameters)
+        {
+            trail = GameManager.Factory.Get<ParticleSystem>(FactoryManager.FactoryType.Effect, trailAddress, transform.position);
+            trail.transform.localScale = projectile.transform.localScale;
+        }
 
-    void RemoveTrail(EventParameters parameters)
-    {
-        trail.Stop(true,ParticleSystemStopBehavior.StopEmitting);
-        GameManager.Factory.Return(trail.gameObject, 1);
+        void RemoveTrail(EventParameters parameters)
+        {
+            trail.Stop(true,ParticleSystemStopBehavior.StopEmitting);
+            GameManager.Factory.Return(trail.gameObject, 1);
+        }
     }
 }

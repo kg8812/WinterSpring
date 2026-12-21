@@ -1,16 +1,16 @@
 ﻿using System.Collections.Generic;
-using chamwhy;
-using chamwhy.Managers;
-using chamwhy.UI;
-using Default;
-using Managers;
-using Save.Schema;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Save;
+using Apis.Stages;
+using Apis.UI.Elements;
+using Apis.UI.Screens;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
 
-namespace UI.UI_SubItem
+namespace Apis.UI.SubItems
 {
     public class UI_SaveSlot_SlotItem: UIAsset_Button
     {

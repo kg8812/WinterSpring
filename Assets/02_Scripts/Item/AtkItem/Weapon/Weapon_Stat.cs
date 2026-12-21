@@ -1,5 +1,6 @@
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class Weapon_Stat : IWeaponStat
     {

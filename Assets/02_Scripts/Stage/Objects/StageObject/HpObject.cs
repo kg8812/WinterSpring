@@ -1,8 +1,9 @@
 ﻿using System;
-using Apis;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public class HpObject : MonoBehaviour, IOnHit
     {

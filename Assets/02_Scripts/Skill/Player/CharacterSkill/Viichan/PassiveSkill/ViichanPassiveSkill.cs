@@ -1,13 +1,21 @@
 using System;
 using System.Collections;
-using chamwhy;
 using DG.Tweening;
-using NewNewInvenSpace;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Sequence = DG.Tweening.Sequence;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Items.AttackItems;
+using Apis.Items.Inventories;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "ViichanPassive", menuName = "Scriptable/Skill/ViichanPassive")]
     public class ViichanPassiveSkill : PlayerPassiveSkill , IPresetOwner

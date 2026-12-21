@@ -1,7 +1,7 @@
 using Spine.Unity;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Utilities
 {
     public interface IMecanimUser
     {

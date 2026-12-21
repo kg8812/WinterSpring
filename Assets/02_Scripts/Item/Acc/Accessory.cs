@@ -1,14 +1,15 @@
 using System;
 using System.Collections;
-using chamwhy.DataType;
-using Default;
 using System.Collections.Generic;
-using chamwhy;
-using chamwhy.Managers;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Data;
+using Apis.Utilities;
+using Apis.Utilities.AssetLoading;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.Accessories
 {
     public class Accessory : Item
     {

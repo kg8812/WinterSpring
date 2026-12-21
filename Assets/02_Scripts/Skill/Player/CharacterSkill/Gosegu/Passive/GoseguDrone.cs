@@ -1,10 +1,19 @@
 using System;
 using System.Collections;
-using chamwhy;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Actors.Summons;
+using Apis.Commands;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public abstract partial class GoseguDrone : Summon
     {

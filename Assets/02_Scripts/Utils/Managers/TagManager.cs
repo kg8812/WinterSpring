@@ -1,48 +1,53 @@
 using System;
 using System.Collections.Generic;
-using Default;
 using UnityEngine;
+using Apis.Data;
+using Apis.Utilities.AssetLoading;
 
-public class TagManager
+namespace Apis.Utilities.Managers
 {
-    public enum SkillTreeTag
+
+    public class TagManager
     {
-        Feather,Spell,Depiction,Coloring,Rifle,
-        Hunt,Ghost,Soldier,Drone,Mecha,Shield,Beast,
-        None
-    }
+        public enum SkillTreeTag
+        {
+            Feather,Spell,Depiction,Coloring,Rifle,
+            Hunt,Ghost,Soldier,Drone,Mecha,Shield,Beast,
+            None
+        }
 
-    private TagData _tagData;
+        private TagData _tagData;
 
-    public TagData Data => _tagData;
+        public TagData Data => _tagData;
     
-    private readonly Dictionary<SkillTreeTag, int> skillTreeTags;
+        private readonly Dictionary<SkillTreeTag, int> skillTreeTags;
 
-    public TagManager()
-    {
-        skillTreeTags = new Dictionary<SkillTreeTag, int>();
-        foreach (SkillTreeTag tag in Enum.GetValues(typeof(SkillTreeTag)))
+        public TagManager()
         {
-            skillTreeTags.Add(tag,0);
+            skillTreeTags = new Dictionary<SkillTreeTag, int>();
+            foreach (SkillTreeTag tag in Enum.GetValues(typeof(SkillTreeTag)))
+            {
+                skillTreeTags.Add(tag,0);
+            }
+
+            _tagData = ResourceUtil.Load<TagData>("TagData");
         }
 
-        _tagData = ResourceUtil.Load<TagData>("TagData");
-    }
-
-    public void AddTag(SkillTreeTag tag)
-    {
-        skillTreeTags[tag]++;
-    }
-
-    public void MinusTag(SkillTreeTag tag)
-    {
-        if (skillTreeTags[tag] > 0)
+        public void AddTag(SkillTreeTag tag)
         {
-            skillTreeTags[tag]--;
+            skillTreeTags[tag]++;
         }
-    }
-    public int GetTagCount(SkillTreeTag tag)
-    {
-        return skillTreeTags[tag];
+
+        public void MinusTag(SkillTreeTag tag)
+        {
+            if (skillTreeTags[tag] > 0)
+            {
+                skillTreeTags[tag]--;
+            }
+        }
+        public int GetTagCount(SkillTreeTag tag)
+        {
+            return skillTreeTags[tag];
+        }
     }
 }

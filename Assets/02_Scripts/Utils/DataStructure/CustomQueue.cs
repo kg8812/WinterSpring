@@ -2,67 +2,71 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-public class CustomQueue<T> : IEnumerable<T>
+namespace Apis.Utilities
 {
-    private List<T> list = new();
 
-    public int Count => list.Count;
+    public class CustomQueue<T> : IEnumerable<T>
+    {
+        private List<T> list = new();
 
-    public T this[int index]
-    {
-        get => list[index];
-        set => list[index] = value;
-    }
-    public void Enqueue(T element)
-    {
-        list.Add(element);
-    }
+        public int Count => list.Count;
 
-    public T Dequeue()
-    {
-        if (list.Count == 0)
+        public T this[int index]
         {
-            throw new Exception("Queue Out Of Index");
+            get => list[index];
+            set => list[index] = value;
+        }
+        public void Enqueue(T element)
+        {
+            list.Add(element);
         }
 
-        T element = list[0];
-        list.RemoveAt(0);
+        public T Dequeue()
+        {
+            if (list.Count == 0)
+            {
+                throw new Exception("Queue Out Of Index");
+            }
 
-        return element;
-    }
+            T element = list[0];
+            list.RemoveAt(0);
 
-    public void Remove(T element)
-    {
-        list.Remove(element);
-    }
+            return element;
+        }
+
+        public void Remove(T element)
+        {
+            list.Remove(element);
+        }
     
-    public void Clear()
-    {
-        list.Clear();
-    }
-    public IEnumerator<T> GetEnumerator()
-    {
-        return list.GetEnumerator();
-    }
-
-    IEnumerator IEnumerable.GetEnumerator()
-    {
-        return GetEnumerator();
-    }
-
-    public bool TryDequeue(out T element)
-    {
-        if (list.Count == 0)
+        public void Clear()
         {
-            element = default;
-            return false;
+            list.Clear();
+        }
+        public IEnumerator<T> GetEnumerator()
+        {
+            return list.GetEnumerator();
         }
 
-        element = Dequeue();
-        return true;
-    }
-    public int IndexOf(T t)
-    {
-        return list.IndexOf(t);
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+
+        public bool TryDequeue(out T element)
+        {
+            if (list.Count == 0)
+            {
+                element = default;
+                return false;
+            }
+
+            element = Dequeue();
+            return true;
+        }
+        public int IndexOf(T t)
+        {
+            return list.IndexOf(t);
+        }
     }
 }

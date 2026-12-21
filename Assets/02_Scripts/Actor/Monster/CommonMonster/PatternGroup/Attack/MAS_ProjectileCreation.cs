@@ -1,7 +1,12 @@
-﻿using Apis;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using EventType = Apis.Utilities.EventType;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MAS_ProjectileCreation",
         menuName = "Scriptable/Monster/Attack/MAS_ProjectileCreation")]
@@ -50,7 +55,7 @@ namespace chamwhy.CommonMonster2
             if (atkData.transformName != "")
             {
                 // TODO 미리 commonMonster에 position 리스트 만들어두고 id 방식으로 전환
-                createdProj.transform.position = Default.Utils.FindChild<Transform>(_monster.gameObject, atkData.transformName, true).position;
+                createdProj.transform.position = global::Apis.Utilities.Utils.FindChild<Transform>(_monster.gameObject, atkData.transformName, true).position;
             }
             else
             {

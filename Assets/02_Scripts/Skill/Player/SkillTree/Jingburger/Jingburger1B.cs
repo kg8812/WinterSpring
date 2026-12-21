@@ -1,7 +1,8 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class Jingburger1B : SkillTree
     {

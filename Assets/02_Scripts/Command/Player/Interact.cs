@@ -1,7 +1,10 @@
-using Directing;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Actors.Players;
+using Apis.Actors.Summons;
+using Apis.Stages.Objects;
 
-namespace Command
+namespace Apis.Commands
 {
     [CreateAssetMenu(fileName = "Interact", menuName = "ActorCommand/Common/Interact")]
     public class Interact : PlayerCommand

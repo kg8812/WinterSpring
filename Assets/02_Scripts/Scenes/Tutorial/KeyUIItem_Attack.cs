@@ -1,9 +1,7 @@
-﻿using chamwhy;
-using NewNewInvenSpace;
-using Scenes.Tutorial;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Items.Inventories;
 
-namespace _02_Scripts.Scenes.Tutorial
+namespace Apis.Scenes
 {
     public class KeyUIItem_Attack: KeyUIItem
     {

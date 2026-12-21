@@ -1,14 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Default;
-using Save.Schema;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Save;
+using Apis.Sounds;
+using Apis.Stages.Objects;
+using Apis.UI;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.Components
+namespace Apis.Stages.Components
 {
     public enum TriggerStrategyType
     {

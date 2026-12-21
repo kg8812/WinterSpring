@@ -1,8 +1,10 @@
 ﻿using Spine;
 using Spine.Unity;
 using UnityEngine;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     [CreateAssetMenu(fileName = "New MAS_FollowingPlayer", menuName = "Scriptable/Monster/Attack/MAS_FollowingPlayer")]
     [System.Serializable]

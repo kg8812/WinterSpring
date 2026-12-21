@@ -1,11 +1,11 @@
-using chamwhy;
-using Default;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Items.AttackItems;
+using Apis.UI;
 
-namespace Apis
+namespace Apis.Skills
 {
     public class UI_AtkItemIcon : UI_Base
     {

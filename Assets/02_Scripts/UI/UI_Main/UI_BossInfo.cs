@@ -1,10 +1,10 @@
-using Default;
 using System;
 using TMPro;
-using UISpaces;
 using UnityEngine;
+using Apis.Actors;
+using Apis.UI.SubItems;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_BossInfo : UI_Main
     {

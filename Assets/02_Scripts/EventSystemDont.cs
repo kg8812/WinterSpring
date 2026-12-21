@@ -1,8 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Apis.Utilities.DesignPatterns;
 
-public class EventSystemDont : SingletonPersistent<EventSystemDont>
+namespace Apis
 {
+
+    public class EventSystemDont : SingletonPersistent<EventSystemDont>
+    {
     
+    }
 }

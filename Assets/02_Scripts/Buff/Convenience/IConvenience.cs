@@ -1,4 +1,7 @@
-public interface IConvenience
+namespace Apis.Buffs
 {
-    void Apply();
+    public interface IConvenience
+    {
+        void Apply();
+    }
 }

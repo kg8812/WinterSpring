@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GameStateSpace
+namespace Apis.Utilities.Managers
 {
     public class NonBattleState: GameState
     {

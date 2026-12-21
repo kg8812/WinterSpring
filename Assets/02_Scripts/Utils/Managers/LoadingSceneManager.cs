@@ -1,12 +1,12 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Default;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Apis.Utilities.AssetLoading;
 
 
-namespace chamwhy
+namespace Apis.Utilities.Managers
 {
     public enum LoadingSceneType
     {

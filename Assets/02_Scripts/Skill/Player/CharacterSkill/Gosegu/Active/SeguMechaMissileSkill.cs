@@ -1,10 +1,16 @@
-using chamwhy;
-using chamwhy.DataType;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors;
+using Apis.Buffs;
+using Apis.Buffs.SubBuffs;
+using Apis.Data;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "MechaMissileSkill", menuName = "Scriptable/Skill/MechaMissileSkill")]
     public class SeguMechaMissileSkill : ActiveSkill 

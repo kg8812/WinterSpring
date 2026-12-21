@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using DG.Tweening;
-using Default;
 using Spine.Unity;
 using UnityEngine;
+using Apis.Utilities.AssetLoading;
 
-namespace Apis
+namespace Apis.Utilities.DesignPatterns
 {
     public abstract class IObjectFactory
     {

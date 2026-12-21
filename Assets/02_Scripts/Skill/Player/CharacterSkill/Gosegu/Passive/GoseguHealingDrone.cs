@@ -1,8 +1,11 @@
 using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Commands;
+using Apis.Utilities;
+using EventType = Apis.Utilities.EventType;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     public class GoseguHealingDrone : GoseguDrone
     {

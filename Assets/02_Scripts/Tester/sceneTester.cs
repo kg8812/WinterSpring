@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
+using Apis.Utilities.Managers;
 
-namespace Tester
+namespace Apis.Testing
 {
     public class sceneTester: MonoBehaviour
     {

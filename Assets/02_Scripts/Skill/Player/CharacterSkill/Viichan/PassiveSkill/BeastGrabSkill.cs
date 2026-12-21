@@ -1,9 +1,9 @@
-using Default;
 using Sirenix.OdinInspector;
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "BeastGrabSkill", menuName = "Scriptable/Skill/BeastGrabSkill")]
 

@@ -1,12 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
-using chamwhy;
 using UnityEngine;
+using Apis.Stages.Components;
+using Apis.Utilities.Managers;
 
-public class TA_StopSceneMusic : ITriggerActivate
+namespace Apis.Sounds
 {
-    public void Activate()
+
+    public class TA_StopSceneMusic : ITriggerActivate
     {
-        GameManager.Sound.StopSceneBGM();
+        public void Activate()
+        {
+            GameManager.Sound.StopSceneBGM();
+        }
     }
 }

@@ -1,7 +1,9 @@
-using UI;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Utilities.Managers;
 
-namespace Apis
+namespace Apis.Skills.Players
 {
     [CreateAssetMenu(fileName = "PokdoESkill",menuName = "Scriptable/Skill/PokdoESkill")]
     public class PokdoESkill : ActiveSkill

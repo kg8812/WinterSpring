@@ -1,13 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using chamwhy;
-using Default;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Apis.Actors;
+using Apis.Actors.Monsters;
+using Apis.Actors.Players;
+using Apis.Actors.Players.States;
+using Apis.Buffs.SubBuffs;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
+using Skill = Apis.Skills.Skill;
 
-namespace Apis.SkillTree
+namespace Apis.Skills.Players.SkillTrees
 {
     public class LilpaTree1A : SkillTree
     {

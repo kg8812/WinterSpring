@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PlayerState {
+namespace Apis.Actors.Players.States {
     public interface IAnimate
     {
         // State OnEnter 직전 실행

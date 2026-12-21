@@ -1,11 +1,11 @@
 using System;
-using Default;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using Apis.Utilities.Managers;
 
-namespace chamwhy.UI
+namespace Apis.UI.Elements
 {
     [Flags]
     public enum UIElementState

@@ -1,4 +1,7 @@
-public interface IMonsterAtkEffect
+namespace Apis.Actors.Monsters
 {
-    void AttackEffect();
+    public interface IMonsterAtkEffect
+    {
+        void AttackEffect();
+    }
 }

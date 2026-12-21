@@ -1,36 +1,41 @@
 using System.Collections.Generic;
-using chamwhy;
 using UnityEngine;
 using UnityEngine.Events;
+using Apis.Stages.ItemDrops;
+using Apis.Utilities.Managers;
 
-public class ItemSelections : SingleUseInteraction
+namespace Apis.Stages.Objects
 {
-    public UnityEvent whenDropped;
-    [SerializeField] private int dropperId;
 
-    public int DropperId
+    public class ItemSelections : SingleUseInteraction
     {
-        get => dropperId;
-        set => dropperId = value;
-    }
-        
-    public List<DropItem> Drop()
-    {
-        if (DropperId == 0) return null;
-            
-        List<DropItem> dropItems = GameManager.Drop.GetDropItems(DropperId);
+        public UnityEvent whenDropped;
+        [SerializeField] private int dropperId;
 
-        int count = dropItems.Count;
-        float padding = 1.5f;
-        float length = (count - 1) * padding;
-        
-        for (int i = 0; i < count; i++)
+        public int DropperId
         {
-            dropItems[i].rigid.linearVelocity = Vector2.zero;
-            dropItems[i].transform.position = transform.position + Vector3.right * (-length / 2 + i * padding);
+            get => dropperId;
+            set => dropperId = value;
         }
-        whenDropped.Invoke();
+        
+        public List<DropItem> Drop()
+        {
+            if (DropperId == 0) return null;
+            
+            List<DropItem> dropItems = GameManager.Drop.GetDropItems(DropperId);
 
-        return dropItems;
+            int count = dropItems.Count;
+            float padding = 1.5f;
+            float length = (count - 1) * padding;
+        
+            for (int i = 0; i < count; i++)
+            {
+                dropItems[i].rigid.linearVelocity = Vector2.zero;
+                dropItems[i].transform.position = transform.position + Vector3.right * (-length / 2 + i * padding);
+            }
+            whenDropped.Invoke();
+
+            return dropItems;
+        }
     }
 }

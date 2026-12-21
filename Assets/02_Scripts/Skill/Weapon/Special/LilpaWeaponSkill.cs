@@ -1,7 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class LilpaWeaponSkill : MagicSkill
     {

@@ -1,9 +1,10 @@
-﻿using GameStateSpace;
-using Managers;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
+using Apis.Cameras;
+using Apis.Utilities.DesignPatterns;
+using Apis.Utilities.Managers;
 
-namespace UtilSpace
+namespace Apis.Utilities
 {
     public class Debugger: SingletonPersistent<Debugger>
     {

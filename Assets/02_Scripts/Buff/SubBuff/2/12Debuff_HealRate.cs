@@ -1,4 +1,5 @@
-namespace Apis
+using Apis.Utilities;
+namespace Apis.Buffs.SubBuffs
 {
     public class Debuff_HealRate : Debuff_Stat
     {

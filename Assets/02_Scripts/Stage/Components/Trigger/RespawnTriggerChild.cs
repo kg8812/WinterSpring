@@ -3,17 +3,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RespawnTriggerChild : MonoBehaviour
+namespace Apis.Stages.Components
 {
-    private RespawnTrigger p;
-    public void Init(RespawnTrigger p)
-    {
-        this.p = p;
-    }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public class RespawnTriggerChild : MonoBehaviour
     {
-        p.lastRespawn = gameObject;
-    }
+        private RespawnTrigger p;
+        public void Init(RespawnTrigger p)
+        {
+            this.p = p;
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            p.lastRespawn = gameObject;
+        }
     
+    }
 }

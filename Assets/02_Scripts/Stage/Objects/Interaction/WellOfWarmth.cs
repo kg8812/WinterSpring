@@ -1,23 +1,29 @@
-using Save.Schema;
+using Apis.Actors.Players;
+using Apis.Save;
+using Apis.Utilities.Managers;
 
-public class WellOfWarmth : SingleUseInteraction
+namespace Apis.Stages.Objects
 {
 
-    bool Check()
+    public class WellOfWarmth : SingleUseInteraction
     {
-        return DataAccess.LobbyData.IsOpen(401);
-    }
-    private void Start()
-    {
-        InteractCheckEvent += Check;
-    }
 
-    public override void OnInteract()
-    {
-        if (GameManager.instance.Player.CurrentPotionCapacity < GameManager.instance.Player.MaxPotionCapacity)
+        bool Check()
         {
-            GameManager.instance.Player.increasePotionCapacity(GameManager.Save.currentSlotData.GrowthSaveData.ObjectData.wellOfWarmthCount);
-            base.OnInteract();
+            return DataAccess.LobbyData.IsOpen(401);
+        }
+        private void Start()
+        {
+            InteractCheckEvent += Check;
+        }
+
+        public override void OnInteract()
+        {
+            if (GameManager.instance.Player.CurrentPotionCapacity < GameManager.instance.Player.MaxPotionCapacity)
+            {
+                GameManager.instance.Player.increasePotionCapacity(GameManager.Save.currentSlotData.GrowthSaveData.ObjectData.wellOfWarmthCount);
+                base.OnInteract();
+            }
         }
     }
 }

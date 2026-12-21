@@ -1,15 +1,20 @@
-using UI;
-using Apis;
+using Apis.Skills;
+using Apis.Skills.Players;
+using Apis.UI.Hud;
 
-public class UI_IneChargingBar : UI_ChargingBar
+namespace Apis.UI.SubItems
 {
-    public override void Init()
+
+    public class UI_IneChargingBar : UI_ChargingBar
     {
-        base.Init();
-        UI_MainHud.Instance.setEvent.AddListener(x =>
+        public override void Init()
         {
-            active = x?.ActiveSkill as IneActiveSkill;
-            gameObject.SetActive(active != null);
-        });
+            base.Init();
+            UI_MainHud.Instance.setEvent.AddListener(x =>
+            {
+                active = x?.ActiveSkill as IneActiveSkill;
+                gameObject.SetActive(active != null);
+            });
+        }
     }
 }

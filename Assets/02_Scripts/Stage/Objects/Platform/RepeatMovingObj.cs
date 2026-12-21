@@ -1,7 +1,7 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Stages.Objects
 {
     public class RepeatMovingObj: MonoBehaviour
     {

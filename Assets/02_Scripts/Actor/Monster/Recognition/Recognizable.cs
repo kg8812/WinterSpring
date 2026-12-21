@@ -1,7 +1,10 @@
 ﻿using System.Collections;
 using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public class Recognizable : MonoBehaviour
     {

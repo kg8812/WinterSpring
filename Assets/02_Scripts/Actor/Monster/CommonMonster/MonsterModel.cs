@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using chamwhy.DataType;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Actors.Monsters
 {
     public class MonsterModel: Database
     {

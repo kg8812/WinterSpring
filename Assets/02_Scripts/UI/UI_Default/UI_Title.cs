@@ -1,11 +1,11 @@
-using chamwhy;
-using chamwhy.UI;
-using chamwhy.UI.Focus;
-using Default;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.UI.Elements;
+using Apis.UI.Screens;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
 
-namespace UI
+namespace Apis.UI
 {
     public class UI_Title: UI_Base, IController
     {

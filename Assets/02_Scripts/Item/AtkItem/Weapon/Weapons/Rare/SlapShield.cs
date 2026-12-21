@@ -1,8 +1,11 @@
 
-using chamwhy;
 using Sirenix.OdinInspector;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Items.AttackItems.Weapons
 {
     public class SlapShield : Weapon
     {

@@ -1,7 +1,7 @@
-using chamwhy;
 using UnityEngine;
+using Apis.SpawnObjects.AttackObjects;
 
-namespace Apis
+namespace Apis.Actors.Monsters.Bosses
 {
     public class BossAttackCollider : AttackObject
     {

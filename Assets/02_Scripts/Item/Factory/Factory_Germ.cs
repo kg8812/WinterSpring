@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Apis;
+using Apis.Stages.ItemDrops;
 
-namespace chamwhy
+namespace Apis.Items
 {
     public class Factory_Germ: ItemFactory<Germ>
     {

@@ -1,7 +1,10 @@
-﻿using chamwhy.Managers;
-using UnityEngine;
+﻿using UnityEngine;
+using Apis.Actors.Players;
+using Apis.Utilities;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace chamwhy.CommonMonster2
+namespace Apis.Actors.Monsters
 {
     public partial class CommonMonster2
     {

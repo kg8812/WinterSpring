@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using _02_Scripts.UI.UI_SubItem;
 using UnityEngine;
 
-namespace chamwhy
+namespace Apis.Maps
 {
     public partial class Map
     {

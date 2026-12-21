@@ -1,20 +1,24 @@
 using System.Collections.Generic;
 using System.Linq;
-using chamwhy;
-using chamwhy.DataType;
+using Apis.Actors.Players.States;
+using Apis.Utilities.Managers;
 
-public class CutSceneDatabase : Database
+namespace Apis.Data
 {
-    private static Dictionary<int, CutSceneDataType> dict;
 
-    public override void ProcessDataLoad()
+    public class CutSceneDatabase : Database
     {
-        dict = GameManager.Data.GetDataTable<CutSceneDataType>(DataTableType.CutScene).ToDictionary(
-            x => int.Parse(x.Key), x => x.Value);
-    }
+        private static Dictionary<int, CutSceneDataType> dict;
 
-    public static bool TryGetCutSceneData(int id, out CutSceneDataType data)
-    {
-        return dict.TryGetValue(id, out data);
+        public override void ProcessDataLoad()
+        {
+            dict = GameManager.Data.GetDataTable<CutSceneDataType>(DataTableType.CutScene).ToDictionary(
+                x => int.Parse(x.Key), x => x.Value);
+        }
+
+        public static bool TryGetCutSceneData(int id, out CutSceneDataType data)
+        {
+            return dict.TryGetValue(id, out data);
+        }
     }
 }

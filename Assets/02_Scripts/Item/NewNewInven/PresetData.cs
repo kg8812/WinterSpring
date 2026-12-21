@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Apis.Utilities;
 
-namespace NewNewInvenSpace
+namespace Apis.Items.Inventories
 {
     
     [Serializable]

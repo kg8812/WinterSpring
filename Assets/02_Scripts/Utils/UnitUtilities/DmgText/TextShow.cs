@@ -1,10 +1,14 @@
 using UnityEngine;
 
-public abstract class TextShow
+namespace Apis.Utilities.Units
 {
-    protected bool _isShowing;
-    protected float _textAmount;
 
-    public abstract void Show(float amount, Vector2 pos);
-    public abstract void ResetVariables();
+    public abstract class TextShow
+    {
+        protected bool _isShowing;
+        protected float _textAmount;
+
+        public abstract void Show(float amount, Vector2 pos);
+        public abstract void ResetVariables();
+    }
 }

@@ -1,8 +1,12 @@
 using System;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using Apis.Actors.Players;
+using Apis.SpawnObjects.AttackObjects;
+using Apis.Utilities.Managers;
+using Apis.Utilities.Units;
 
-namespace Apis
+namespace Apis.Skills.Weapons
 {
     public class RushSlash : MagicSkill
     {

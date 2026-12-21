@@ -1,11 +1,11 @@
-using chamwhy;
 using Sirenix.OdinInspector;
 using TMPro;
-using UISpaces;
 using UnityEngine;
 using UnityEngine.UI;
+using Apis.Items;
+using Apis.Utilities;
 
-namespace UI
+namespace Apis.UI.Hud
 {
     public class UI_ItemPopUp : UI_Main
     {

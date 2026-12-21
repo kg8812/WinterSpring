@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using chamwhy.DataType;
 using UnityEngine;
+using Apis.Data;
+using Apis.Utilities.Managers;
 
-namespace chamwhy
+namespace Apis.Stages.Components
 {
     public class NpcModel : Database
     {

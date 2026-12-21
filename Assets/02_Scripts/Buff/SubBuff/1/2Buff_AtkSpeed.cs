@@ -1,5 +1,6 @@
+using Apis.Utilities;
 
-namespace Apis
+namespace Apis.Buffs.SubBuffs
 {
     public class Buff_AtkSpeed :Buff_Stat
     {

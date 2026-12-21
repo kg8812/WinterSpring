@@ -1,12 +1,16 @@
 using UnityEngine;
 
-public class AnimStepBehaviour : StateMachineBehaviour
+namespace Apis.Actors.Players
 {
-    Player _player;
 
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public class AnimStepBehaviour : StateMachineBehaviour
     {
-        _player = animator.transform.parent.GetComponent<Player>();
-    }
+        Player _player;
 
+        override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+        {
+            _player = animator.transform.parent.GetComponent<Player>();
+        }
+
+    }
 }
