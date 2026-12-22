@@ -57,10 +57,18 @@ namespace Apis.Scenes
 
 #if UNITY_EDITOR
                 // 테스트 시작 창(WinterSpring/테스트 시작)이 켜져 있으면 타이틀 대신 테스트 슬롯으로 시작한다.
-                if (Apis.Debugging.TestStart.TryStart())
+                var testStart = Apis.Debugging.TestStart.TryStart();
+                if (testStart == Apis.Debugging.TestStart.StartResult.Started)
                 {
                     staticSceneName = "";
                     return;
+                }
+
+                // 테스트 시작에 실패하면 에디터에 열린 씬이 아니라 타이틀부터 시작한다
+                // (열린 씬이 섹터 씬이면 혼자서는 플레이어·월드가 없어 로딩이 끝나지 않음)
+                if (testStart == Apis.Debugging.TestStart.StartResult.Failed)
+                {
+                    staticSceneName = "";
                 }
 #endif
 

@@ -95,19 +95,26 @@ namespace Apis.Debugging
             set => EditorPrefs.SetString(Prefix + "CreatedSlotIds", string.Join(";", value));
         }
 
+        public enum StartResult
+        {
+            NotUsed, // 창이 꺼져 있음: 원래 시작 순서대로
+            Started, // 테스트 시작을 함: 첫 씬 로드를 대신함
+            Failed,  // 켜져 있지만 시작하지 못함: 타이틀부터 시작
+        }
+
         /// <summary>
-        /// Initializer가 데이터 로드를 끝낸 뒤 부른다. 테스트 시작을 했으면 true(첫 씬 로드를 대신함).
+        /// Initializer가 데이터 로드를 끝낸 뒤 부른다.
         /// </summary>
-        public static bool TryStart()
+        public static StartResult TryStart()
         {
             switch (CurrentMode)
             {
                 case Mode.NewSlot:
-                    return StartNewSlot();
+                    return StartNewSlot() ? StartResult.Started : StartResult.Failed;
                 case Mode.LoadSlot:
-                    return StartLoadSlot();
+                    return StartLoadSlot() ? StartResult.Started : StartResult.Failed;
                 default:
-                    return false;
+                    return StartResult.NotUsed;
             }
         }
 
@@ -117,7 +124,7 @@ namespace Apis.Debugging
             int sectorId = SectorId;
             if (!TryGetShelterPosition(sectorId, out var shelterPos))
             {
-                Debug.LogError($"[테스트 시작] 시작 섹터({sectorId})의 쉼터 위치가 없어 원래대로 시작합니다. WinterSpring/테스트 시작 창에서 섹터를 다시 골라 주세요.");
+                Debug.LogError($"[테스트 시작] 시작 섹터({sectorId})의 쉼터 위치가 없어 타이틀부터 시작합니다. WinterSpring/테스트 시작 창에서 섹터를 다시 골라 주세요.");
                 return false;
             }
 
@@ -227,7 +234,7 @@ namespace Apis.Debugging
             bool exists = DataAccess.GameData.Data.SlotDatas.Any(x => x.SlotId == slotId);
             if (string.IsNullOrEmpty(slotId) || !exists)
             {
-                Debug.LogError($"[테스트 시작] 불러올 슬롯({slotId})이 저장 목록에 없어 원래대로 시작합니다.");
+                Debug.LogError($"[테스트 시작] 불러올 슬롯({slotId})이 저장 목록에 없어 타이틀부터 시작합니다. 새 슬롯으로 시작하면 이전 테스트 슬롯은 지워집니다. WinterSpring/테스트 시작 창에서 슬롯을 다시 골라 주세요.");
                 return false;
             }
 
