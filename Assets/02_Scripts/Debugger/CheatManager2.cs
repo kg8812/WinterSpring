@@ -44,6 +44,12 @@ namespace Apis.Debugging
         [SerializeField] private TextMeshProUGUI levelCurrentText;
         [SerializeField] private TextMeshProUGUI invenPreventText;
 
+        /// <summary>
+        /// 주르르 보스 처치 기록. Sector20023의 아레나 클리어 트리거(TaskActivation)가 완료로 만들고,
+        /// 아레나 입구·출구 트리거는 이 작업이 끝나지 않았을 때만 동작한다(useTaskCondition) → 지우면 다시 싸울 수 있다
+        /// </summary>
+        private const int JururuBossClearTask = 2202;
+
         /// <summary>다시 열 때 마지막으로 보던 탭을 연다</summary>
         private static int lastTab;
 
@@ -187,6 +193,18 @@ namespace Apis.Debugging
         public void WarpToTestSector()
         {
             SectorWarp.WarpToTestSector();
+            CloseOwn();
+        }
+
+        /// <summary>
+        /// 주르르 보스 처치 기록을 지우고 보스방을 새로 불러와 다시 싸울 수 있게 한다.
+        /// 보스는 씬에 직접 놓여 있어 섹터를 다시 불러와야 살아난다. 기록은 보스방이 내려간 뒤에 지운다
+        /// (보스방에 있는 채로 지우면 그 자리에서 입구 트리거가 켜져 죽은 보스로 보스전이 시작됨)
+        /// </summary>
+        public void RetryJururuBoss()
+        {
+            SectorWarp.WarpFresh(SectorWarp.JururuBossSectorId, SectorWarp.JururuBossPosition,
+                () => DataAccess.TaskData.DeActivateTask(JururuBossClearTask));
             CloseOwn();
         }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using Apis.Actors;
@@ -20,6 +21,10 @@ namespace Apis.Debugging
         /// <summary>Sector99001 쉼터(x 991.8) 바로 오른쪽. 테스트 섹터의 쉼터를 옮기면 같이 고칠 것</summary>
         public static readonly Vector2 TestSectorPosition = new(993.5f, -3f);
 
+        /// <summary>주르르 보스방(Sector20023) 쉼터 옆. 테스트 섹터의 포탈(TestWarpPortal)도 같은 자리로 보낸다</summary>
+        public const int JururuBossSectorId = 20023;
+        public static readonly Vector2 JururuBossPosition = new(294f, 86f);
+
         private const float LoadTimeout = 10f;
 
         public static void WarpToTestSector()
@@ -27,7 +32,55 @@ namespace Apis.Debugging
             Warp(TestSectorId, TestSectorPosition);
         }
 
-        public static void Warp(int sectorId, Vector2 position)
+        /// <summary>
+        /// 섹터를 새로 불러온 상태로 옮긴다. 그 섹터가 이미 불러와져 있으면(그 방이나 옆 방에 있음) 테스트 섹터로 갔다가,
+        /// 그 섹터가 내려간 뒤에 옮긴다. 씬에 직접 놓인 보스처럼 섹터를 다시 불러와야 처음 상태로 돌아오는 것에 쓴다.
+        /// beforeWarp는 그 섹터가 내려간 뒤, 옮기기 직전에 부른다.
+        /// 두 번째 이동은 첫 이동이 끝난 뒤(도착 알림)에 시작한다. 겹치면 위치 잠금을 서로 덮어써서 플레이어가 떨어지거나 잠긴 채 남는다.
+        /// </summary>
+        public static void WarpFresh(int sectorId, Vector2 position, Action beforeWarp = null)
+        {
+            if (GameManager.instance.ControllingEntity == null) return;
+
+            if (!GameManager.SectorMag.loadedSectors.ContainsKey(sectorId))
+            {
+                beforeWarp?.Invoke();
+                Warp(sectorId, position);
+                return;
+            }
+
+            Warp(TestSectorId, TestSectorPosition,
+                () => GameManager.instance.StartCoroutine(WarpAfterUnloaded(sectorId, position, beforeWarp)));
+        }
+
+        private static IEnumerator WarpAfterUnloaded(int sectorId, Vector2 position, Action beforeWarp)
+        {
+            float time = 0;
+            while (time < LoadTimeout && !IsWarpDone(sectorId))
+            {
+                time += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            if (!IsWarpDone(sectorId))
+            {
+                Debug.LogError($"[테스트 이동] 섹터 {sectorId}가 {LoadTimeout}초 안에 내려가지 않아 다시 불러오지 못함");
+                yield break;
+            }
+
+            beforeWarp?.Invoke();
+            Warp(sectorId, position);
+        }
+
+        // 대상 섹터가 내려갔고 앞 이동의 화면 전환도 끝났는지
+        private static bool IsWarpDone(int unloadSectorId)
+        {
+            return !GameManager.SectorMag.loadedSectors.ContainsKey(unloadSectorId)
+                   && !FadeManager.instance.IsFadingIn && !FadeManager.instance.IsFadingOut;
+        }
+
+        /// <param name="onArrived">바닥에 내려놓고 위치 잠금을 푼 뒤에 부른다. 섹터를 못 불러오면 부르지 않는다</param>
+        public static void Warp(int sectorId, Vector2 position, Action onArrived = null)
         {
             if (GameManager.instance.ControllingEntity == null) return;
 
@@ -47,14 +100,15 @@ namespace Apis.Debugging
                 if (GameManager.SectorMag.loadedSectors.ContainsKey(sectorId))
                 {
                     entity.MoveToFloor();
+                    onArrived?.Invoke();
                     return;
                 }
 
-                GameManager.instance.StartCoroutine(HoldUntilLoaded(entity, sectorId));
+                GameManager.instance.StartCoroutine(HoldUntilLoaded(entity, sectorId, onArrived));
             }, null, 0.5f);
         }
 
-        private static IEnumerator HoldUntilLoaded(Actor entity, int sectorId)
+        private static IEnumerator HoldUntilLoaded(Actor entity, int sectorId, Action onArrived)
         {
             Rigidbody2D rb = entity.Rb;
             RigidbodyConstraints2D saved = rb.constraints;
@@ -82,6 +136,7 @@ namespace Apis.Debugging
             }
 
             entity.MoveToFloor();
+            onArrived?.Invoke();
         }
     }
 }
