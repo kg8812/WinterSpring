@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
@@ -24,15 +25,36 @@ namespace Apis.UI.SubItems
         private const float SpawnDistance = 3f;
 
         public Button removeAllButton;
+        public TextMeshProUGUI spawnedCountText;
 
         /// <summary>이 창으로 소환해서 아직 살아 있는 몬스터. 죽으면 빠진다(죽은 몬스터는 풀로 돌아가 다른 곳에서 다시 쓰일 수 있음)</summary>
         private static readonly List<Monster> spawned = new();
+
+        protected override string ActionWord => "소환";
 
         protected override void Awake()
         {
             base.Awake();
             removeAllButton.onClick.RemoveAllListeners();
-            removeAllButton.onClick.AddListener(RemoveAll);
+            removeAllButton.onClick.AddListener(() =>
+            {
+                int count = spawned.Count;
+                RemoveAll();
+                RefreshSpawnedCount();
+                GetComponentInParent<Apis.Debugging.CheatManager2>()?.ShowStatus($"소환한 몬스터 {count}마리 제거");
+            });
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            RefreshSpawnedCount();
+        }
+
+        private void RefreshSpawnedCount()
+        {
+            spawned.RemoveAll(x => x == null || !x.gameObject.activeInHierarchy);
+            spawnedCountText.text = $"이 창으로 소환한 몬스터: {spawned.Count}마리";
         }
 
         protected override List<Entry> GetEntries()
@@ -41,8 +63,8 @@ namespace Apis.UI.SubItems
                 .Where(x => HasPrefab(x.Key))
                 .OrderBy(x => x.Key)
                 .Select(x => new Entry(x.Key, string.IsNullOrEmpty(x.Value.monsterName)
-                    ? x.Key.ToString()
-                    : $"{x.Key} {x.Value.monsterName}"))
+                    ? "(이름 없음)"
+                    : x.Value.monsterName))
                 .ToList();
         }
 
@@ -64,6 +86,7 @@ namespace Apis.UI.SubItems
 
             spawned.Add(monster);
             monster.AddEvent(EventType.OnDeath, OnSpawnedDeath);
+            RefreshSpawnedCount();
         }
 
         private static void OnSpawnedDeath(EventParameters param)

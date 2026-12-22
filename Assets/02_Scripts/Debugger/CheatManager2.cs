@@ -1,230 +1,153 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Apis.Actors.Players;
 using Apis.Items;
-using Apis.Items.Accessories;
-using Apis.Items.AttackItems.Weapons;
 using Apis.Items.Inventories;
 using Apis.Save;
 using Apis.Skills.Players.SkillTrees;
 using Apis.UI;
-using Apis.UI.SubItems;
 using Apis.UI.TabMenu;
 using Apis.Utilities.Managers;
 
 namespace Apis.Debugging
 {
-
+    /// <summary>
+    /// F10 치트 창(에디터·개발 빌드). 위쪽 탭으로 화면을 고르고, 아래 상태 줄에 마지막 결과를 보여 준다.
+    /// 목록 탭(무기·장신구·마법·몬스터)은 UI_CheatItemPage를 상속한 각 탭이 맡고,
+    /// 나머지 탭의 버튼은 프리팹에서 이 클래스의 public 함수를 부른다.
+    /// </summary>
     public class CheatManager2 : UI_Scene
     {
-        enum GameObjects
+        [Serializable]
+        public class Tab
         {
-            BaseLayer,WeaponPages,AccessoryPages,MagicPages,MonsterPages
-        }
-        // 무기·장신구·마법·몬스터는 번호 입력 대신 목록 화면에서 고른다
-        enum Inputs
-        {
-            SoulInput,
-            LobbySoulInput,
-            LevelInput
+            public Button button;
+            public GameObject panel;
         }
 
-        enum Buttons
-        {
-            Weapon,Accessory,InvenPreventBtn,Magic,Monster
-        }
+        [SerializeField] private List<Tab> tabs = new();
+        [SerializeField] private Color tabNormalColor = new(0.18f, 0.21f, 0.25f);
+        [SerializeField] private Color tabSelectedColor = new(0.29f, 0.44f, 0.65f);
 
-        enum Texts
-        {
-            InvenPreventToggleText
-        }
+        [SerializeField] private TextMeshProUGUI statusText;
 
-        private Button weapon;
-        private Button acc;
-        private Button magic;
-        private Button monster;
-    
-        private TMP_InputField soulInput;
-        private TMP_InputField lobbySoulInput;
-        private TMP_InputField levelInput;
+        [SerializeField] private TMP_InputField soulInput;
+        [SerializeField] private TMP_InputField lobbySoulInput;
+        [SerializeField] private TMP_InputField levelInput;
+        [SerializeField] private TextMeshProUGUI levelCurrentText;
+        [SerializeField] private TextMeshProUGUI invenPreventText;
 
-        private UI_CheatWeaponPage weaponPages;
-        private UI_CheatAccessoryPage accPages;
-        private UI_CheatMagicPage magicPages;
-        private UI_CheatMonsterPage monsterPages;
-
-        private GameObject baseLayer;
+        /// <summary>다시 열 때 마지막으로 보던 탭을 연다</summary>
+        private static int lastTab;
 
         public override void Init()
         {
             base.Init();
-            Bind<TMP_InputField>(typeof(Inputs));
-            Bind<Button>(typeof(Buttons));
-            Bind<GameObject>(typeof(GameObjects));
-            Bind<TextMeshProUGUI>(typeof(Texts));
 
-            baseLayer = Get<GameObject>((int)GameObjects.BaseLayer);
+            for (int i = 0; i < tabs.Count; i++)
+            {
+                int index = i;
+                tabs[i].button.onClick.RemoveAllListeners();
+                tabs[i].button.onClick.AddListener(() => SelectTab(index));
+            }
 
-            weaponPages = Get<GameObject>((int)GameObjects.WeaponPages).GetComponent<UI_CheatWeaponPage>();
-            accPages = Get<GameObject>((int)GameObjects.AccessoryPages).GetComponent<UI_CheatAccessoryPage>();
-            magicPages = Get<GameObject>((int)GameObjects.MagicPages).GetComponent<UI_CheatMagicPage>();
-            monsterPages = Get<GameObject>((int)GameObjects.MonsterPages).GetComponent<UI_CheatMonsterPage>();
-            weapon = GetButton((int)Buttons.Weapon);
-            acc = GetButton((int)Buttons.Accessory);
-            magic = GetButton((int)Buttons.Magic);
-            monster = GetButton((int)Buttons.Monster);
-            soulInput = Get<TMP_InputField>((int)Inputs.SoulInput);
-            lobbySoulInput = Get<TMP_InputField>((int)Inputs.LobbySoulInput);
-            levelInput = Get<TMP_InputField>((int)Inputs.LevelInput);
-
-            soulInput.onSubmit.AddListener(x =>
-            {
-                if (int.TryParse(x,out int result))
-                {
-                    AddSoul(result);
-                }
-            });
-            lobbySoulInput.onSubmit.AddListener(x =>
-            {
-                if (int.TryParse(x,out int result))
-                {
-                    AddLobbySoul(result);
-                }
-            });
-            levelInput.onSubmit.AddListener(x =>
-            {
-                if (int.TryParse(x, out int result))
-                {
-                    GameManager.instance.Level = result;
-                    GameManager.instance.Exp = 0;
-                    levelInput.text = "";
-                }
-            });
-            weapon.onClick.RemoveAllListeners();
-            weapon.onClick.AddListener(OpenWeaponPage);
-            acc.onClick.RemoveAllListeners();
-            acc.onClick.AddListener(OpenAccPage);
-            weaponPages.backButton.onClick.RemoveAllListeners();
-            weaponPages.backButton.onClick.AddListener(CloseWeaponPage);
-            accPages.backButton.onClick.RemoveAllListeners();
-            accPages.backButton.onClick.AddListener(CloseAccPage);
-            magic.onClick.RemoveAllListeners();
-            magic.onClick.AddListener(OpenMagicPage);
-            magicPages.backButton.onClick.RemoveAllListeners();
-            magicPages.backButton.onClick.AddListener(CloseMagicPage);
-            monster.onClick.RemoveAllListeners();
-            monster.onClick.AddListener(() => OpenPage(monsterPages.gameObject));
-            monsterPages.backButton.onClick.RemoveAllListeners();
-            monsterPages.backButton.onClick.AddListener(() => ClosePage(monsterPages.gameObject));
-
-            GetText((int)Texts.InvenPreventToggleText).text = UITab_Inventory.UsePrevent ? "인벤 이동 Off" : "인벤 이동 On";
-            GetButton((int)Buttons.InvenPreventBtn)?.onClick.AddListener(() =>
-            {
-                UITab_Inventory.UsePrevent = !UITab_Inventory.UsePrevent;
-                GetText((int)Texts.InvenPreventToggleText).text = UITab_Inventory.UsePrevent ? "인벤 이동 Off" : "인벤 이동 On";
-            });
+            soulInput.onSubmit.AddListener(_ => AddSoulFromInput());
+            lobbySoulInput.onSubmit.AddListener(_ => AddLobbySoulFromInput());
+            levelInput.onSubmit.AddListener(_ => ApplyLevelFromInput());
         }
 
         protected override void Activated()
         {
             base.Activated();
+            statusText.text = "";
             soulInput.text = "";
             lobbySoulInput.text = "";
-            baseLayer.SetActive(true);        
-            weaponPages.gameObject.SetActive(false);
-            accPages.gameObject.SetActive(false);
-            magicPages.gameObject.SetActive(false);
-            monsterPages.gameObject.SetActive(false);
+            levelInput.text = "";
+            RefreshTexts();
+            SelectTab(lastTab);
         }
 
-        protected override void Deactivated()
+        private void SelectTab(int index)
         {
-            base.Deactivated();
-            weaponPages.gameObject.SetActive(false);
-            accPages.gameObject.SetActive(false);
-            magicPages.gameObject.SetActive(false);
-            monsterPages.gameObject.SetActive(false);
+            lastTab = Mathf.Clamp(index, 0, tabs.Count - 1);
+            for (int i = 0; i < tabs.Count; i++)
+            {
+                bool selected = i == lastTab;
+                tabs[i].panel.SetActive(selected);
+                tabs[i].button.image.color = selected ? tabSelectedColor : tabNormalColor;
+            }
         }
+
+        public void ShowStatus(string message)
+        {
+            statusText.text = message;
+            Debug.Log($"[치트] {message}");
+        }
+
+        private void RefreshTexts()
+        {
+            levelCurrentText.text = $"지금 {GameManager.instance.Level}";
+            invenPreventText.text = UITab_Inventory.UsePrevent ? "켜짐 (이동 막음)" : "꺼짐";
+        }
+
+        private static bool TryReadInt(TMP_InputField input, out int value)
+        {
+            bool ok = int.TryParse(input.text.Trim(), out value);
+            input.text = "";
+            return ok;
+        }
+
+        // ── 플레이어 ──
 
         public void AddSoul(int amount)
         {
-            soulInput.text = "";
             GameManager.instance.Soul += amount;
+            ShowStatus($"원념 +{amount} (지금 {GameManager.instance.Soul})");
         }
 
         public void AddLobbySoul(int amount)
         {
-            lobbySoulInput.text = "";
             GameManager.instance.LobbySoul += amount;
+            ShowStatus($"온기의 잔재 +{amount} (지금 {GameManager.instance.LobbySoul})");
         }
 
-        void OpenWeaponPage()
+        public void AddSoulFromInput()
         {
-            baseLayer.SetActive(false);
-           weaponPages.gameObject.SetActive(true);
+            if (TryReadInt(soulInput, out int amount)) AddSoul(amount);
         }
 
-        void CloseWeaponPage()
+        public void AddLobbySoulFromInput()
         {
-            baseLayer.SetActive(true);
-            weaponPages.gameObject.SetActive(false);
-        }
-        void OpenAccPage()
-        {
-            baseLayer.SetActive(false);
-
-            accPages.gameObject.SetActive(true);
+            if (TryReadInt(lobbySoulInput, out int amount)) AddLobbySoul(amount);
         }
 
-        void CloseAccPage()
+        public void ApplyLevelFromInput()
         {
-            baseLayer.SetActive(true);
-            accPages.gameObject.SetActive(false);
+            if (!TryReadInt(levelInput, out int level)) return;
 
+            GameManager.instance.Level = level;
+            GameManager.instance.Exp = 0;
+            RefreshTexts();
+            ShowStatus($"레벨 {level}");
         }
 
-        void OpenMagicPage()
+        public void ActivateSkills()
         {
-            baseLayer.SetActive(false);
-            magicPages.gameObject.SetActive(true);
-        }
-
-        void CloseMagicPage()
-        {
-            baseLayer.SetActive(true);
-            magicPages.gameObject.SetActive(false);
-        }
-
-        void OpenPage(GameObject page)
-        {
-            baseLayer.SetActive(false);
-            page.SetActive(true);
-        }
-
-        void ClosePage(GameObject page)
-        {
-            baseLayer.SetActive(true);
-            page.SetActive(false);
-        }
-
-        // 테스트 섹터(Sector99001) 쉼터 옆으로 옮긴다. 테스트 섹터의 포탈로 보스방에 간 뒤 돌아올 때 쓴다
-        public void WarpToTestSector()
-        {
-            SectorWarp.WarpToTestSector();
-            CloseOwn();
+            DataAccess.TaskData.ActivateTask(102);
+            DataAccess.TaskData.ActivateTask(103);
+            GameManager.instance.Player.ResetActiveSkill();
+            GameManager.instance.Player.ResetPassiveSkill();
+            ShowStatus("액티브·패시브 스킬 해금");
         }
 
         // 모든 캐릭터의 스킬트리를 해금한다. (스킬트리 줍기 아이템과 같은 방식: 해금 목록에 추가, 장착은 탭에서)
         public void UnlockAllSkillTrees()
         {
             int count = UnlockAllSkillTreesStatic();
-            SystemManager.SystemAlert("스킬트리 전부 해금", null);
-            Debug.Log($"[치트] 스킬트리 {count}개 해금");
+            ShowStatus($"스킬트리 {count}개 해금");
         }
 
         public static int UnlockAllSkillTreesStatic()
@@ -234,13 +157,32 @@ namespace Apis.Debugging
             return trees.Count;
         }
 
+        public void ResetPlayer()
+        {
+            var p = GameManager.instance.Player;
+            if (p == null) return;
+
+            p.ForcedResetState();
+            ShowStatus("플레이어 상태 초기화");
+        }
+
+        // ── 이동·저장 ──
+
+        // 테스트 섹터(Sector99001) 쉼터 옆으로 옮긴다. 테스트 섹터의 포탈로 보스방에 간 뒤 돌아올 때 쓴다
+        public void WarpToTestSector()
+        {
+            SectorWarp.WarpToTestSector();
+            CloseOwn();
+        }
+
         // 쉼터에서 쉰 것처럼 지금 위치를 저장한다. 불러오면 이 위치에서 시작한다.
         // 쉼터와 달리 체력 회복·몬스터 부활은 하지 않는다.
         public void SaveHere()
         {
             int sectorId = GameManager.SectorMag.CurEnteredSector;
-            if (!SaveAtCurrentPosition(sectorId)) return;
-            SystemManager.SystemAlert("지금 위치 저장", null);
+            ShowStatus(SaveAtCurrentPosition(sectorId)
+                ? $"지금 위치 저장 (섹터 {sectorId})"
+                : "저장 실패 (콘솔 확인)");
         }
 
         public static bool SaveAtCurrentPosition(int sectorId)
@@ -265,13 +207,18 @@ namespace Apis.Debugging
             return true;
         }
 
-        void RemoveSkillTree(int index)
+        // ── 기타 ──
+
+        public void ToggleInvenPrevent()
         {
-            SkillTreeDatas.Unequip(index);
+            UITab_Inventory.UsePrevent = !UITab_Inventory.UsePrevent;
+            RefreshTexts();
+            ShowStatus($"인벤 이동 막기 {(UITab_Inventory.UsePrevent ? "켬" : "끔")}");
         }
 
         public void ResetScene()
         {
+            CloseOwn();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
@@ -303,26 +250,14 @@ namespace Apis.Debugging
             }
 
             if (saved == loaded)
-                Debug.Log($"[치트] 인벤 저장→불러오기: {saved}개 저장, {loaded}개 복원");
+            {
+                ShowStatus($"인벤 저장→불러오기: {saved}개 저장, {loaded}개 복원");
+            }
             else
+            {
                 Debug.LogError($"[치트] 인벤 저장→불러오기: {saved}개 저장했는데 {loaded}개만 복원됨");
-        }
-
-        public void ResetPlayer()
-        {
-            var p  = GameManager.instance.Player;
-            if(p == null) return;
-
-            p.ForcedResetState();
-        }
-
-        public void ActivateSkills()
-        {
-            DataAccess.TaskData.ActivateTask(102);
-            DataAccess.TaskData.ActivateTask(103);
-            GameManager.instance.Player.ResetActiveSkill();
-            GameManager.instance.Player.ResetPassiveSkill();
-
+                ShowStatus($"인벤 저장→불러오기 실패: {saved}개 저장, {loaded}개만 복원");
+            }
         }
     }
 }
