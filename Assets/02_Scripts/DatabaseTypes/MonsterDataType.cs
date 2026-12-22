@@ -17,7 +17,8 @@ namespace Apis.Data
         [JsonConverter(typeof(StringEnumConverter))]
         [LabelText("몬스터 타입")] public MonsterType monsterType;
 
-        // public string monsterName;
+        // 시트의 monsterName 열(예전 temp_monsterName). 지금은 F10 몬스터 목록에만 쓴다
+        [HideInInspector] public string monsterName;
         [HideInInspector] public float maxHp;
         [HideInInspector] public float atkPower;
         [HideInInspector] public float moveSpeed;
@@ -48,7 +49,7 @@ namespace Apis.Data
         {
             this.monsterId = monsterId;
             this.monsterType = monsterType;
-            // this.monsterName = monsterName;
+            this.monsterName = monsterName;
             this.maxHp = maxHp;
             this.atkPower = atkPower;
             this.moveSpeed = moveSpeed;
