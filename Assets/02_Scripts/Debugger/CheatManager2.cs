@@ -9,6 +9,7 @@ using Apis.Items.Inventories;
 using Apis.Save;
 using Apis.Skills.Players.SkillTrees;
 using Apis.UI;
+using Apis.UI.Elements;
 using Apis.UI.TabMenu;
 using Apis.Utilities.Managers;
 
@@ -16,8 +17,9 @@ namespace Apis.Debugging
 {
     /// <summary>
     /// F10 치트 창(에디터·개발 빌드). 위쪽 탭으로 화면을 고르고, 아래 상태 줄에 마지막 결과를 보여 준다.
-    /// 목록 탭(무기·장신구·마법·몬스터)은 UI_CheatItemPage를 상속한 각 탭이 맡고,
-    /// 나머지 탭의 버튼은 프리팹에서 이 클래스의 public 함수를 부른다.
+    /// 목록 탭(무기·장신구·마법·몬스터)은 UI_CheatItemPage를 상속한 각 탭이 맡는다. 기존 탭 메뉴(UI_TabMenu)처럼 하위 UI로 등록하고,
+    /// 탭을 바꿀 때 UI_HeaderMenu_nton과 같은 순서로 OnClose/OnOpen을 부른다(키 조작 없이 마우스 전용이라 헤더 컨트롤러는 쓰지 않음).
+    /// 나머지 탭(패널에 UI_FocusContent 없음)은 켜고 끄기만 하고, 그 버튼은 프리팹에서 이 클래스의 public 함수를 부른다.
     /// </summary>
     public class CheatManager2 : UI_Scene
     {
@@ -26,6 +28,8 @@ namespace Apis.Debugging
         {
             public Button button;
             public GameObject panel;
+            /// <summary>패널의 UI_FocusContent(목록 탭). 버튼만 있는 탭은 null</summary>
+            [NonSerialized] public UI_FocusContent content;
         }
 
         [SerializeField] private List<Tab> tabs = new();
@@ -50,6 +54,9 @@ namespace Apis.Debugging
             for (int i = 0; i < tabs.Count; i++)
             {
                 int index = i;
+                // TryGetComponent: 없으면 진짜 null을 줘서 아래 null 비교가 그대로 맞음
+                tabs[i].panel.TryGetComponent(out tabs[i].content);
+                if (tabs[i].content != null) AddSubItem(tabs[i].content);
                 tabs[i].button.onClick.RemoveAllListeners();
                 tabs[i].button.onClick.AddListener(() => SelectTab(index));
             }
@@ -75,10 +82,18 @@ namespace Apis.Debugging
             lastTab = Mathf.Clamp(index, 0, tabs.Count - 1);
             for (int i = 0; i < tabs.Count; i++)
             {
+                Tab tab = tabs[i];
                 bool selected = i == lastTab;
-                tabs[i].panel.SetActive(selected);
-                tabs[i].button.image.color = selected ? tabSelectedColor : tabNormalColor;
+                tab.button.image.color = selected ? tabSelectedColor : tabNormalColor;
+                if (selected || !tab.panel.activeSelf) continue;
+
+                tab.panel.SetActive(false);
+                if (tab.content != null) tab.content.OnClose();
             }
+
+            Tab current = tabs[lastTab];
+            if (current.content != null) current.content.OnOpen();
+            current.panel.SetActive(true);
         }
 
         public void ShowStatus(string message)

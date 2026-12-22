@@ -32,9 +32,9 @@ namespace Apis.UI.SubItems
 
         protected override string ActionWord => "소환";
 
-        protected override void Awake()
+        public override void Init()
         {
-            base.Awake();
+            base.Init();
             removeAllButton.onClick.RemoveAllListeners();
             removeAllButton.onClick.AddListener(() =>
             {
@@ -45,9 +45,9 @@ namespace Apis.UI.SubItems
             });
         }
 
-        protected override void OnEnable()
+        public override void OnOpen()
         {
-            base.OnEnable();
+            base.OnOpen();
             RefreshSpawnedCount();
         }
 

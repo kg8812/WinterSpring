@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Apis.Debugging;
+using Apis.UI.Elements;
 
 namespace Apis.UI.SubItems
 {
@@ -10,8 +11,10 @@ namespace Apis.UI.SubItems
     /// F10 치트 창의 목록 탭(무기·장신구·마법·몬스터) 공통 부분: 검색칸 + 스크롤 목록.
     /// 한 줄을 누르면 AddItem을 부르고 창 아래 상태 줄에 결과를 보여 준다.
     /// 목록 내용(GetEntries)과 누르면 할 일(AddItem)은 탭마다 재정의한다.
+    /// 기존 탭 메뉴의 탭 내용물과 같은 UI_FocusContent다. CheatManager2가 하위 UI로 등록하고, 탭을 열 때 OnOpen을 부른다.
+    /// (프리팹에서 isSubItem·isAlreadyCreated를 켜 둬야 창을 닫을 때 풀로 돌아가지 않는다)
     /// </summary>
-    public abstract class UI_CheatItemPage : MonoBehaviour
+    public abstract class UI_CheatItemPage : UI_FocusContent
     {
         public TMP_InputField searchInput;
         public RectTransform listContent;
@@ -39,14 +42,16 @@ namespace Apis.UI.SubItems
         /// <summary>상태 줄에 쓸 동사. 예: "얻음", "소환"</summary>
         protected virtual string ActionWord => "얻음";
 
-        protected virtual void Awake()
+        public override void Init()
         {
+            base.Init();
             rowTemplate.gameObject.SetActive(false);
             searchInput.onValueChanged.AddListener(_ => ApplyFilter());
         }
 
-        protected virtual void OnEnable()
+        public override void OnOpen()
         {
+            base.OnOpen();
             entries = GetEntries();
             BuildRows();
             searchInput.SetTextWithoutNotify("");
