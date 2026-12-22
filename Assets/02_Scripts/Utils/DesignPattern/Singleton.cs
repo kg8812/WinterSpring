@@ -14,16 +14,16 @@ namespace Apis.Utilities.DesignPatterns
         {
             get
             {
-                _instance ??= FindAnyObjectByType<T>();
+                // ??=는 C# null만 봐서 지워진 Unity 오브젝트를 그대로 돌려줌 → Unity null 검사를 쓴다
+                // (플레이 종료 중에는 이미 지워진 관리자를 부르는 경우가 있음)
+                if (_instance == null)
+                {
+                    _instance = FindAnyObjectByType<T>();
+                }
 
                 if (_instance == null && !spawned)
                 {
                     _instance = new GameObject($"{typeof(T).Name}").AddComponent<T>();
-                }
-
-                if (_instance.name == "SpawnPoint")
-                {
-                    Debug.Log(_instance.name);
                 }
 
                 return _instance;

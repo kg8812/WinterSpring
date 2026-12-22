@@ -36,29 +36,34 @@ namespace Apis.Stages.Components
         
         void SetConfiner()
         {
+            // 플레이 종료 때 플레이어 충돌체가 지워지면서 "나감" 트리거가 불리는데, 관리자가 먼저 지워져 있을 수 있음
+            ConfinerManager confinerManager = ConfinerManager.instance;
+            CameraManager cameraManager = CameraManager.instance;
+            if (confinerManager == null || cameraManager == null) return;
+
             if (isOn)
             {
                 if (isPoly)
                 {
-                    ConfinerManager.instance.RegisterConfiner(_polygon, priority);
+                    confinerManager.RegisterConfiner(_polygon, priority);
                 }
                 else
                 {
-                    ConfinerManager.instance.RegisterConfiner(_boxCollider, priority);
+                    confinerManager.RegisterConfiner(_boxCollider, priority);
                 }
             }
             else
             {
                 if (isPoly)
                 {
-                    ConfinerManager.instance.RemoveConfiner(_polygon);
+                    confinerManager.RemoveConfiner(_polygon);
                 }
                 else
                 {
-                    ConfinerManager.instance.RemoveConfiner(_boxCollider);
+                    confinerManager.RemoveConfiner(_boxCollider);
                 }
             }
-            CameraManager.instance.ConfinerForceUpdate();
+            cameraManager.ConfinerForceUpdate();
             if (GameManager.SectorMag.IsFirstSector)
             {
                 GameManager.SectorMag.IsFirstSector = false;
